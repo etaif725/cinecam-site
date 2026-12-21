@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CineCam 2.0 · GTA VI story mode camera mod</title><meta name="description" content="Choose from ten driving cameras in GTA VI Story Mode. Follow a route on the road or water, adjust your view and save ten custom presets."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hud.css"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="install.css"></head>
+<body id="top">
+<header><a href="#top"><img src="media/xlogo.png" class="wordmark" alt="CineCam"></a>
+<nav id="links"><a href="#shots">Cameras</a><a href="#gallery">Gallery</a><a href="#options">Settings</a><a href="#controls">FAQ</a></nav>
+<button id="season">❄ Christmas</button><a class="pill" href="#install" id="get">Install ↗</a><button id="burger" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">☰</button></header>
+<main>
+<div id="hero"><div id="sky"></div><div class="copy"><small>GTA VI  /  STORY MODE &nbsp; + &nbsp; V2.0.0 PREVIEW · CONCEPT ART</small><h1>Your drive.<br><em>Your angle.</em></h1><div id="clock" role="timer"></div>
+<p>Go from bumper height to a helicopter chase. Tune the lens, follow neon routes and save your own shots.</p><a href="#install" class="pill">Get started <b>↗</b></a> <a class="bare" href="#shots">Explore cameras ↓</a></div>
+<div class="deck"><button id="pauseMotion" aria-label="Pause hero slideshow">Ⅱ</button><button id="hp" aria-label="Previous scene">←</button><span id="scene"></span><button id="hn" aria-label="Next scene">→</button></div></div>
+<div class="ticker"><div class="tickerTrack"><div><span>10 camera presets</span>✦<span>Fly low through turns</span>✦<span>Follow neon GPS arrows</span>✦<span>Frame your handlebars</span>✦<span>Watch the whole drift</span>✦<span>Track your route on water</span>✦<span>Lock one view across rides</span>✦<span>Save 10 custom shots</span>✦</div></div></div>
+<section id="shots" aria-labelledby="pick">
+<small>01 &nbsp; / &nbsp; CAMERA GUIDE</small>
+<div class="guideHead"><h2 id="pick">Pick your <em>view.</em></h2><button id="trailer">▷ &nbsp; Watch trailer <span>↗</span></button></div>
+<div class="projection">
+<div class="monitor"><div id="screenBox"></div><div class="infoBar"><small id="clipState" aria-live="polite"></small><button id="replay" hidden>Play demo</button></div></div>
+<div class="spec">
+<div class="shotNav"><small id="type"></small><button id="earlier" aria-label="Previous camera">←</button><button id="later" aria-label="Next camera">→</button></div>
+<div class="copyShot"><h3 id="shot" aria-live="polite"></h3><p id="feel"></p></div>
+<div id="numbers"></div>
+<a class="how" href="#controls"><kbd>F2</kbd> Camera &nbsp;›&nbsp; Preset <b>↘</b></a>
+</div></div>
+<div id="reel" role="group" aria-label="Choose a camera"></div>
+</section>
+<section id="gallery"><small>02 &nbsp; / &nbsp; FEATURE GALLERY</small><h2>On the <em>road.</em></h2><p class="intro">See how the camera follows a slide, where the next turn appears and when the game takes over. Open a scene to see how it works.</p>
+<div id="cats"></div><div id="tiles"></div><div id="paging" class="line"></div>
+</section>
+<dialog id="viewer" aria-labelledby="cap" aria-describedby="desc">
+<div class="cinema"><div id="frame"></div><div class="glassTag" id="collection"></div>
+<button id="dismiss" aria-label="Close gallery"><svg viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
+<div class="notes"><div aria-live="polite"><small id="idx"></small><h3 id="cap"></h3></div><p id="desc"></p></div>
+<div class="rail"><button id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5L4 12L11 19"/></svg></button><div id="strip" role="group" aria-label="Scenes"></div><button id="next" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button></div></dialog>
+<section id="options"><small>03 / SETTINGS</small><h2>Make it <em>yours.</em></h2><p class="intro">Press F2 and open Camera. Move closer with Distance, shift left or right with Side, then narrow the field of view to make your car fill more of the frame. Choose Save preset to give the shot a name. You have ten slots of your own.</p><input type="search" id="search" aria-describedby="matchCount" placeholder="Search settings, e.g. drone" aria-label="Search settings"><div id="groups"></div><div id="matchCount" role="status"></div><div id="results"></div></section>
+<section id="install"><div class="instructions"><small>Story mode only · 2.0 preview</small><h2>Get <em>started.</em></h2><ol><li>In <a href="https://github.com/skuza-oss/vodka">VODKA</a> 0.8.1, open Mods → VISE. Install <a href="https://github.com/letilav0/VISE">VISE</a> 0.7.0 or newer and enable <code>vise-luau.asi</code>.</li><li>Visit the <a class="release" href="https://github.com/etaif725/CineCam/releases/latest">latest GitHub release ↗</a> and download the mod ZIP under Assets. Extract the ZIP. Run <code>Install ViceCam.cmd</code>. </li><li>Launch GTA VI 1.0.2.1 in Story mode. Enter a car to start Cinematic chase automatically.</li></ol><p>Check the release tag for the published version. Updating? Rerun the installer to keep your settings and presets. For portable VODKA, target the scripts folder beside vodka.exe.</p><p class="tryMenu">Try the menu here. Changes stay in your browser.</p></div>
+<div id="stage"><div id="hud" tabindex="0" aria-label="CineCam mod menu preview"></div><button id="reopen" hidden>Open Mod Menu</button></div></section><section id="controls"><small>04 / Field guide</small><h2>Before you <em>drive.</em></h2>
+<details open><summary>How do I switch cameras?</summary><p>From the driver’s seat, press F2 and highlight Camera → Preset. Use Left and Right to try a different view. Press Esc to drive again. F3 switches between CineCam and the game camera.</p></details>
+<details><summary>Can I keep one view on every vehicle?</summary><p>Press Home or Share to lock your current view. Press again to restore vehicle defaults. To lock a different view, choose Presets → Forced preset. Your own saved shots work too.</p></details>
+<details><summary>Why does the camera switch off in a garage?</summary><p>The game takes over so you can use shop menus and inspect your vehicle. Drive out to bring CineCam back, or disable More → Camera extras → Off in garages and shops.</p></details>
+<details><summary>Keyboard, mouse and controller reference</summary>
+<table><thead><tr><th>Action</th><th>Keyboard / MKB</th><th>Controller</th></tr></thead><tbody>
+<tr><td>Toggle camera</td><td>F3 in vehicle</td><td>Rebind</td></tr>
+<tr><td>Menu</td><td>F2</td><td>Rebind</td></tr>
+<tr><td>Look around</td><td>Hold right-click and move</td><td>Right stick</td></tr>
+<tr><td>Input mode</td><td>More → Input → MKB</td><td>Controller</td></tr>
+<tr><td>Focus</td><td>—</td><td>Click LS + RS</td></tr>
+<tr><td>Look behind</td><td>—</td><td>Hold RS click</td></tr>
+<tr><td>Loadout</td><td>Hold Tab</td><td>Hold LB / L1</td></tr>
+<tr><td>Quick Navigation</td><td>—</td><td>Hold D-pad Down</td></tr>
+<tr><td>Override preset</td><td>Home</td><td>Share</td></tr>
+<tr><td>Move</td><td>↑ ↓ or hover</td><td>D-pad or either stick ↑ ↓</td></tr>
+<tr><td>Adjust</td><td>← → or drag</td><td>D-pad or either stick ← →</td></tr>
+<tr><td>Select</td><td>Enter or left-click</td><td>A</td></tr>
+<tr><td>Back</td><td>Backspace or right-click</td><td>B</td></tr>
+<tr><td>Close</td><td>Esc</td><td>—</td></tr>
+<tr><td>Names and hex</td><td>Type and press Enter</td><td>Use keyboard</td></tr>
+</tbody></table><p>Driving controls pause while F2 is open. Hold a stick to scroll. Push farther for faster scrolling. The pointer appears only in MKB. Outside the menu left-click acts as the right trigger.</p></details>
+<details><summary>Mouse look or centering problems?</summary><p>In F2, select More → Input → MKB. Enable Look around and close the menu before holding right-click. Match the game’s Vehicle camera auto-center to Off. VODKA supports native mouse input. If you enabled vise-mnk, lock mouse look from its VISE page to avoid the shared F2 binding. If the mouse still feels sluggish, check F10 and whether vise-mnk is active.</p></details>
+<details><summary>Unexpected sway or collision?</summary><p>Disable Drunk cam under More → Camera extras or reduce intensity. If the camera clips through a wall, capture Debug → Collision at that spot. Try Probes see foliage and report whether the result changes.</p></details>
+<details><summary>Arrows show through buildings or never appear?</summary><p>Check the Objects row in Debug. If spawning is off, copy the vicecam: entries from vise.log. If a building fails to hide guidance, include the object count and a screenshot.</p></details>
+<details><summary>Nitro feels wrong or does nothing?</summary><p>Enable Nitro effects and raise Effects strength above zero. During boost check Debug → Motion for “nitro on”. If it stays off, capture the page. CineCam uses camera movement, streaks and lens changes. It adds no scenery warp or motion blur.</p></details>
+<details><summary>Menu input leaks or another issue?</summary><p>Game actions should freeze with F2 open. If your phone, headlights, markers or vehicle still react, note the exact keys and include a screenshot of More → Debug.</p></details>
+<details><summary>Portable installation and removal</summary><p>For portable VODKA, point the installer at the scripts folder next to vodka.exe. Example target on Windows is <code>D:\VODKA\scripts</code>.</p><p>To uninstall, remove only <code>vicecam.luau</code>, <code>lib\vicecam_*.luau</code>, <code>vicecam_fonts</code> and <code>vicecam_ui</code> from the VODKA scripts folder. Saved settings are in <code>scripts\.data\vicecam.json</code>.</p></details>
+<details><summary>How do I control the camera?</summary><p>F2 opens the menu. Use Left and Right to change a preset or slider, Esc to close and F3 to toggle the camera. Old Page Up and Page Down defaults migrate automatically. Your custom bindings stay in place.</p><p>Under More → Input → Input mode, choose Controller for right-stick look or MKB to hold right-click and move the mouse. MKB sets auto-center to Off. The other auto-center choices are Console and 1.5 seconds.</p></details>
+<details><summary>What happens when I switch vehicles?</summary><p>Cars keep your chosen view. Motorcycles, petrol scooters and bicycles start on Rider far. Electric scooters use Scooter at 7 ft back, 5 ft up and a 62° lens. Motorboats, speedboats and jet skis use Rider close. Yachts and work boats keep the global preset.</p><p>A preset you choose on a bike, scooter or boat lasts for that ride. Your car preset is waiting when you get back behind the wheel.</p></details>
+<details><summary>Can I save my setup?</summary><p>Type a name when saving or renaming a preset, or press Enter to accept Custom. Save settings keeps your live look, preset, burnout zooms, input mode, auto-center and theme. Under More, choose Christmas (the default), New Year 2027 or CineCam.</p></details>
+<details><summary>What stays unchanged?</summary><p>You keep the game camera in passenger seats and truck beds. During a story mission, aiming or shooting hands control back to the game until five quiet seconds have passed. Both Flying drone modes and Chopper chase disable free look. Version 2.0 does not control on-foot or first-person cameras.</p></details>
+<details><summary>Credits and earlier releases</summary><p>CineCam was previously called ViceCam. It is separate from PEVsufferer’s ViceCam mod. Credits go to HungryBamba (@etaif725), VODKA and VISE. </p></details><details><summary>Menu shortcuts and saving</summary><p>Move with the arrow keys, D-pad or either stick. Enter, A or left-click selects. Backspace, B or right-click goes back. Use feet or meters. Load saved settings on start restores your pinned setup. Turn it off to resume where you left off.</p></details>
+<details><summary>Missing arrows or camera?</summary><p>Enable Turn arrows in Navigation and set a waypoint. The road band starts on, arrows start off. Check More → Debug → Objects and confirm VISE 0.7.0 or newer. If F3 does nothing, take the driver’s seat, check Camera enabled and look for <code>vicecam: ready</code> in vise.log.</p></details>
+<details><summary>How do I fine-tune the shot?</summary><p>Set distance from 4 to 66 ft, Side up to 7 ft either way, pitch from −45° to +18° and FOV from 40° to 90°. Higher smoothing values respond faster. Both Flying drone modes can zoom automatically between 48° and 82° by default. Chopper chase starts at 100 ft and stays between 85 and 115 ft in the open.</p></details>
+</section>
+</main><footer><div><a href="#top"><img class="wordmark" src="media/xlogo.png" alt="CineCam"></a><p>Story mode camera mod by <a href="https://github.com/etaif725">HungryBamba</a></p></div>
+<div><small>Explore</small><a href="#shots">Cameras</a><a href="#gallery">Gallery</a><a href="changelog.html">Changelog</a></div>
+<div><small>Get started</small><a href="#install">Install</a><a href="#controls">Controls & FAQ</a></div><a class="pill" href="#top">Back to top ↑</a>
+<div class="credits">VISE by letilav0 and contributors · VODKA by skuza. This fan project is independent of Rockstar Games, Take-Two Interactive and vehicle manufacturers.</div></footer>
+<script src="media.js"></script><script src="config.js"></script><script src="settings.js"></script><script src="motion.js"></script><script src="app.js"></script><script src="holiday.js"></script><script src="hud.js"></script><script src="scroll.js"></script></body></html>

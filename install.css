@@ -1,0 +1,41 @@
+#install{display:grid;grid-template-columns:49% 51%;align-items:center;padding:0;isolation:isolate}
+.instructions{padding:42px 0 42px clamp(30px,5vw,96px);min-width:0}
+#install h2{font-size:clamp(52px,5.7vw,107px)}
+#install .tryMenu{font-size:14px;color:var(--aqua);margin:20px 0 0}
+#install #stage{background:none;display:flex;align-items:center;justify-content:center;isolation:auto;overflow:visible;border:none;padding:0;width:100%;height:clamp(600px,48vw,860px);position:relative;min-width:0}
+#install #hud{position:absolute;left:50%;top:50%;width:460px;max-width:none;transform:translate(-50%,-50%) rotate(2.5deg) scale(var(--size,.75));box-shadow:0 18px 48px #0009,0 0 0 1px #ffffff26;--row:37px;font:17px 'Segoe UI',Arial,sans-serif}
+#install #hud.wide{width:520px}
+#install #rows{max-height:calc(13 * var(--row))}
+#install #hud .mast{height:118px;font-size:30px}
+#install #hud .mast img{height:100%;width:68%;object-fit:contain}
+#install #hint{font-size:16px;max-height:135px;overflow:auto}
+#install #foot{font-size:12px}
+#install #navtabs button{font-size:15px}
+#install .item input{height:20px;cursor:pointer}
+#install .item input::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:linear-gradient(to right,var(--red) var(--fill),#ffffff2a var(--fill))}
+#install .item input::-webkit-slider-thumb{-webkit-appearance:none;height:10px;width:10px;margin-top:-3px;background:var(--red);border-radius:50%}
+#install .item input{-webkit-appearance:none;background:transparent}
+#install #hud .cycle button{width:31px}
+#install .about{padding:22px;line-height:1.45}
+#install .about b{display:block;margin-top:14px;color:var(--red);font-size:15px}
+#install #reopen{background:var(--panel);color:var(--aqua)}
+#install #hud[hidden],#install #hint[hidden],#install #reopen[hidden]{display:none}
+@media(max-width:900px){
+ #install{display:block;padding:24px 4vw;background-position:65% center}
+ .instructions{padding:0}
+ #install #stage{margin:24px auto 0;height:auto;display:block}
+ #install #hud,#install #hud.wide{position:relative;left:auto;top:auto;margin:auto;width:100%;max-width:460px;transform:none;font-size:clamp(13px,3.4vw,17px);--row:41px}
+ #install #hud .mast{height:clamp(74px,19vw,118px);font-size:clamp(18px,5vw,30px);padding-right:12px}
+ #install #hud #navtabs button{font-size:clamp(11px,3vw,15px)}
+ #install #hud .cycle button{width:24px}
+ #install #hint{font-size:14px}
+ #install #foot{font-size:10px}
+}
+@media(min-width:901px){
+ #install #hud{transform-origin:50% 0;transform:translateX(-50%) rotate(2.5deg) scale(var(--size,.75)) translateY(-365px)}
+ #install #hint{max-height:108px}
+}
+#install .item output{min-width:54px;text-align:right}
+#install .item input{min-width:0}
+#install #hud .cycle{min-width:0}
+#install #hud .cycle button{flex-shrink:0}
