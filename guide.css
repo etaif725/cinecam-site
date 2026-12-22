@@ -9,8 +9,12 @@
 #shots #screenBox{border-radius:0;box-shadow:none}
 .infoBar{position:absolute;left:16px;top:16px;pointer-events:none}
 .infoBar small,#replay{background:#09091bcc;border:1px solid #ffffff40;border-radius:20px;padding:7px 13px;color:white;font-size:11px;letter-spacing:1px;text-transform:uppercase}
-#screenBox .playClip{z-index:3;left:50%;top:50%;width:92px;height:92px;margin:0;padding:0;border-radius:50%;border:1px solid #ffffff8c;background:#ffffff38;color:#fff;font-size:34px;line-height:92px;text-align:center;transform:translate(-50%,-50%);cursor:pointer;backdrop-filter:blur(6px)}
+#screenBox .playClip{z-index:4;left:50%;top:50%;width:92px;height:92px;margin:0;padding:0;border-radius:50%;border:1px solid #ffffff8c;background:#ffffff38;color:#fff;font-size:34px;line-height:92px;text-align:center;transform:translate(-50%,-50%);cursor:pointer;backdrop-filter:blur(6px)}
 #screenBox .playClip:hover{background:#ffffff59;color:#fff}
+#screenBox .playClip.loading{color:transparent}
+#screenBox .playClip.loading:after{content:'';position:absolute;left:33px;top:33px;width:22px;height:22px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:playSpin .7s linear infinite}
+@keyframes playSpin{to{transform:rotate(360deg)}}
+#shots #reel .reelPlay{position:absolute;left:50%;top:42%;z-index:1;width:28px;height:28px;border-radius:50%;background:#ffffff38;border:1px solid #ffffff8c;color:#fff;font-style:normal;font-size:11px;line-height:26px;text-align:center;pointer-events:none}
 #screenBox .clipPick{z-index:3;top:auto;bottom:14px;left:50%;width:auto;height:auto;transform:translateX(-50%);display:flex;gap:8px}
 #screenBox .clipPick button{width:auto;height:auto;padding:6px 12px;border-radius:16px;border:1px solid #ffffff66;background:#ffffff2e;color:#fff;font:600 12px DM,Arial}
 #screenBox .clipPick button.on{background:#ffffffd0;color:#12121a}

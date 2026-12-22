@@ -8,9 +8,10 @@ function art(i,mode=''){
  e.src='media/'+posterKey(i)+'.png';return e
 }
 // Start the artwork interval only after the poster is visible and decoded.
+const clipFor=key=>(demoSets[key]&&demoSets[key][0][1])||demoFiles[key]||'';
 function feature(host,i,mode,report=()=>{}){
  const poster=art(i),key=files[i],set=mode==='demo'&&demoSets[key];
- let file=(set&&set[0][1])||(mode==='demo'&&demoFiles[key])||sourceFor(i),video=/\.(webm|mp4)(?:[?#]|$)/i.test(file||'');
+ let file=(mode==='demo'&&clipFor(key))||sourceFor(i),video=/\.(webm|mp4)(?:[?#]|$)/i.test(file||'');
  host.prepend(poster);report('Concept art');
  if(!file)return ()=>{};
  const clip=make(video?'video':'img','','art capture'),manual=mode==='demo'&&video;
@@ -28,15 +29,19 @@ function feature(host,i,mode,report=()=>{}){
  }
  function reset(){
   shown=false;elapsed=false;clearTimeout(timer);clip.classList.remove('playing');poster.classList.remove('covered');
-  if(video)clip.pause();if(play)play.hidden=false;report('Concept art');
+  if(video)clip.pause();
+  if(play){play.hidden=false;play.disabled=false;play.textContent='▶';play.classList.remove('loading')}
+  report('Concept art');
   if(player)button.hidden=true;
  }
  function load(){
-  ready=false;shown=false;
+  ready=false;shown=false;failed=false;
   if(!clip.isConnected)poster.after(clip);
   clip.onerror=()=>{if(disposed)return;failed=true;reset();clip.remove()};
   clip[video?'onloadeddata':'onload']=()=>{ready=true;show()};
+  if(video)clip.preload='auto';
   clip.src='media/'+file;
+  if(video){clip.load();const kick=clip.play();if(kick&&kick.then)kick.then(()=>{ready=true;show()}).catch(()=>{})}
  }
  function begin(){
   if(disposed||failed||!visible||!poster.naturalWidth||started)return;
@@ -54,7 +59,13 @@ function feature(host,i,mode,report=()=>{}){
  }
  if(manual){
   play=document.createElement('button');play.type='button';play.className='playClip';play.setAttribute('aria-label','Play');play.textContent='▶';
-  play.onclick=e=>{e.stopPropagation();visible=true;elapsed=true;if(!started){started=true;button.hidden=true;button.onclick=()=>{if(shown)reset()}}load()};
+  play.onclick=e=>{
+   e.stopPropagation();if(shown)return;
+   visible=true;elapsed=true;play.classList.add('loading');play.disabled=true;
+   if(!started){started=true;button.hidden=true;button.onclick=()=>{if(shown)reset()}}
+   load()
+  };
+  poster.addEventListener('click',play.onclick);
   host.append(play);
   if(set&&set.length>1){
    const pick=document.createElement('div');pick.className='clipPick';
@@ -164,6 +175,7 @@ function chooseDemo(i){
 presets.forEach(([name],i)=>{
  const b=btn('',()=>chooseDemo(i)),img=new Image();img.alt='';img.src='media/'+posterKey(angles[i])+'.png';img.loading='lazy';
  const still=make('div','','still');still.append(img);
+ if(clipFor(files[angles[i]]))still.append(make('i','▶','reelPlay'));
  b.title=name;b.setAttribute('aria-label',name);b.append(still,make('span',i===7?'Dynamic drone':name));$('reel').append(b)
 });
 $('trailer').onclick=()=>chooseDemo(-1);
@@ -171,7 +183,7 @@ function stepDemo(d){chooseDemo(selectedDemo<0?(d>0?0:presets.length-1):(selecte
 $('earlier').onclick=()=>stepDemo(-1);$('later').onclick=()=>stepDemo(1);
 motion.swipe(screenBox,d=>{if(selectedDemo>=0)stepDemo(d)});
 if(!trailerFile)$("trailer").hidden=true;
-chooseDemo(0);
+chooseDemo(Math.max(0,presets.findIndex((_,i)=>clipFor(files[angles[i]]))));
 const entries=files.map((name,i)=>({i,name:name.replace(/-/g,' '),text:''}));
 angles.forEach((id,n)=>{entries[id].name=presets[n][0];entries[id].text=presets[n][5]+'. '+presets[n][1]+' ft back, '+presets[n][2]+' ft up, '+presets[n][3]+'° lens.'});
 [31,32,30,24,29,25,26,27,28].forEach((id,i)=>Object.assign(entries[id],{name:shots[i].title,text:shots[i].text}));
