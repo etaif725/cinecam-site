@@ -9,12 +9,14 @@
 #shots #screenBox{border-radius:0;box-shadow:none}
 .infoBar{position:absolute;left:16px;top:16px;pointer-events:none}
 .infoBar small,#replay{background:#09091bcc;border:1px solid #ffffff40;border-radius:20px;padding:7px 13px;color:white;font-size:11px;letter-spacing:1px;text-transform:uppercase}
-#screenBox .playClip{z-index:4;left:50%;top:50%;width:92px;height:92px;margin:0;padding:0;border-radius:50%;border:1px solid #ffffff8c;background:#ffffff38;color:#fff;font-size:34px;line-height:92px;text-align:center;transform:translate(-50%,-50%);cursor:pointer;backdrop-filter:blur(6px)}
-#screenBox .playClip:hover{background:#ffffff59;color:#fff}
-#screenBox .playClip.loading{color:transparent}
-#screenBox .playClip.loading:after{content:'';position:absolute;left:33px;top:33px;width:22px;height:22px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:playSpin .7s linear infinite}
+#screenBox .playClip{z-index:4;left:50%;top:50%;width:72px;height:72px;margin:0;padding:0;border-radius:50%;border:1px solid #ffffffb8;background:#0c0c14b8;color:transparent;font-size:0;line-height:0;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 22px #0007}
+#screenBox .playClip:before{content:'';display:block;width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-left:4px}
+#screenBox .playClip:hover,#screenBox .playClip:focus-visible{background:#1a1a28d6;border-color:#fff;color:transparent}
+#screenBox .playClip.loading:before{display:none}
+#screenBox .playClip.loading:after{content:'';width:20px;height:20px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:playSpin .7s linear infinite}
 @keyframes playSpin{to{transform:rotate(360deg)}}
-#shots #reel .reelPlay{position:absolute;left:50%;top:42%;z-index:1;width:28px;height:28px;border-radius:50%;background:#ffffff38;border:1px solid #ffffff8c;color:#fff;font-style:normal;font-size:11px;line-height:26px;text-align:center;pointer-events:none}
+#shots #reel .reelPlay{position:absolute;left:50%;top:50%;z-index:1;width:26px;height:26px;border-radius:50%;background:#0c0c14b8;border:1px solid #ffffffb8;color:transparent;font-size:0;font-style:normal;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 2px 8px #0006}
+#shots #reel .reelPlay:before{content:'';display:block;width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff;margin-left:2px}
 #screenBox .clipPick{z-index:3;top:auto;bottom:14px;left:50%;width:auto;height:auto;transform:translateX(-50%);display:flex;gap:8px}
 #screenBox .clipPick button{width:auto;height:auto;padding:6px 12px;border-radius:16px;border:1px solid #ffffff66;background:#ffffff2e;color:#fff;font:600 12px DM,Arial}
 #screenBox .clipPick button.on{background:#ffffffd0;color:#12121a}
@@ -50,6 +52,12 @@ kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;paddi
 @media(max-width:760px){
 .spec{display:flex;gap:14px;padding:18px}.guideHead{margin-bottom:20px;flex-wrap:wrap}.projection{border-radius:18px}.infoBar{left:9px;top:9px}.infoBar small,#replay{font-size:9px;padding:5px 9px}
 #feel{margin-top:9px}#numbers{width:100%;padding:12px 0}#numbers small{font-size:9px;letter-spacing:0}#shots #reel{margin-top:12px;gap:9px}#shots #reel button{min-width:114px}
+#screenBox .playClip{width:56px;height:56px}
+#screenBox .playClip:before{border-width:8px 0 8px 13px;margin-left:3px}
+#screenBox .playClip.loading:after{width:16px;height:16px}
+#shots #reel .reelPlay{width:22px;height:22px}
+#shots #reel .reelPlay:before{border-width:4px 0 4px 7px;margin-left:1px}
+#screenBox .clipPick{bottom:8px}
 #options #results{max-height:none;height:auto;overflow:visible}
 #results article,#controls tbody tr{display:flex;flex-direction:column;gap:12px;margin:0 0 12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,var(--panel),var(--night));overflow-wrap:anywhere}
 #results article strong,#controls td:first-child{font-size:18px;font-weight:700;line-height:1.3;color:white}
