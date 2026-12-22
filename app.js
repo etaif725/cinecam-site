@@ -9,42 +9,68 @@ function art(i,mode=''){
 }
 // Start the artwork interval only after the poster is visible and decoded.
 function feature(host,i,mode,report=()=>{}){
- const poster=art(i),file=(mode==='demo'&&demoFiles[files[i]])||sourceFor(i),video=/\.(webm|mp4)(?:[?#]|$)/i.test(file||'');
+ const poster=art(i),key=files[i],set=mode==='demo'&&demoSets[key];
+ let file=(set&&set[0][1])||(mode==='demo'&&demoFiles[key])||sourceFor(i),video=/\.(webm|mp4)(?:[?#]|$)/i.test(file||'');
  host.prepend(poster);report('Concept art');
  if(!file)return ()=>{};
- const clip=make(video?'video':'img','','art capture');
- let visible=false,ready=false,elapsed=false,started=false,shown=false,failed=false,timer,disposed=false;
+ const clip=make(video?'video':'img','','art capture'),manual=mode==='demo'&&video;
+ let visible=false,ready=false,elapsed=false,started=false,shown=false,failed=false,timer,disposed=false,play;
  const player=mode==='demo',button=$('replay');
- if(video){clip.muted=true;clip.loop=true;clip.playsInline=true;clip.controls=mode!=='tile';clip.preload='auto'}
- else clip.alt=files[i].replace(/-/g,' ')+' gameplay';
+ if(video){clip.muted=true;clip.loop=true;clip.playsInline=true;clip.controls=mode!=='tile';clip.preload=manual?'none':'auto'}
+ else clip.alt=key.replace(/-/g,' ')+' gameplay';
  function show(){
   if(!ready||!visible||!elapsed||disposed||failed||shown)return;
   shown=true;clip.classList.add('playing');poster.classList.add('covered');
+  if(play)play.hidden=true;
   if(video)clip.play().catch(()=>{if(mode==='tile'&&visible)reset()});
   report('Gameplay');
-  if(player){button.hidden=false;button.textContent='Show artwork'}
+  if(player){button.hidden=false;button.textContent='Artwork'}
  }
  function reset(){
   shown=false;elapsed=false;clearTimeout(timer);clip.classList.remove('playing');poster.classList.remove('covered');
-  if(video)clip.pause();report('Concept art');
-  if(player){button.hidden=failed;button.textContent='Play demo'}
+  if(video)clip.pause();if(play)play.hidden=false;report('Concept art');
+  if(player)button.hidden=true;
  }
- function begin(){
-  if(disposed||failed||!visible||!poster.naturalWidth||started)return;
-  started=true;
-  if(player)button.onclick=()=>{if(shown)reset();else{elapsed=true;show()}};
-  if(motion.reduce.matches&&player){button.hidden=false;button.textContent='Play demo'}
-  else if(!motion.reduce.matches||mode==='viewer')timer=setTimeout(()=>{elapsed=true;show()},1500);
-  else return;
-  poster.after(clip);
+ function load(){
+  ready=false;shown=false;
+  if(!clip.isConnected)poster.after(clip);
   clip.onerror=()=>{if(disposed)return;failed=true;reset();clip.remove()};
   clip[video?'onloadeddata':'onload']=()=>{ready=true;show()};
   clip.src='media/'+file;
  }
+ function begin(){
+  if(disposed||failed||!visible||!poster.naturalWidth||started)return;
+  started=true;
+  if(manual){
+   button.hidden=true;
+   button.onclick=()=>{if(shown)reset()};
+   return
+  }
+  if(player)button.onclick=()=>{if(shown)reset();else{elapsed=true;show()}};
+  if(motion.reduce.matches&&player){button.hidden=false;button.textContent='Play demo'}
+  else if(!motion.reduce.matches||mode==='viewer')timer=setTimeout(()=>{elapsed=true;show()},1500);
+  else return;
+  load();
+ }
+ if(manual){
+  play=document.createElement('button');play.type='button';play.className='playClip';play.setAttribute('aria-label','Play');play.textContent='▶';
+  play.onclick=e=>{e.stopPropagation();visible=true;elapsed=true;if(!started){started=true;button.hidden=true;button.onclick=()=>{if(shown)reset()}}load()};
+  host.append(play);
+  if(set&&set.length>1){
+   const pick=document.createElement('div');pick.className='clipPick';
+   set.forEach(([label,name],n)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=label;if(!n)b.className='on';
+    b.onclick=e=>{e.stopPropagation();if(file===name)return;file=name;pick.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.className='on';reset();clip.removeAttribute('src');clip.load()};
+    pick.append(b)
+   });
+   host.append(pick)
+  }
+ }
  const observer=new IntersectionObserver(([entry])=>{
   visible=entry.isIntersecting;
-  if(!visible){if(video)clip.pause();if(!shown&&started&&!elapsed&&!motion.reduce.matches){clearTimeout(timer);timer=null}return}
-  if(started&&!timer&&!elapsed&&!motion.reduce.matches)timer=setTimeout(()=>{elapsed=true;show()},1500);begin();show();if(video&&shown&&mode==='tile')clip.play().catch(()=>{});
+  if(!visible){if(video)clip.pause();if(!manual&&!shown&&started&&!elapsed&&!motion.reduce.matches){clearTimeout(timer);timer=null}return}
+  if(!manual&&started&&!timer&&!elapsed&&!motion.reduce.matches)timer=setTimeout(()=>{elapsed=true;show()},1500);
+  begin();if(!manual)show();if(video&&shown&&visible)clip.play().catch(()=>{});
  },{threshold:.05});
  poster.onload=begin;observer.observe(host);
  return ()=>{disposed=true;observer.disconnect();clearTimeout(timer);poster.onload=null;clip.onerror=null;

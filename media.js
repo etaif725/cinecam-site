@@ -41,5 +41,15 @@ const replacements = {
   "flying-drone-dynamic": ""
 };
 // Optional camera guide overrides by key, for example {"scooter":"scooter-long.webm"}.
-const demoFiles = {};
+// Camera guide only. The gallery keeps its stills. A click on the play button starts the file.
+const demoFiles = {
+  "street-chase": "street_chase_demo.mp4",
+  "rider-far": "rider-far-demo.mp4",
+  "chopper-chase": "chopper-view-demo.mp4"
+};
+// Two cuts for one preset. The first still shows until Play.
+const demoSets = {
+  "rider-close": [["Bike", "rider-close-demo.mp4"], ["Boat", "boat-view-demo.mp4"]],
+  "flying-drone-dynamic": [["Car", "drone-dynamic-car-demo.mp4"], ["Bike", "drone-dynamic-motorcycle-demo.mp4"]]
+};
 const trailerFile = ""; // Optional MP4 or WebM

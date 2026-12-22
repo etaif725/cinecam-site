@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CineCam · Changelog</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hud.css"><style>
-body{max-width:850px;margin:auto;padding:0 5vw 10vh;box-sizing:content-box}aside{position:sticky;top:0;padding:15px 0;background:var(--night);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:5px;z-index:1}aside a{font:bold 13px monospace;padding:8px;border-radius:20px;background:var(--panel)}aside a:first-child{margin-right:auto;background:none;color:var(--aqua)}h1{font-size:clamp(54px,10vw,108px);margin:55px 0 20px}h2{font-size:clamp(34px,6vw,58px);border-top:1px solid var(--line);padding-top:36px;margin:65px 0 0;color:var(--gold)}h3{font:700 23px DM;text-transform:none;letter-spacing:0;color:var(--aqua);margin-top:35px}li{margin:12px 0;color:#eee;overflow-wrap:anywhere}li::marker,p a{color:var(--aqua)}ul{padding-left:21px}p a,h2 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}code{color:var(--gold)}@media(max-width:520px){aside a:first-child{width:100%}aside a{padding:6px;font-size:12px}html{scroll-padding-top:118px}}main>p{width:100%;max-width:none;margin:10px 0;padding:0;border:0}main li{max-width:none;margin:7px 0}main ul{margin:8px 0 14px}main h3{margin:24px 0 8px}main h2{margin:32px 0 0;padding-top:24px}main h1{margin:30px 0 16px}</style><body><script src="holiday.js"></script><aside><a href="index.html#top"><img id="mark" width="100" alt="CineCam home"></a><a href="#v2.0">2.0</a><a href="#v1.3.0">1.3.0</a><a href="#v1.2.0">1.2.0</a><a href="#v1.1.0">1.1.0</a><a href="#v1.0.0">1.0.0</a></aside><script>
+body{max-width:850px;margin:auto;padding:0 5vw 10vh;box-sizing:content-box}aside{position:sticky;top:0;padding:15px 0;background:var(--night);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:5px;z-index:1}aside a{font:bold 13px monospace;padding:8px;border-radius:20px;background:var(--panel)}aside a:first-child{margin-right:auto;background:none;color:var(--aqua)}h1{font-size:clamp(54px,10vw,108px);margin:55px 0 20px}h2{font-size:clamp(34px,6vw,58px);border-top:1px solid var(--line);padding-top:36px;margin:65px 0 0;color:var(--gold)}h3{font:700 23px DM;text-transform:none;letter-spacing:0;color:var(--aqua);margin-top:35px}li{margin:12px 0;color:#eee;overflow-wrap:anywhere}li::marker,p a{color:var(--aqua)}ul{padding-left:21px}p a,h2 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}code{color:var(--gold)}@media(max-width:520px){aside a:first-child{width:100%}aside a{padding:6px;font-size:12px}html{scroll-padding-top:118px}}main>p{width:100%;max-width:none;margin:10px 0;padding:0;border:0}main li{max-width:none;margin:7px 0}main ul{margin:8px 0 14px}main h3{margin:24px 0 8px}main h2{margin:32px 0 0;padding-top:24px}main h1{margin:30px 0 16px}</style><body><script src="holiday.js"></script><aside><a href="index.html#top"><img id="mark" width="100" alt="CineCam home"></a><a href="#v2.0.0">2.0</a><a href="#v1.3.0">1.3.0</a><a href="#v1.2.0">1.2.0</a><a href="#v1.1.0">1.1.0</a><a href="#v1.0.0">1.0.0</a></aside><script>
 function setLog(n){
  document.body.classList.toggle('classic',n!=='Christmas');
  document.body.classList.toggle('newyear',n==='New Year');
@@ -11,9 +11,10 @@ setLog(activeSeason(true));followTheme(setLog);let logPeriod=seasonDefault();
 setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLog(logPeriod)}},1000)
 </script><main><h1 id="changelog">Changelog</h1>
 <p>Every notable change to CineCam lives here. The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and versions follow <a href="https://semver.org/">Semantic Versioning</a>.</p>
-<h2 id="v2.0">[2.0] - TBD</h2>
+<p>Find CineCam on <a href="https://gta6-mods.fr/en/vicecam-driving-camera-3d-turn-arrows/">GTA6 Mods</a> and <a href="https://portwatch-vi.xyz/mods/#cinecam">PortWatch</a>.</p>
+<h2 id="v2.0.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v2.0.0">2.0.0</a> - 2026-12-21</h2>
 <h3 id="release-notes">Release notes</h3>
-<p>CineCam 2.0 rebuilds the menu for mid-drive changes and ships two overlay themes. Christmas is the default for this update. The named preset stays the same on cars. Motorcycles come up on Rider far, electric scooters come up on Scooter, and motorboats, speedboats and jet skis come up on Rider close. Each measured car frames that same look. F2 opens the menu and F3 toggles the camera. Focus, markers, the loadout, shops, look, reverse, steering and mouse capture stay vanilla. Auto-center still matches Console, Off, or 1.5 s.</p>
+<p>CineCam 2.0 is the holiday update. It rebuilds the menu for mid-drive changes and ships three overlay themes: Christmas, New Year 2027 and CineCam. Christmas is the default for this update. Four presets are new, the drone views no longer cost frame rate, and the double-click installer is now <code>Install CineCam.cmd</code>. The named preset stays the same on cars. Motorcycles come up on Rider far, electric scooters come up on Scooter, and motorboats, speedboats and jet skis come up on Rider close. Each measured car frames that same look. F2 opens the menu and F3 toggles the camera. Focus, markers, the loadout, shops, look, reverse, steering and mouse capture stay vanilla. Auto-center still matches Console, Off, or 1.5 s.</p>
 <h3 id="added">Added</h3>
 <ul>
 <li>Camera, Navigation, Presets and More tabs, with the Christmas header art, logo and a large <strong>V2.x.x</strong> version over the trees.</li>
@@ -40,6 +41,7 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <li>High drone and Arcade racer are gone. Flying drone sits closer and lower on cars and motorcycles. Chopper chase stays high.</li>
 <li>Flying drone and Flying drone (dynamic) default to 21 ft back and 8 ft up, about a metre over the roof. Speed lift, bob and wander are much smaller, and the drone never climbs past about 10 ft over the car, so signs, signal arms and most bridges stay above the lens.</li>
 <li>Flying drone no longer moves streaming focus onto the lens, raises the LOD scale, forces far vehicle draw, or sends collision requests every frame. That fixes the frame drop, the smearing and the LOD pops on the drone. Chopper chase keeps the lens streaming at a lower LOD scale, with collision requests twice a second.</li>
+<li>Close shots leave world streaming to the game. Cinematic chase, Street chase, Low and tight, the Rider looks, Scooter and Coil V15 sit where the game's own camera would, so CineCam no longer sets streaming focus, an HD area or a streaming view for them. It only keeps the car on its detailed model. Far shots still stream for their own lens: Flying drone, Flying drone (dynamic), Chopper chase, and any look over about 20 ft up. A look near that height switches over at 20 ft and back below 16 ft, so streaming does not flicker. <strong>More &gt; Debug</strong> shows <code>stream held</code> or <code>stream game</code> on the Camera row.</li>
 <li>Motorcycle and scooter shots no longer jump up to look down on the rider. A wall, a close side wall or a pull-in now draws the camera straight in at its own height, and it stops at the edge of the bike instead of rising over the helmet or snapping back out.</li>
 <li>Flying drone and Flying drone (dynamic) stay under a bridge. The drone's ground check looked down from 12 m over the lens, landed on top of the deck, and threw the drone up through the bridge, so it lost the car and sat inside the deck. It now looks down from just above the lens.</li>
 <li>Leaving a bridge no longer snaps the camera. The bridge hold eases out over about two seconds, and a shot already closer than a car space is never pushed back under the deck.</li>
@@ -81,6 +83,13 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 </ul>
 <h3 id="fixed">Fixed</h3>
 <ul>
+<li>Coming out of Focus brings CineCam back in about a second. After Focus the frame rate climbs, and CineCam read that as a slowed clock, so the game camera could stay up for 5 to 20 seconds. Frame time now only carries Focus for a moment past the chord, the ability flags, the time scale or a draining meter. Focus also skips the full combat return delay, and in a mission it no longer counts as a firefight. <code>vise.log</code> names what held Focus last.</li>
+<li>Backing up a hill keeps the rider in frame. The reverse shot read the hill as if the lens were still behind the car, so a nose-down car lifted the lens and tipped it down until the rider left the frame. Hill lift and lens tilt now follow the slope on the lens side, and the crest lift stays off while the lens is in front.</li>
+<li>Low shots like Rider far no longer cut to a new height when the road rises under the lens. The ground floor snapped the lens up in one frame and dropped it back the same way. It now eases up over a few frames and settles back down slowly.</li>
+<li>Right-stick look feels closer to vanilla. Yaw and pitch move together, the stick ramps in past the dead zone with a response curve, and a frame where the game camera holds still no longer swaps in a different speed. While the game camera is frozen, the stick uses the look speed learned from the game camera, so your Look Sensitivity carries over.</li>
+<li>Looking up stops smoothly where the car would leave the frame. It used to stop in 2 degree steps, most visibly on close, narrow-lens presets like Rider close and Cinematic chase.</li>
+<li>The F2 menu background fades smoothly. It used to draw the gradient in four flat bands with dark seams between them.</li>
+<li>The phone camera and streaming apps render cleanly in a vehicle. Taking out the phone stops steering the game's streaming focus, HD area and streaming view at once. After the glide, the driving camera is removed instead of kept active behind the phone. CineCam also stays off while a phone app's own camera is on screen, even when the phone checks drop out, and comes back once the game camera returns.</li>
 <li>Mouse and keyboard stay on VODKA's native look while CineCam is on. The script camera keeps look enabled, closing F2 gives the mouse back on that same tick, and chase look copies the game mouse instead of a second smoothed stick path.</li>
 <li>On water the road band sits just above the surface. It used to lie on the water, or on the seabed when the ground query found the bottom.</li>
 <li>Rider close on a motorboat, speedboat or jet ski sits just behind the stern. The hull length no longer scales that shot out like a chase cam.</li>
@@ -98,13 +107,13 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <li>Collision passes through every vehicle and ped, including a failed entity-type read and an invalid hit handle on a car-sized body. Walls still stop the camera.</li>
 <li>The lens keep-out gap is larger, so a bump, scrape or near miss cannot put the near plane through the mesh.</li>
 <li>Keep-out always pushes the lens out of the car body, even when that move is longer than 2.5 m.</li>
-<li>LOD hold raises the car to at least 2000, never below the distance the game already had, then restores it only when <code>GET_ENTITY_LOD_DIST</code> shows a confirmed drop. A lagging or stuck GET no longer rewrites LOD, and there is no keep-alive rewrite. Rewriting the detail distance rebuilds the drawable and pops the body. Streaming focus stays on the car. The HD area sits on the road ahead and only grows far enough to cover the lens, the car, and the asphalt 10 ft out. The radius never goes past 80 m, so road and lamp models keep their textures.</li>
+<li>LOD hold raises the car to at least 2000, never below the distance the game already had, then restores it only when <code>GET_ENTITY_LOD_DIST</code> shows a confirmed drop. A lagging or stuck GET no longer rewrites LOD, and there is no keep-alive rewrite. Rewriting the detail distance rebuilds the drawable and pops the body. On far shots, streaming focus stays on the car and the HD area sits on the road ahead and only grows far enough to cover the lens, the car, and the asphalt 10 ft out. The radius never goes past 80 m, so road and lamp models keep their textures.</li>
 <li>Burnout family follows the catalog body. A sports car is no longer promoted to the Far truck shot because its bounding box is long or wide.</li>
 <li>Chase elevation now follows each measured car. A taller or longer hull scales distance and height from the box, and look up or down stays behind the tail or above the roof so the body does not clip out of frame or pop.</li>
 <li>The Height slider raises and lowers the camera. It no longer rewrites pitch, so Height and Pitch stay separate on every body and preset.</li>
 <li>Rider close keeps 10 ft back, 5 ft up, pitch -5 and FOV 60 on a motorcycle. Rider far keeps 18 ft back, 7 ft up, pitch -8 and FOV 60. Street chase on a motorcycle keeps its 13 ft, 6 ft, -13 and 80 degree look.</li>
 <li>Collision keep-out uses the real box on large hulls, including yachts and aircraft, instead of falling back to a sedan box.</li>
-<li>Road textures stay loaded beside the car, including the asphalt 10 ft ahead. The HD area sits on that road and stays tight enough for the lens, instead of growing into a wide bubble that starved the nearby surface.</li>
+<li>On far shots, road textures stay loaded beside the car, including the asphalt 10 ft ahead. The HD area sits on that road and stays tight enough for the lens, instead of growing into a wide bubble that starved the nearby surface.</li>
 <li>High drone, Flying drone and Chopper chase keep following the car through a hard turn or drift. The drift lean and the 360 flank stay on the traditional chase shots, so those higher views no longer jitter against them.</li>
 <li>Camera collision ignores trees, bushes and leaves, so a trunk beside the road no longer yanks the shot. High drone and Flying drone wander 1 to 4 degrees in elevation, ease down before a bridge they can fit under, and climb over a gap that is too low.</li>
 <li>High drone and Flying drone keep their own shot while reversing, spinning a 360, or holding a burnout.</li>
@@ -122,19 +131,19 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <li>When a high camera sits inside a tree canopy, the shot eases to the clearer side of the road, turns back toward the car, and eases home when the view opens.</li>
 <li>Flying drone stays off the road. The open-road floor is about 16 ft, a bridge or tunnel duck still clears the asphalt, and tree canopy no longer counts as a ceiling. High views prefetch collision along the lens and hold a higher LOD scale.</li>
 <li>Chopper chase no longer has a searchlight beam. The toggle, follow delay and sway are gone from the menus.</li>
-<li>The offline harness now has a pop oracle. It fails a tick when the script camera clips the body or the near plane, when the HD mesh drops, when LOD is rewritten on a mesh that is already held, or when focus or the HD area is lost. The pop scenes include traffic, a failed entity type, an invalid hit handle, close shots, walls, and every body. Vanilla view with CineCam off stays clear.</li>
+<li>The offline harness now has a pop oracle. It fails a tick when the script camera clips the body or the near plane, when the HD mesh drops, when LOD is rewritten on a mesh that is already held, when a far shot loses focus or the HD area, or when a close shot steers streaming at all. The pop scenes include traffic, a failed entity type, an invalid hit handle, close shots, walls, and every body. Vanilla view with CineCam off stays clear.</li>
 <li>RS look-behind no longer pulls the rear view in toward the car or pops the body. Collision used to carry the wall behind the car onto the new shot in front of it. Now the cut drops the old side's probes, and keep-out no longer eases the lens across the car. Release goes straight back to the distance the rear shot had, as long as the car has not moved.</li>
 <li>A wall in front of the car moves the RS rear view at once, and the lens turns so the car keeps its place in the frame.</li>
 <li>Camera probes skip your own car. A hit on the body that comes back without a usable handle counts as the car out to its measured box. A long hood, an SUV or van nose and a truck cab no longer read as a wall.</li>
 <li>A passing car whose handle does not come back no longer pulls the camera in or lifts it, even for a frame. A roof probe looks for a car-height top first, and the camera holds its distance until it answers. Low barriers, tall walls and buses stay solid.</li>
-<li>While RS or the reverse shot is up, the HD area sits on the road behind the car, where the lens is looking. On Chopper chase the streaming focus glides across the car on RS. It used to jump about 30 m in one frame.</li>
+<li>On far shots, while RS or the reverse shot is up, the HD area sits on the road behind the car, where the lens is looking. On Chopper chase the streaming focus glides across the car on RS. It used to jump about 30 m in one frame.</li>
 <li>A high camera buried in a tree canopy tilts just enough to keep the car in frame.</li>
 <li>Flying drone elevation drift starts from the same point each time a flight view comes up, so earlier drives no longer change it.</li>
 <li>The harness covers RS with a wall behind and in front of the car, an invalid hit on your own car, invalid traffic in the first frames, the HD area and chopper focus on RS, and RS in the pop oracle, parked and at speed.</li>
 <li>Rider close now sits 4 ft up, and Rider far sits 4.5 ft up.</li>
 </ul>
-<h3 id="upgrading-from-13">Upgrading from 1.3</h3>
-<p>Run the installer again. A 1.3 save keeps its camera look. Old 2.0 category saves stay unused for the live camera. The saved global preset and look win. Custom presets stay. Auto-center stays as saved.</p>
+<h3 id="upgrading-from-1-3">Upgrading from 1.3</h3>
+<p>Run the installer again. Earlier releases installed as <code>vicecam.luau</code> and <code>lib\vicecam_*.luau</code>, and 2.0 keeps those names, so the installer replaces a ViceCam 1.3.0 or older install in place. It also removes CoilCam scripts, retired <code>vicecam_*.luau</code> modules, and the old <code>ViceCam_*.png</code> menu art. A 1.3 save keeps its camera look. Settings stay in <code>scripts\.data\vicecam.json</code>. Old 2.0 category saves stay unused for the live camera. The saved global preset and look win. Custom presets stay. Auto-center stays as saved. Old Page Up and Page Down binds move to F2 and F3.</p>
 <h2 id="v1.3.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v1.3.0">1.3.0</a> - 2026-12-19</h2>
 <h3 id="release-notes-1">Release notes</h3>
 <p>ViceCam now changes the driving camera shot and leaves the rest of driving to the game. Focus, markers, the loadout, reverse, look and steering stay vanilla. Car shops and mod shops give the camera back, and Home previews the car while you customize.</p>
@@ -188,8 +197,9 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <li>Turn arrows wait until every chevron has an object, then appear as a full row. A partial row used to show while the rest spawned. The object pool stays filled before the row is on screen, so the first frame is complete.</li>
 <li>Driving with the menu closed never disables a game control. Look, Focus, markers and the loadout leave the game's own inputs alone.</li>
 </ul>
-<h3 id="upgrading-from-12">Upgrading from 1.2</h3>
+<h3 id="upgrading-from-1-2">Upgrading from 1.2</h3>
 <p>Run the installer again. Your custom presets carry over. ViceCam updates old default values for camera mode, camera placement, arrows, drunk cam, effects strength and drift freedom. Turn arrows start off until you switch them on under <strong>Arrows &gt; Turn arrows</strong>. Focus now uses the game camera.</p>
+<p>[1.3.0]: https://github.com/etaif725/CineCam/releases/tag/v1.3.0</p>
 <h2 id="v1.2.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v1.2.0">1.2.0</a> - 2026-12-18</h2>
 <h3 id="release-notes-2">Release notes</h3>
 <p>Follow your GPS right on the asphalt. At the next junction, a pulse sweeps across the chevrons above traffic and points you into the turn. The route turns red over the last 80 metres and clears when you arrive.</p>
@@ -244,8 +254,9 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <li>Opacity is now Brightness, and Glow sets the neon light that runs along the chevrons.</li>
 <li>Chevrons (2 to 6) is now Arrows (1 to 4), two chevrons per arrow. A saved chevron count carries over as half as many arrows, rounded up.</li>
 </ul>
-<h3 id="upgrading-from-11">Upgrading from 1.1</h3>
+<h3 id="upgrading-from-1-1">Upgrading from 1.1</h3>
 <p>Run the installer again. Your saved presets carry over. ViceCam updates the old default values for nitro FOV, drunk cam and road opacity.</p>
+<p>[1.2.0]: https://github.com/etaif725/CineCam/releases/tag/v1.2.0</p>
 <h2 id="v1.1.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v1.1.0">1.1.0</a> - 2026-12-17</h2>
 <p>Speed, nitro and drift.</p>
 <h3 id="release-notes-3">Release notes</h3>
@@ -309,13 +320,14 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <li>Built-in presets carry their own effect levels: Coil V15 0.7x, Street chase 1.0x, both Rider views 1.0x, High drone 0.5x, Arcade racer 1.2x and Low and tight 1.0x.</li>
 <li>The nitro color grade and colored glow are out for now. Nitro keeps the white speed lines and the 3D wind streaks.</li>
 </ul>
-<h3 id="upgrading-from-10">Upgrading from 1.0</h3>
+<h3 id="upgrading-from-1-0">Upgrading from 1.0</h3>
 <p>Run the installer again. Custom presets you saved in 1.0 pick up the default effect levels (0.7x, drift 50%).</p>
 <h3 id="known-issues">Known issues</h3>
 <ul>
 <li>Nitro detection still needs a check on more cars in game. If boosting does nothing, the Debug page shows whether ViceCam sees it.</li>
 <li>A very quick tap of an arrow or the D-pad can still reach the game while the menu is open, when the press lands between script ticks.</li>
 </ul>
+<p>[1.1.0]: https://github.com/etaif725/CineCam/releases/tag/v1.1.0</p>
 <h2 id="v1.0.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v1.0.0">1.0.0</a> - 2026-12-17</h2>
 <p>The first public release.</p>
 <h3 id="release-notes-4">Release notes</h3>
@@ -375,4 +387,5 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <ul>
 <li>Tested on VODKA 0.7.7 with GTA VI 1.0.2.1. Other builds may behave differently.</li>
 </ul>
+<p>[1.0.0]: https://github.com/etaif725/CineCam/releases/tag/v1.0.0</p>
 </main></body></html>

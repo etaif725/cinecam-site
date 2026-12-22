@@ -2,11 +2,11 @@
 
 Every notable change to CineCam lives here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [2.0] - TBD
+## [2.0.0] - 2026-12-21
 
 ### Release notes
 
-CineCam 2.0 rebuilds the menu for mid-drive changes and ships two overlay themes. Christmas is the default for this update. The named preset stays the same on cars. Motorcycles come up on Rider far, electric scooters come up on Scooter, and motorboats, speedboats and jet skis come up on Rider close. Each measured car frames that same look. F2 opens the menu and F3 toggles the camera. Focus, markers, the loadout, shops, look, reverse, steering and mouse capture stay vanilla. Auto-center still matches Console, Off, or 1.5 s.
+CineCam 2.0 is the holiday update. It rebuilds the menu for mid-drive changes and ships three overlay themes: Christmas, New Year 2027 and CineCam. Christmas is the default for this update. Four presets are new, the drone views no longer cost frame rate, and the double-click installer is now `Install CineCam.cmd`. The named preset stays the same on cars. Motorcycles come up on Rider far, electric scooters come up on Scooter, and motorboats, speedboats and jet skis come up on Rider close. Each measured car frames that same look. F2 opens the menu and F3 toggles the camera. Focus, markers, the loadout, shops, look, reverse, steering and mouse capture stay vanilla. Auto-center still matches Console, Off, or 1.5 s.
 
 ### Added
 - Camera, Navigation, Presets and More tabs, with the Christmas header art, logo and a large **V2.x.x** version over the trees.
@@ -32,6 +32,7 @@ CineCam 2.0 rebuilds the menu for mid-drive changes and ships two overlay themes
 - High drone and Arcade racer are gone. Flying drone sits closer and lower on cars and motorcycles. Chopper chase stays high.
 - Flying drone and Flying drone (dynamic) default to 21 ft back and 8 ft up, about a metre over the roof. Speed lift, bob and wander are much smaller, and the drone never climbs past about 10 ft over the car, so signs, signal arms and most bridges stay above the lens.
 - Flying drone no longer moves streaming focus onto the lens, raises the LOD scale, forces far vehicle draw, or sends collision requests every frame. That fixes the frame drop, the smearing and the LOD pops on the drone. Chopper chase keeps the lens streaming at a lower LOD scale, with collision requests twice a second.
+- Close shots leave world streaming to the game. Cinematic chase, Street chase, Low and tight, the Rider looks, Scooter and Coil V15 sit where the game's own camera would, so CineCam no longer sets streaming focus, an HD area or a streaming view for them. It only keeps the car on its detailed model. Far shots still stream for their own lens: Flying drone, Flying drone (dynamic), Chopper chase, and any look over about 20 ft up. A look near that height switches over at 20 ft and back below 16 ft, so streaming does not flicker. **More > Debug** shows `stream held` or `stream game` on the Camera row.
 - Motorcycle and scooter shots no longer jump up to look down on the rider. A wall, a close side wall or a pull-in now draws the camera straight in at its own height, and it stops at the edge of the bike instead of rising over the helmet or snapping back out.
 - Flying drone and Flying drone (dynamic) stay under a bridge. The drone's ground check looked down from 12 m over the lens, landed on top of the deck, and threw the drone up through the bridge, so it lost the car and sat inside the deck. It now looks down from just above the lens.
 - Leaving a bridge no longer snaps the camera. The bridge hold eases out over about two seconds, and a shot already closer than a car space is never pushed back under the deck.
@@ -72,6 +73,13 @@ CineCam 2.0 rebuilds the menu for mid-drive changes and ships two overlay themes
 - Docs now mention VODKA 0.8.1.
 
 ### Fixed
+- Coming out of Focus brings CineCam back in about a second. After Focus the frame rate climbs, and CineCam read that as a slowed clock, so the game camera could stay up for 5 to 20 seconds. Frame time now only carries Focus for a moment past the chord, the ability flags, the time scale or a draining meter. Focus also skips the full combat return delay, and in a mission it no longer counts as a firefight. `vise.log` names what held Focus last.
+- Backing up a hill keeps the rider in frame. The reverse shot read the hill as if the lens were still behind the car, so a nose-down car lifted the lens and tipped it down until the rider left the frame. Hill lift and lens tilt now follow the slope on the lens side, and the crest lift stays off while the lens is in front.
+- Low shots like Rider far no longer cut to a new height when the road rises under the lens. The ground floor snapped the lens up in one frame and dropped it back the same way. It now eases up over a few frames and settles back down slowly.
+- Right-stick look feels closer to vanilla. Yaw and pitch move together, the stick ramps in past the dead zone with a response curve, and a frame where the game camera holds still no longer swaps in a different speed. While the game camera is frozen, the stick uses the look speed learned from the game camera, so your Look Sensitivity carries over.
+- Looking up stops smoothly where the car would leave the frame. It used to stop in 2 degree steps, most visibly on close, narrow-lens presets like Rider close and Cinematic chase.
+- The F2 menu background fades smoothly. It used to draw the gradient in four flat bands with dark seams between them.
+- The phone camera and streaming apps render cleanly in a vehicle. Taking out the phone stops steering the game's streaming focus, HD area and streaming view at once. After the glide, the driving camera is removed instead of kept active behind the phone. CineCam also stays off while a phone app's own camera is on screen, even when the phone checks drop out, and comes back once the game camera returns.
 - Mouse and keyboard stay on VODKA's native look while CineCam is on. The script camera keeps look enabled, closing F2 gives the mouse back on that same tick, and chase look copies the game mouse instead of a second smoothed stick path.
 - On water the road band sits just above the surface. It used to lie on the water, or on the seabed when the ground query found the bottom.
 - Rider close on a motorboat, speedboat or jet ski sits just behind the stern. The hull length no longer scales that shot out like a chase cam.
@@ -89,13 +97,13 @@ CineCam 2.0 rebuilds the menu for mid-drive changes and ships two overlay themes
 - Collision passes through every vehicle and ped, including a failed entity-type read and an invalid hit handle on a car-sized body. Walls still stop the camera.
 - The lens keep-out gap is larger, so a bump, scrape or near miss cannot put the near plane through the mesh.
 - Keep-out always pushes the lens out of the car body, even when that move is longer than 2.5 m.
-- LOD hold raises the car to at least 2000, never below the distance the game already had, then restores it only when `GET_ENTITY_LOD_DIST` shows a confirmed drop. A lagging or stuck GET no longer rewrites LOD, and there is no keep-alive rewrite. Rewriting the detail distance rebuilds the drawable and pops the body. Streaming focus stays on the car. The HD area sits on the road ahead and only grows far enough to cover the lens, the car, and the asphalt 10 ft out. The radius never goes past 80 m, so road and lamp models keep their textures.
+- LOD hold raises the car to at least 2000, never below the distance the game already had, then restores it only when `GET_ENTITY_LOD_DIST` shows a confirmed drop. A lagging or stuck GET no longer rewrites LOD, and there is no keep-alive rewrite. Rewriting the detail distance rebuilds the drawable and pops the body. On far shots, streaming focus stays on the car and the HD area sits on the road ahead and only grows far enough to cover the lens, the car, and the asphalt 10 ft out. The radius never goes past 80 m, so road and lamp models keep their textures.
 - Burnout family follows the catalog body. A sports car is no longer promoted to the Far truck shot because its bounding box is long or wide.
 - Chase elevation now follows each measured car. A taller or longer hull scales distance and height from the box, and look up or down stays behind the tail or above the roof so the body does not clip out of frame or pop.
 - The Height slider raises and lowers the camera. It no longer rewrites pitch, so Height and Pitch stay separate on every body and preset.
 - Rider close keeps 10 ft back, 5 ft up, pitch -5 and FOV 60 on a motorcycle. Rider far keeps 18 ft back, 7 ft up, pitch -8 and FOV 60. Street chase on a motorcycle keeps its 13 ft, 6 ft, -13 and 80 degree look.
 - Collision keep-out uses the real box on large hulls, including yachts and aircraft, instead of falling back to a sedan box.
-- Road textures stay loaded beside the car, including the asphalt 10 ft ahead. The HD area sits on that road and stays tight enough for the lens, instead of growing into a wide bubble that starved the nearby surface.
+- On far shots, road textures stay loaded beside the car, including the asphalt 10 ft ahead. The HD area sits on that road and stays tight enough for the lens, instead of growing into a wide bubble that starved the nearby surface.
 - High drone, Flying drone and Chopper chase keep following the car through a hard turn or drift. The drift lean and the 360 flank stay on the traditional chase shots, so those higher views no longer jitter against them.
 - Camera collision ignores trees, bushes and leaves, so a trunk beside the road no longer yanks the shot. High drone and Flying drone wander 1 to 4 degrees in elevation, ease down before a bridge they can fit under, and climb over a gap that is too low.
 - High drone and Flying drone keep their own shot while reversing, spinning a 360, or holding a burnout.
@@ -113,12 +121,12 @@ CineCam 2.0 rebuilds the menu for mid-drive changes and ships two overlay themes
 - When a high camera sits inside a tree canopy, the shot eases to the clearer side of the road, turns back toward the car, and eases home when the view opens.
 - Flying drone stays off the road. The open-road floor is about 16 ft, a bridge or tunnel duck still clears the asphalt, and tree canopy no longer counts as a ceiling. High views prefetch collision along the lens and hold a higher LOD scale.
 - Chopper chase no longer has a searchlight beam. The toggle, follow delay and sway are gone from the menus.
-- The offline harness now has a pop oracle. It fails a tick when the script camera clips the body or the near plane, when the HD mesh drops, when LOD is rewritten on a mesh that is already held, or when focus or the HD area is lost. The pop scenes include traffic, a failed entity type, an invalid hit handle, close shots, walls, and every body. Vanilla view with CineCam off stays clear.
+- The offline harness now has a pop oracle. It fails a tick when the script camera clips the body or the near plane, when the HD mesh drops, when LOD is rewritten on a mesh that is already held, when a far shot loses focus or the HD area, or when a close shot steers streaming at all. The pop scenes include traffic, a failed entity type, an invalid hit handle, close shots, walls, and every body. Vanilla view with CineCam off stays clear.
 - RS look-behind no longer pulls the rear view in toward the car or pops the body. Collision used to carry the wall behind the car onto the new shot in front of it. Now the cut drops the old side's probes, and keep-out no longer eases the lens across the car. Release goes straight back to the distance the rear shot had, as long as the car has not moved.
 - A wall in front of the car moves the RS rear view at once, and the lens turns so the car keeps its place in the frame.
 - Camera probes skip your own car. A hit on the body that comes back without a usable handle counts as the car out to its measured box. A long hood, an SUV or van nose and a truck cab no longer read as a wall.
 - A passing car whose handle does not come back no longer pulls the camera in or lifts it, even for a frame. A roof probe looks for a car-height top first, and the camera holds its distance until it answers. Low barriers, tall walls and buses stay solid.
-- While RS or the reverse shot is up, the HD area sits on the road behind the car, where the lens is looking. On Chopper chase the streaming focus glides across the car on RS. It used to jump about 30 m in one frame.
+- On far shots, while RS or the reverse shot is up, the HD area sits on the road behind the car, where the lens is looking. On Chopper chase the streaming focus glides across the car on RS. It used to jump about 30 m in one frame.
 - A high camera buried in a tree canopy tilts just enough to keep the car in frame.
 - Flying drone elevation drift starts from the same point each time a flight view comes up, so earlier drives no longer change it.
 - The harness covers RS with a wall behind and in front of the car, an invalid hit on your own car, invalid traffic in the first frames, the HD area and chopper focus on RS, and RS in the pop oracle, parked and at speed.
@@ -126,7 +134,7 @@ CineCam 2.0 rebuilds the menu for mid-drive changes and ships two overlay themes
 
 ### Upgrading from 1.3
 
-Run the installer again. A 1.3 save keeps its camera look. Old 2.0 category saves stay unused for the live camera. The saved global preset and look win. Custom presets stay. Auto-center stays as saved.
+Run the installer again. Earlier releases installed as `vicecam.luau` and `lib\vicecam_*.luau`, and 2.0 keeps those names, so the installer replaces a ViceCam 1.3.0 or older install in place. It also removes CoilCam scripts, retired `vicecam_*.luau` modules, and the old `ViceCam_*.png` menu art. A 1.3 save keeps its camera look. Settings stay in `scripts\.data\vicecam.json`. Old 2.0 category saves stay unused for the live camera. The saved global preset and look win. Custom presets stay. Auto-center stays as saved. Old Page Up and Page Down binds move to F2 and F3.
 
 ## [1.3.0] - 2026-12-19
 
