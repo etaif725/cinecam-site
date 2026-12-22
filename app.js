@@ -5,14 +5,17 @@ const sourceFor=i=>replacements[files[i]];
 function art(i,mode=''){
  const e=new Image();e.className='art';e.alt=files[i].replace(/-/g,' ');
  if(mode==='thumb')e.loading='lazy';
- e.src='media/'+posterKey(i)+'.png';return e
+ if(mode!=='hold')e.src='media/'+posterKey(i)+'.png';return e
 }
 // Start the artwork interval only after the poster is visible and decoded.
 const clipFor=key=>(demoSets[key]&&demoSets[key][0][1])||demoFiles[key]||'';
+const frameSrc=name=>'media/'+String(name).replace(/\.(mp4|webm)$/i,'.jpg');
 function feature(host,i,mode,report=()=>{}){
- const poster=art(i),key=files[i],set=mode==='demo'&&demoSets[key];
+ const key=files[i],set=mode==='demo'&&demoSets[key];
  let file=(mode==='demo'&&clipFor(key))||sourceFor(i),video=/\.(webm|mp4)(?:[?#]|$)/i.test(file||'');
- host.prepend(poster);report('Concept art');
+ const poster=art(i,video&&mode==='demo'?'hold':''),stillLabel=video&&mode==='demo'?'Preview':'Concept art';
+ if(video&&mode==='demo')poster.src=frameSrc(file);
+ host.prepend(poster);report(stillLabel);
  if(!file)return ()=>{};
  const clip=make(video?'video':'img','','art capture'),manual=mode==='demo'&&video;
  let visible=false,ready=false,elapsed=false,started=false,shown=false,failed=false,timer,disposed=false,play;
@@ -25,13 +28,13 @@ function feature(host,i,mode,report=()=>{}){
   if(play)play.hidden=true;
   if(video)clip.play().catch(()=>{if(mode==='tile'&&visible)reset()});
   report('Gameplay');
-  if(player){button.hidden=false;button.textContent='Artwork'}
+  if(player){button.hidden=false;button.textContent=manual?'Still':'Artwork'}
  }
  function reset(){
   shown=false;elapsed=false;clearTimeout(timer);clip.classList.remove('playing');poster.classList.remove('covered');
   if(video)clip.pause();
   if(play){play.hidden=false;play.disabled=false;play.textContent='▶';play.classList.remove('loading')}
-  report('Concept art');
+  report(stillLabel);
   if(player)button.hidden=true;
  }
  function load(){
@@ -71,7 +74,7 @@ function feature(host,i,mode,report=()=>{}){
    const pick=document.createElement('div');pick.className='clipPick';
    set.forEach(([label,name],n)=>{
     const b=document.createElement('button');b.type='button';b.textContent=label;if(!n)b.className='on';
-    b.onclick=e=>{e.stopPropagation();if(file===name)return;file=name;pick.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.className='on';reset();clip.removeAttribute('src');clip.load()};
+    b.onclick=e=>{e.stopPropagation();if(file===name)return;file=name;poster.src=frameSrc(name);pick.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.className='on';reset();clip.removeAttribute('src');clip.load()};
     pick.append(b)
    });
    host.append(pick)
@@ -173,7 +176,7 @@ function chooseDemo(i){
  }
 }
 presets.forEach(([name],i)=>{
- const b=btn('',()=>chooseDemo(i)),img=new Image();img.alt='';img.src='media/'+posterKey(angles[i])+'.png';img.loading='lazy';
+ const b=btn('',()=>chooseDemo(i)),img=new Image(),frame=clipFor(files[angles[i]]);img.alt='';img.src=frame?frameSrc(frame):'media/'+posterKey(angles[i])+'.png';img.loading='lazy';
  const still=make('div','','still');still.append(img);
  if(clipFor(files[angles[i]]))still.append(make('i','▶','reelPlay'));
  b.title=name;b.setAttribute('aria-label',name);b.append(still,make('span',i===7?'Dynamic drone':name));$('reel').append(b)
