@@ -6,7 +6,7 @@
 <title>CineCam · Report a bug</title>
 <meta name="description" content="How to send a CineCam bug report. Nothing is collected unless you record a session and send it.">
 <link rel="stylesheet" href="style.css?v=13">
-<link rel="stylesheet" href="report.css?v=2">
+<link rel="stylesheet" href="report.css?v=7">
 </head>
 <body class="report" id="top">
 <header>
@@ -16,7 +16,7 @@
     <a href="index.html#gallery">Gallery</a>
     <a href="index.html#options">Settings</a>
     <a href="index.html#controls">FAQ</a>
-    <a href="report.html">Report a bug</a>
+    <a href="report.html" aria-current="page">Report a bug</a>
   </nav>
   <button id="season" type="button">❄ Christmas</button>
   <a class="pill" href="https://github.com/etaif725/CineCam/releases/latest" target="_blank" rel="noopener noreferrer">Download Mod ↗</a>
@@ -119,6 +119,7 @@ function setReport(n){
  season.textContent=({'New Year':'✦ 2027','CineCam':'✦ CineCam','Christmas':'❄ Christmas'})[n];
  season.title='Switch to '+seasons[(seasons.indexOf(n)+1)%3];
  document.documentElement.style.background=getComputedStyle(document.body).backgroundColor;
+ document.documentElement.style.setProperty('--pageBG', getComputedStyle(document.body).backgroundColor);
  saveTheme(n)
 }
 setReport(activeSeason(true));followTheme(setReport);

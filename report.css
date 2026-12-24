@@ -1,15 +1,19 @@
-body.report{padding-top:96px}
+body.report{padding-top:108px}
+body.report.newyear{--night:#040d20;--glass:#08162ced;--panel:#112b4d;--pink:#ffcf77;--gold:#ffe2a6;--aqua:#9edcff;--line:#9ecaff42;background:var(--night)}
+body.report.newyear em{background-image:linear-gradient(175deg,#fff4cf,#ffbf60 75%)}
+body.report.newyear p,body.report.newyear .reportHero .lead,body.report.newyear .reportNote p,body.report.newyear .reportSteps p,body.report.newyear .reportHelp p{color:#d7e6f5}
+html:has(body.report.newyear){background:#040d20}
 .reportPage{width:min(88%,1180px);margin:0 auto;padding:10px 0 48px}
-.reportPage section,
-.reportPage > p{width:auto;max-width:none;margin:0;padding:0;border:0}
-.reportHero{padding:0 0 6px}
+.reportPage > section,
+.reportPage > p{width:auto;max-width:none;margin-left:0;margin-right:0;border-bottom:0}
+.reportHero{padding:0 0 8px}
 .reportHero h1{font-size:clamp(52px,7.2vw,96px);margin:8px 0 14px;line-height:1.02;overflow:visible}
 .reportHero .lead{max-width:42rem;margin:0;font-size:clamp(17px,1.35vw,21px);line-height:1.55;color:#e7efe9}
 .reportNote{margin:22px 0 0;padding:16px 20px;border:1px solid var(--line);border-radius:20px;background:var(--panel);max-width:none}
 .reportNote p{margin:0;max-width:none;color:#e7efe9}
-.reportBlock{margin-top:28px}
-.reportBlock h2{font-size:clamp(34px,4vw,58px);margin:0 0 14px;line-height:1.02}
-.reportSteps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.reportPage .reportBlock{margin-top:36px;padding:0}
+.reportBlock h2{font-size:clamp(34px,4vw,58px);margin:0 0 16px;line-height:1.02}
+.reportSteps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .reportSteps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;margin:0;padding:16px 18px;border:1px solid var(--line);border-radius:20px;background:#ffffff08}
 .reportSteps b{display:grid;place-content:center;width:52px;height:52px;border-radius:50%;background:var(--pink);color:#140919;font:700 22px/1 DM,Arial,sans-serif}
 .reportSteps strong{display:block;margin:2px 0 6px;font-size:18px;color:#fff}
@@ -19,7 +23,7 @@ body.report{padding-top:96px}
 .reportCards h2{font-size:clamp(26px,2.8vw,38px);margin:0 0 12px;line-height:1.05}
 .reportCards ul{margin:0;padding-left:20px}
 .reportCards li{margin:8px 0;color:#e4eee8;max-width:none}
-.reportHelp{margin-top:28px;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:#ffffff08}
+.reportPage .reportHelp{margin-top:28px;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:#ffffff08}
 .reportHelp h2{font-size:clamp(26px,2.8vw,38px);margin:0 0 10px;line-height:1.05}
 .reportHelp p{margin:0 0 16px;max-width:46rem;color:#d7e4dc}
 .reportHelp .pill{margin-top:4px}
@@ -28,8 +32,12 @@ body.report{padding-top:96px}
 .reportPage a.pill:visited{color:#140919}
 .reportPage a.pill:hover{background:#fff;color:#171227}
 .reportPage code{color:var(--gold)}
+body.report:before{content:"";position:fixed;top:0;left:0;right:0;height:92px;background:var(--night);z-index:39;pointer-events:none}
+body.report header{background:var(--night)}
+html:has(body.report){scroll-padding-top:112px}
 body.report header #links a{color:#fff}
-body.report header #links a:hover{color:var(--aqua);background:#ffffff15}
+body.report header #links a:hover,
+body.report header #links a[aria-current]{color:var(--aqua);background:var(--panel)}
 body.report header .pill,
 body.report header .pill:visited{color:#140919}
 body.report header .pill:hover{color:#171227}
@@ -38,10 +46,13 @@ body.report header #season:hover{color:var(--aqua)}
 body.report footer .pill,
 body.report footer .pill:visited{color:#140919}
 @media(max-width:820px){
- body.report{padding-top:78px}
+ body.report{padding-top:86px}
+ body.report:before{height:76px}
+ body.report #links{background:var(--night)}
  .reportPage{width:92%;padding-top:8px}
  .reportHero h1{font-size:clamp(42px,12vw,64px)}
  .reportCards{grid-template-columns:1fr}
  .reportSteps li{grid-template-columns:42px minmax(0,1fr);padding:14px}
  .reportSteps b{width:42px;height:42px;font-size:18px}
+ .reportPage .reportHelp{padding:18px 16px}
 }
