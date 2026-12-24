@@ -394,15 +394,29 @@ const optionsData = [
   {
     "category": "Debug",
     "name": "Bug report",
-    "label": "Not submitted",
-    "range": "Saved on this PC after you submit",
-    "help": "Lives on More → Debug. A report stays on the PC until you run Send CineCam report."
+    "label": "Not recording",
+    "range": "Idle until you record",
+    "help": "Lives on More → Debug. Nothing is collected until you press Record session."
   },
   {
     "category": "Debug",
-    "name": "Submit bug report",
-    "label": "Confirm",
+    "name": "Record session",
+    "label": "Start",
+    "range": "Local recording only",
+    "help": "Starts recording this ride on this PC. Nothing is sent yet."
+  },
+  {
+    "category": "Debug",
+    "name": "Stop recording",
+    "label": "Stop",
     "range": "Local save only",
-    "help": "Confirm Submit bug report to keep this session on this PC. Nothing is sent until you run Send CineCam report and type YES."
+    "help": "Stops recording and keeps the session on this PC. Nothing is sent yet."
+  },
+  {
+    "category": "Debug",
+    "name": "Send report",
+    "label": "Send",
+    "range": "Marks the recording",
+    "help": "Marks the stopped recording. Then run Send CineCam report. It sends immediately."
   }
 ];

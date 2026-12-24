@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CineCam · Report a bug</title>
-<meta name="description" content="How to send a CineCam bug report. Nothing is collected unless you choose to send it.">
-<link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="report.css?v=1">
+<meta name="description" content="How to send a CineCam bug report. Nothing is collected unless you record a session and send it.">
+<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="report.css?v=2">
 </head>
 <body class="report" id="top">
 <header>
@@ -14,9 +14,9 @@
   <nav id="links">
     <a href="index.html#shots">Cameras</a>
     <a href="index.html#gallery">Gallery</a>
-    <a href="index.html#install">Install</a>
+    <a href="index.html#options">Settings</a>
     <a href="index.html#controls">FAQ</a>
-    <a href="report.html" aria-current="page">Report a bug</a>
+    <a href="report.html">Report a bug</a>
   </nav>
   <button id="season" type="button">❄ Christmas</button>
   <a class="pill" href="https://github.com/etaif725/CineCam/releases/latest" target="_blank" rel="noopener noreferrer">Download Mod ↗</a>
@@ -26,11 +26,11 @@
   <section class="reportHero">
     <small>CineCam 2.1.1</small>
     <h1>Report a <em>bug.</em></h1>
-    <p class="lead">If a ride goes wrong, you can send CineCam the details from that session. Nothing leaves your PC unless you choose to send it.</p>
+    <p class="lead">If a ride goes wrong, record that session, stop the recording, then send it. CineCam collects nothing from a ride unless you record it.</p>
   </section>
 
   <div class="reportNote">
-    <p>CineCam does not upload a report while you drive. Install sharing is a separate optional question after setup.</p>
+    <p>A report leaves your PC only after you press Send report and run Send CineCam report. Install sharing is a separate optional question after setup.</p>
   </div>
 
   <section class="reportBlock">
@@ -40,7 +40,7 @@
         <b>1</b>
         <div>
           <strong>Install CineCam and start driving</strong>
-          <p>Use CineCam 2.1.1 or newer. Get in a car in story mode so the session is running.</p>
+          <p>Use CineCam 2.1.1 or newer. Get in a car in story mode so CineCam is running.</p>
         </div>
       </li>
       <li>
@@ -53,22 +53,22 @@
       <li>
         <b>3</b>
         <div>
-          <strong>Confirm Submit bug report</strong>
-          <p>Choose <code>Submit bug report</code>. The menu asks you to confirm, so a report is not saved by accident. Confirm it. CineCam keeps that ride on this PC. Nothing is uploaded yet.</p>
+          <strong>Record session</strong>
+          <p>Choose <code>Record session</code>. CineCam starts keeping that ride on this PC. Nothing is uploaded.</p>
         </div>
       </li>
       <li>
         <b>4</b>
         <div>
-          <strong>Run Send CineCam report</strong>
-          <p>You can close the game first. Open the CineCam folder and double-click <code>Send CineCam report.cmd</code>.</p>
+          <strong>Stop recording</strong>
+          <p>When you have what you need, choose <code>Stop recording</code>. The session stays on this PC. Nothing is sent yet.</p>
         </div>
       </li>
       <li>
         <b>5</b>
         <div>
-          <strong>Type YES to send it</strong>
-          <p>Type <code>YES</code> and press Enter. That is the only time a report is uploaded.</p>
+          <strong>Send the report</strong>
+          <p>Choose <code>Send report</code>. Then open the CineCam folder and double-click <code>Send CineCam report.cmd</code>. It sends that recording as soon as you run it.</p>
         </div>
       </li>
     </ol>
@@ -78,16 +78,16 @@
     <article>
       <h2>What gets sent</h2>
       <ul>
-        <li>CineCam version, input mode, camera preset and session length.</li>
-        <li>The Debug rows from that ride, plus settings, events, samples and script errors.</li>
+        <li>CineCam version, input mode, camera preset and how long you recorded.</li>
+        <li>The Debug rows from that recording, plus settings, events, samples and script errors.</li>
         <li>The report is stored in English, whichever language the mod menu is using.</li>
       </ul>
     </article>
     <article>
       <h2>What stays private</h2>
       <ul>
-        <li>No report is sent while you drive.</li>
-        <li>Confirming Submit bug report only keeps the session on this PC.</li>
+        <li>If you never press Record session, CineCam collects nothing from that ride.</li>
+        <li>Stop recording only keeps the session on this PC.</li>
         <li>The website menu preview cannot send a real report. Use the game, then Send CineCam report.</li>
       </ul>
     </article>
@@ -95,7 +95,7 @@
 
   <section class="reportHelp">
     <h2>If the sender cannot find a session</h2>
-    <p>Open Debug again, confirm Submit bug report, then run Send CineCam report from the same extracted CineCam folder you installed from. After a VISE update, run <code>Install CineCam.cmd</code> again so the scripts stay current.</p>
+    <p>Open Debug again, press Record session, Stop recording, then Send report. Run Send CineCam report from the same extracted CineCam folder you installed from. After a VISE update, run <code>Install CineCam.cmd</code> again so the scripts stay current.</p>
     <a class="pill" href="https://github.com/etaif725/CineCam/releases/latest" target="_blank" rel="noopener noreferrer">Download the latest CineCam zip ↗</a>
   </section>
 </main>
@@ -123,11 +123,12 @@ function setReport(n){
 }
 setReport(activeSeason(true));followTheme(setReport);
 document.getElementById('season').onclick=()=>setReport(seasons[(seasons.indexOf(activeSeason())+1)%3]);
-const links=document.getElementById('links'),burger=document.getElementById('burger');
+const links=document.getElementById('links'),burger=document.getElementById('burger'),header=document.querySelector('header');
 function expand(on){links.classList.toggle('open',on);burger.setAttribute('aria-expanded',on);burger.textContent=on?'×':'☰'}
 burger.onclick=()=>expand(!links.classList.contains('open'));
 document.addEventListener('click',e=>{if(e.target!==burger)expand(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){expand(false);burger.focus()}});
+addEventListener('scroll',()=>header.classList.toggle('compact',scrollY>64),{passive:true});
 let reportPeriod=seasonDefault();
 setInterval(()=>{if(reportPeriod!==seasonDefault()){reportPeriod=seasonDefault();setReport(reportPeriod)}},1000)
 </script>

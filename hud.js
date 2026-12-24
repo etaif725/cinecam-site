@@ -13,7 +13,7 @@ const pages={
  Hotkeys:'@Open menu|@Toggle CineCam|@Override preset key|@Override preset pad|!Reset hotkeys|:Also in VISE Menu',
  'Saved settings':'!Save settings|Load saved settings on start|!Load saved settings now|!Delete saved settings|:Saved',
  About:'?Credits',
- Debug:':Camera|:Collision|Probes see foliage|:Last key|:Motion|:Effects|:Combat|:Scene|:Route|:Next turn|:Road band|:Objects|:Projection|:Raster|:VISE Menu|:Bug report|!Submit bug report'
+ Debug:':Camera|:Collision|Probes see foliage|:Last key|:Motion|:Effects|:Combat|:Scene|:Route|:Next turn|:Road band|:Objects|:Projection|:Raster|:VISE Menu|:Bug report|!Record session|!Stop recording|!Send report'
 };
 for(const name in pages)pages[name]=pages[name].split('|');
 const tabs=Object.keys(pages).slice(0,4);
@@ -59,8 +59,10 @@ const help={
  "Saved settings": "Save the live look, family zoom, Auto-center and theme.",
  "About": "Credits, version and the CineCam disclaimer.",
  "Debug": "Live state of the camera, route, arrows and probes.",
- "Bug report": "Not submitted. A real report stays on the PC until you run Send CineCam report.",
- "Submit bug report": "The site preview does not save a session. In the game, confirm it, then run Send CineCam report and type YES.",
+ "Bug report": "Not recording. CineCam collects nothing from a ride until you record it.",
+ "Record session": "Start recording this ride. The site preview does not save a real session.",
+ "Stop recording": "Stop recording and keep the session on this PC. Nothing is sent yet.",
+ "Send report": "Mark the stopped recording. Then run Send CineCam report. It sends immediately.",
  "Close": "Close the CineCam menu.",
  "Input mode": "Controller looks with the right stick. MKB looks with the mouse. MKB sets Auto-center to Off.",
  "Mode": "Hotkey: the camera key switches the view. Auto: it turns on when you get in a vehicle.",
@@ -206,7 +208,7 @@ function naming(k){
 }
 function act(k){
  if(k==='Close')return closeHud();
- if(k==='Submit bug report')return toast('Preview only. In the game, confirm it, then run Send CineCam report.');
+ if(k==='Record session'||k==='Stop recording'||k==='Send report')return toast('Preview only. In the game, record the session, stop it, then send it.');
  if(['Rename','Delete','Save to'].includes(k)&&!user())return toast('Select a custom preset first');
  if(k.endsWith(' hex')||['Rename','Save as new preset'].includes(k)||k==='Save preset'&&!user())return naming(k);
  if(k==='Save preset'||k==='Save to'){user().data=snapshot();modified=false}
@@ -230,7 +232,7 @@ function activate(code){
 }
 function finishBind(value){if(!capture)return;clearTimeout(window.bindTimer);if(value)state[capture]=value;capture=null;persist();draw(true);toast(value?'Bound to '+value:'Rebind cancelled')}
 function info(k){
- return ({Body:state['Pin this vehicle']==='Auto'?(state.vehicle||'Sports'):state['Pin this vehicle'],Saved:profile?'Yes':'No','Also in VISE Menu':'F4 / Insert','VISE Menu':'F4 / Insert',Camera:activeName(),'Last key':last,Effects:state['Effects strength']+'×','Chopper beam':state['Chase helicopter light beam']?'On':'Off','Road band':state['Road line']?'On':'Off',Disclaimer:'','Bug report':'Not submitted'})[k]??'No telemetry'
+ return ({Body:state['Pin this vehicle']==='Auto'?(state.vehicle||'Sports'):state['Pin this vehicle'],Saved:profile?'Yes':'No','Also in VISE Menu':'F4 / Insert','VISE Menu':'F4 / Insert',Camera:activeName(),'Last key':last,Effects:state['Effects strength']+'×','Chopper beam':state['Chase helicopter light beam']?'On':'Off','Road band':state['Road line']?'On':'Off',Disclaimer:'','Bug report':'Not recording'})[k]??'No telemetry'
 }
 function value(k){
  if(k==="Overlay theme"&&state[k]==='New Year')return 'New Year 2027';

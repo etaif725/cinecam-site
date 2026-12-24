@@ -8,11 +8,11 @@ Every notable change to CineCam lives here. The format follows [Keep a Changelog
 
 CineCam 2.1.1 is ready for VISE 0.9.8 in story mode.
 
-The installer looks for VISE, asks the setup questions, and can share those answers if you agree. Debug can save a session bug report on this PC. Send CineCam report asks again before anything is posted. Reports stay in English, whichever language the mod is using.
+The installer looks for VISE, asks the setup questions, and can share those answers if you agree. Debug records a session only after you press Record session. Stop recording keeps it on this PC. Send report, then Send CineCam report, posts it. Reports stay in English, whichever language the mod is using.
 
 - The installer finds VISE and asks language, input, start mode and camera.
 - After install, sharing those answers is optional.
-- More > Debug > Submit bug report saves the session on this PC. Send CineCam report is the only upload path.
+- More > Debug records a bug report only after Record session. Stop recording keeps it on this PC. Send report marks it, and Send CineCam report posts it.
 - Install notes talk about the VISE scripts folder.
 
 ## [2.1.0] - 2026-12-23
