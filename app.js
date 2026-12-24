@@ -91,7 +91,7 @@ function feature(host,i,mode,report=()=>{}){
   if(video){clip.pause();clip.removeAttribute('src');clip.load()}clip.remove()}
 }
 let clearDemo=()=>{},clearView=()=>{},tiles=[];
-if(releaseURL){$('get').href=releaseURL;$('get').textContent='Releases ↗'}
+if($('get')){$('get').href=releaseURL||'https://github.com/etaif725/CineCam/releases/latest';$('get').textContent='Download Mod ↗';$('get').target='_blank';$('get').rel='noopener noreferrer'}
 let heroIndex=0,heroTimer,heroRequest=0,heroVisible=true,paused=false;
 const reelOrder=[31,29,27,10,0,25,26,4,8,17,32,24,5,11,3,9,1,6,7,2,12,13,14,15,16,18,19,20,21,22,23,28,30];
 function scheduleHero(){
@@ -257,7 +257,7 @@ function reference(c='All'){
  $('results').replaceChildren();[...$('groups').children].forEach(b=>b.classList.toggle('active',b.textContent===c));
  if(c!==group)limit=8;
  group=c;
- const rows=optionsData.filter(o=>(c==='All'||o.category===c)&&[o.name,o.label,o.range,o.help].join(' ').toLowerCase().includes($('search').value.trim().toLowerCase()));
+ const rows=optionsData.filter(o=>c==='All'||o.category===c);
  const count=smallScreen.matches?Math.min(rows.length,limit):rows.length;
  $('matchCount').textContent=count+' of '+rows.length+' settings';
  for(const o of rows.slice(0,count)){
@@ -274,7 +274,7 @@ function reference(c='All'){
  if(!$('results').children.length)$('results').textContent='No matching settings.';$('results').scrollTop=0
 }
 for(const c of ['All',...new Set(optionsData.map(o=>o.category))])$('groups').append(btn(c,()=>reference(c)));
-$('search').oninput=()=>{limit=8;reference(group)};reference();
+reference();
 
 for(const table of document.querySelectorAll('table')){
  const labels=Array.from(table.tHead.rows[0].cells,h=>h.textContent);

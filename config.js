@@ -1,6 +1,6 @@
 const releaseURL = "https://github.com/etaif725/CineCam/releases/latest";
 const shots = [
- {title:"Chopper chase",text:"Your view stays between 85 and 115 ft in the open. Watch the lens zoom as you turn, then drop to street height in a tunnel."},
+ {title:"Chopper chase",text:"Your view stays between 85 and 115 ft in the open. A building on the right cuts to the left side. In a crash the heli stays put, zooms in and the game runs in slow motion."},
  {title:"Flying drone",text:"Both drone modes fly under the deck. They stay low through closely spaced spans and rise gently once the road opens up."},
  {title:"Vehicle framing",text:"Keep your favorite preset as you switch cars. CineCam adjusts the framing to fit each measured body. Motorcycles start on Rider far. Use Pin this vehicle to correct a missed body type."},
  {title:"Burnout & 360°",text:"Choose Close, Mid or Far for each vehicle family. The 360° shot follows your choice, and the tire view pulls back for a longer or wider body."},
@@ -19,7 +19,7 @@ const presets=[
   6.0,
   50,
   1.5,
-  "Start here for a low, steady chase. The narrow lens brings the skyline closer. Drift through a corner and the camera hangs back so you can see the whole slide."
+  "Start here for a low chase that moves like a camera car. A launch drops the lens back. A corner turns the lens toward the exit and banks the horizon."
  ],
  [
   "Coil V15",
@@ -70,7 +70,7 @@ const presets=[
   "Follow just above the roof and look through corners. The drone dips under bridges without changing its lens or pulling right up to the car. Free look is off."
  ],
  [
-  "Flying drone (dynamic)",
+  "Dynamic drone",
   21.0,
   8.0,
   64,
@@ -83,7 +83,7 @@ const presets=[
   100.0,
   62,
   0.4,
-  "Watch the chase from about 100 ft up, slightly to one side. Under a bridge the camera drops to street level, then climbs back out. Free look is off."
+  "Watch the chase from about 100 ft up, on the right of the car. A building on that side cuts to the left. In a crash the heli zooms in with a slight tilt, in slow motion. Free look is off."
  ],
  [
   "Low and tight",
@@ -97,15 +97,15 @@ const presets=[
 const guides=[
  {
   "title": "Look around",
-  "text": "Swing the right stick or hold right-click and move the mouse. Controller can recenter during acceleration or reverse. MKB keeps the angle. Both Flying drone modes and Chopper chase lock free look."
+  "text": "Move the right stick or the mouse. The shot follows the game camera. Set VODKA auto-center to Off for mouse look. Flying drone, Dynamic drone and Chopper chase keep CineCam's own shot."
  },
  {
   "title": "Reverse flip",
-  "text": "Back up to glide in front of the car. Looking around delays the flip. Accelerate to return behind the car. Boats never flip."
+  "text": "Chase, rider, scooter and saved presets keep CineCam in reverse. With a controller, Reverse flip swings that shot to the front. A mouse keeps its own angle. Flying drone, Dynamic drone and Chopper chase keep their own shot."
  },
  {
   "title": "Look behind",
-  "text": "Hold the right stick click while stopped or moving forward for an instant rear view. The lens settings stay put. Release to return. Boats can drift while you look."
+  "text": "Hold RS or your look-behind key for an instant rear view, forward or backward. The lens settings stay put. Release to return to the angle you had."
  },
  {
   "title": "Crests and hills",
@@ -153,7 +153,7 @@ const guides=[
  },
  {
   "title": "Focus and quick navigation",
-  "text": "Click both sticks for Focus highlights. Hold D-pad Down to check markers or set a destination. The game camera takes over for both."
+  "text": "Click both sticks for Focus or a highlight. The CineCam shot stays at the same angle, distance and lens. Hold D-pad Down to check markers, and the game camera takes over for that."
  },
  {
   "title": "Loadout",

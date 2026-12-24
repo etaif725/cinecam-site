@@ -88,7 +88,7 @@ const optionsData = [
     "name": "Drone auto-zoom",
     "label": "On",
     "range": "On / Off",
-    "help": "More \u2192 Camera extras. Flying drone and Flying drone (dynamic) zoom with the road and the car speed. Off holds the preset lens"
+    "help": "More \u2192 Camera extras. Flying drone and Dynamic drone zoom with the road and the car speed. Off holds the preset lens"
   },
   {
     "category": "Camera",
@@ -116,21 +116,28 @@ const optionsData = [
     "name": "Reverse flip",
     "label": "On",
     "range": "On / Off",
-    "help": "Glides to the front while you back up (never on boats)"
+    "help": "With a controller, backing up swings the chase shot to the front. A mouse keeps its own angle"
+  },
+  {
+    "category": "Camera",
+    "name": "Language",
+    "label": "English",
+    "range": "English / Español / Русский / Українська / Français / Deutsch / Português",
+    "help": "Lives on More. Changes the F2 menu text. Names you typed yourself stay as saved"
   },
   {
     "category": "Camera",
     "name": "Input mode",
     "label": "Controller",
     "range": "Controller / MKB",
-    "help": "Lives on More \u2192 Input. Controller looks with the right stick. MKB holds right click and moves the mouse. Left click is the controller right trigger. MKB sets Auto-center to Off"
+    "help": "Lives on More \u2192 Input. Controller looks with the right stick. MKB looks with the mouse and sets Auto-center to Off. Set VODKA Vehicle camera auto-center to Off as well"
   },
   {
     "category": "Camera",
     "name": "Look around",
     "label": "On",
     "range": "On / Off",
-    "help": "Controller looks with the right stick. MKB holds right click and moves the mouse. Auto-center decides when the shot returns behind the car. Flying drone, Flying drone (dynamic) and Chopper chase keep this off"
+    "help": "The shot follows the gameplay camera. Mouse and stick look stay with the game. Flying drone, Dynamic drone and Chopper chase keep CineCam's own shot"
   },
   {
     "category": "Camera",

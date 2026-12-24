@@ -2,6 +2,27 @@
 
 Every notable change to CineCam lives here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - 2026-12-23
+
+### Release notes
+
+CineCam 2.1.0 is ready for VODKA 0.9.2 with VISE 0.9.8 in story mode.
+
+New animation engine, updated for VISE 0.9.x, with many bug fixes and quality of life changes. Cinematic chase now moves like a camera car.
+
+Pure vanilla control for player input. CineCam doesn't alter your experience. Flying drone, Dynamic drone and Chopper chase keep CineCam's own shot, because those three are specific experiences.
+
+CineCam is a controller-first console driving camera. Mouse and keyboard stay simulated either way. MKB support may be lacking for the time being. Better MKB support is planned for the future.
+
+- Chase, rider, scooter and saved presets keep the CineCam shot in reverse. Look-behind works from R3 or your own key.
+- Preset positions are back where 2.0.0 had them.
+- Street chase rises before a short bridge or ramp so the road ahead stays in view.
+- Look-behind on Flying drone and Dynamic drone holds the car steady.
+- Chopper chase sits on the right of the car. In a crash the heli zooms in with a slight tilt, in slow motion.
+- Focus and highlights keep the camera view.
+- The F2 menu comes in English, Spanish, Russian, Ukrainian, French, German and Portuguese.
+- Set Cinematic Vehicle Crash Frequency to 0 and Idle Camera to Off under Settings → Camera → Cinematic.
+
 ## [2.0.0] - 2026-12-21
 
 ### Release notes
@@ -214,7 +235,7 @@ The chase camera now ducks under low ceilings and rises over walls to keep your 
 - A Collision row on the Debug page shows what stopped the camera and whether the car is in view. Probes see foliage is off by default, so trees and leaves stay out of the shot.
 
 ### Removed
-- **Motion blur** and **Scenery warp** are gone from both menus. GTA VI 1.0.2.1 doesn't draw blur on a script camera, and it has no warp effect a script can play, so neither switch did anything. ViceCam still clears any blur an older version left on the camera.
+- **Motion blur** and **Scenery warp** are gone from both menus. 1.0.2.1 doesn't draw blur on a script camera, and it has no warp effect a script can play, so neither switch did anything. ViceCam still clears any blur an older version left on the camera.
 - **Size** and **Hide behind objects** are gone from the Arrows menus. Game objects come in one size, and the game covers them by itself. Saved files that still have them load fine.
 
 ### Fixed
@@ -331,7 +352,7 @@ The first public release.
 
 ### Release notes
 
-ViceCam gives you full control of the car camera in GTA VI. Put it anywhere from bumper-close to a high drone, swing it around with your mouse, and follow your route with glowing 3D turn arrows that sit right in the street. It starts on the Coil V15 drone view, and from there the shot is yours.
+ViceCam gives you full control of the car camera. Put it anywhere from bumper-close to a high drone, swing it around with your mouse, and follow your route with glowing 3D turn arrows that sit right in the street. It starts on the Coil V15 drone view, and from there the shot is yours.
 
 - Eight built-in camera presets, including two close-up Rider views for motorcycles, plus ten slots for your own
 - 3D turn arrows in mission pink or waypoint blue, covered by the buildings and cars in front of them
@@ -339,7 +360,7 @@ ViceCam gives you full control of the car camera in GTA VI. Put it anywhere from
 - A GTA IV-style drunk cam for cars and bikes
 - An in-game menu on Page Up, with the same settings in VISE Menu
 
-Needs VODKA 0.7.x and VISE 0.7.0 or newer with vise-luau.asi enabled, on GTA VI 1.0.2.1.
+Needs VODKA 0.7.x and VISE 0.7.0 or newer with vise-luau.asi enabled, on 1.0.2.1.
 
 ### Added
 
@@ -384,6 +405,6 @@ Early test builds were called CoilCam. The installer removes the old CoilCam scr
 
 ### Known issues
 
-- Tested on VODKA 0.7.7 with GTA VI 1.0.2.1. Other builds may behave differently.
+- Tested on VODKA 0.7.7 with 1.0.2.1. Other builds may behave differently.
 
 [1.0.0]: https://github.com/etaif725/CineCam/releases/tag/v1.0.0

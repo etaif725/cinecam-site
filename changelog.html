@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CineCam · Changelog</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hud.css"><style>
-body{max-width:850px;margin:auto;padding:0 5vw 10vh;box-sizing:content-box}aside{position:sticky;top:0;padding:15px 0;background:var(--night);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:5px;z-index:1}aside a{font:bold 13px monospace;padding:8px;border-radius:20px;background:var(--panel)}aside a:first-child{margin-right:auto;background:none;color:var(--aqua)}h1{font-size:clamp(54px,10vw,108px);margin:55px 0 20px}h2{font-size:clamp(34px,6vw,58px);border-top:1px solid var(--line);padding-top:36px;margin:65px 0 0;color:var(--gold)}h3{font:700 23px DM;text-transform:none;letter-spacing:0;color:var(--aqua);margin-top:35px}li{margin:12px 0;color:#eee;overflow-wrap:anywhere}li::marker,p a{color:var(--aqua)}ul{padding-left:21px}p a,h2 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}code{color:var(--gold)}@media(max-width:520px){aside a:first-child{width:100%}aside a{padding:6px;font-size:12px}html{scroll-padding-top:118px}}main>p{width:100%;max-width:none;margin:10px 0;padding:0;border:0}main li{max-width:none;margin:7px 0}main ul{margin:8px 0 14px}main h3{margin:24px 0 8px}main h2{margin:32px 0 0;padding-top:24px}main h1{margin:30px 0 16px}</style><body><script src="holiday.js"></script><aside><a href="index.html#top"><img id="mark" width="100" alt="CineCam home"></a><a href="#v2.0.0">2.0</a><a href="#v1.3.0">1.3.0</a><a href="#v1.2.0">1.2.0</a><a href="#v1.1.0">1.1.0</a><a href="#v1.0.0">1.0.0</a></aside><script>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CineCam - The Best GTA VI Camera Mod · Changelog</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hud.css"><style>
+body{max-width:850px;margin:auto;padding:0 5vw 10vh;box-sizing:content-box}aside{position:sticky;top:0;padding:15px 0;background:var(--night);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:5px;z-index:1}aside a{font:bold 13px monospace;padding:8px;border-radius:20px;background:var(--panel)}aside a:first-child{margin-right:auto;background:none;color:var(--aqua)}h1{font-size:clamp(54px,10vw,108px);margin:55px 0 20px}h2{font-size:clamp(34px,6vw,58px);border-top:1px solid var(--line);padding-top:36px;margin:65px 0 0;color:var(--gold)}h3{font:700 23px DM;text-transform:none;letter-spacing:0;color:var(--aqua);margin-top:35px}li{margin:12px 0;color:#eee;overflow-wrap:anywhere}li::marker,p a{color:var(--aqua)}ul{padding-left:21px}p a,h2 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}code{color:var(--gold)}@media(max-width:520px){aside a:first-child{width:100%}aside a{padding:6px;font-size:12px}html{scroll-padding-top:118px}}main>p{width:100%;max-width:none;margin:10px 0;padding:0;border:0}main li{max-width:none;margin:7px 0}main ul{margin:8px 0 14px}main h3{margin:24px 0 8px}main h2{margin:32px 0 0;padding-top:24px}main h1{margin:30px 0 16px}</style><body><script src="holiday.js"></script><aside><a href="index.html#top"><img id="mark" width="100" alt="CineCam home"></a><a href="#v2.1.0">2.1.0</a><a href="#v2.0.0">2.0</a><a href="#v1.3.0">1.3.0</a><a href="#v1.2.0">1.2.0</a><a href="#v1.1.0">1.1.0</a><a href="#v1.0.0">1.0.0</a></aside><script>
 function setLog(n){
  document.body.classList.toggle('classic',n!=='Christmas');
  document.body.classList.toggle('newyear',n==='New Year');
@@ -10,9 +10,28 @@ function setLog(n){
 setLog(activeSeason(true));followTheme(setLog);let logPeriod=seasonDefault();
 setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLog(logPeriod)}},1000)
 </script><main><h1 id="changelog">Changelog</h1>
-<p>Every notable change to CineCam lives here. The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and versions follow <a href="https://semver.org/">Semantic Versioning</a>.</p>
-<p>Find CineCam on <a href="https://gta6-mods.fr/en/vicecam-driving-camera-3d-turn-arrows/">GTA6 Mods</a> and <a href="https://portwatch-vi.xyz/mods/#cinecam">PortWatch</a>.</p>
-<h2 id="v2.0.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v2.0.0">2.0.0</a> - 2026-12-21</h2>
+<p>Every notable change to CineCam lives here. The format follows <a href="https://keepachangelog.com/en/1.1.0/" target="_blank" rel="noopener noreferrer">Keep a Changelog</a>, and versions follow <a href="https://semver.org/" target="_blank" rel="noopener noreferrer">Semantic Versioning</a>.</p>
+<p>Find CineCam on <a href="https://gta6-mods.fr/en/vicecam-driving-camera-3d-turn-arrows/" target="_blank" rel="noopener noreferrer">GTA6 Mods</a> and <a href="https://portwatch-vi.xyz/mods/#cinecam" target="_blank" rel="noopener noreferrer">PortWatch</a>.</p>
+<h2 id="v2.1.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v2.1.0" target="_blank" rel="noopener noreferrer">2.1.0</a> - 2026-12-23</h2>
+<h3 id="release-notes-210">Release notes</h3>
+<p>CineCam 2.1.0 is ready for VODKA 0.9.2 with VISE 0.9.8 in story mode.</p>
+<p>New animation engine, updated for VISE 0.9.x, with many bug fixes and quality of life changes. Cinematic chase now moves like a camera car. A launch drops the lens back. Braking brings it in. A corner turns the lens toward the exit and banks the horizon.</p>
+<p>Pure vanilla control for player input. CineCam doesn't alter your experience. Steering, gas, reverse, look, Focus and streaming stay with the game. Flying drone, Dynamic drone and Chopper chase keep CineCam's own shot, because those three are specific experiences.</p>
+<p>CineCam is a controller-first console driving camera. Mouse and keyboard stay simulated either way. MKB support may be lacking for the time being. Better MKB support is planned for the future.</p>
+<p>Download <a href="https://github.com/etaif725/CineCam/releases/download/v2.1.0/CineCam-2.1.0.zip" target="_blank" rel="noopener noreferrer">CineCam-2.1.0.zip</a> from the <a href="https://github.com/etaif725/CineCam/releases/tag/v2.1.0" target="_blank" rel="noopener noreferrer">2.1.0 release</a>.</p>
+<ul>
+<li>Chase, rider, scooter and saved presets keep the CineCam shot in reverse. With a controller, Reverse flip swings that shot to the front, and gas brings it home. A mouse keeps its own angle.</li>
+<li>Look-behind follows the game's own control, so a keyboard key works as well as R3. Let go and the angle you had before comes back.</li>
+<li>Preset positions are back where 2.0.0 had them. An ordinary hill no longer pushes the camera up and the car down the screen.</li>
+<li>Street chase rises before a short bridge or ramp so the road ahead stays in view.</li>
+<li>Look-behind on Flying drone and Dynamic drone holds the car steady. The drone used to read its distance from the car's speed on every frame, so the car shook while you held RS.</li>
+<li>Chopper chase sits on the right of the car at 85 to 115 ft. A building on that side cuts to the mirrored left side. In a crash the heli stays where it is and zooms in with a slight tilt while the game runs in slow motion. Hard hits, rolls and an engine that drops into yellow or red all set it off. It lasts up to four seconds, and Effects strength at zero turns the slow motion off.</li>
+<li>Focus and highlights keep the camera view. The shot stays at the same angle, distance and lens when they start and when they end.</li>
+<li>The F2 menu comes in English, Spanish, Russian, Ukrainian, French, German and Portuguese. Pick yours under More, in the Language row.</li>
+<li>Open Settings → Camera → Cinematic. Set Cinematic Vehicle Crash Frequency to 0. Set Idle Camera to Off. CineCam already covers both of those shots.</li>
+<li>The scripts install as <code>cinecam.luau</code> and <code>lib\cinecam_*.luau</code>. The installer removes the old <code>vicecam</code> files and carries saved settings over.</li>
+</ul>
+<h2 id="v2.0.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">2.0.0</a> - 2026-12-21</h2>
 <h3 id="release-notes">Release notes</h3>
 <p>CineCam 2.0 is the holiday update. It rebuilds the menu for mid-drive changes and ships three overlay themes: Christmas, New Year 2027 and CineCam. Christmas is the default for this update. Four presets are new, the drone views no longer cost frame rate, and the double-click installer is now <code>Install CineCam.cmd</code>. The named preset stays the same on cars. Motorcycles come up on Rider far, electric scooters come up on Scooter, and motorboats, speedboats and jet skis come up on Rider close. Each measured car frames that same look. F2 opens the menu and F3 toggles the camera. Focus, markers, the loadout, shops, look, reverse, steering and mouse capture stay vanilla. Auto-center still matches Console, Off, or 1.5 s.</p>
 <h3 id="added">Added</h3>
@@ -144,7 +163,7 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 </ul>
 <h3 id="upgrading-from-1-3">Upgrading from 1.3</h3>
 <p>Run the installer again. Earlier releases installed as <code>vicecam.luau</code> and <code>lib\vicecam_*.luau</code>, and 2.0 keeps those names, so the installer replaces a ViceCam 1.3.0 or older install in place. It also removes CoilCam scripts, retired <code>vicecam_*.luau</code> modules, and the old <code>ViceCam_*.png</code> menu art. A 1.3 save keeps its camera look. Settings stay in <code>scripts\.data\vicecam.json</code>. Old 2.0 category saves stay unused for the live camera. The saved global preset and look win. Custom presets stay. Auto-center stays as saved. Old Page Up and Page Down binds move to F2 and F3.</p>
-<h2 id="v1.3.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v1.3.0">1.3.0</a> - 2026-12-19</h2>
+<h2 id="v1.3.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v1.3.0" target="_blank" rel="noopener noreferrer">1.3.0</a> - 2026-12-19</h2>
 <h3 id="release-notes-1">Release notes</h3>
 <p>ViceCam now changes the driving camera shot and leaves the rest of driving to the game. Focus, markers, the loadout, reverse, look and steering stay vanilla. Car shops and mod shops give the camera back, and Home previews the car while you customize.</p>
 <p>Look around follows the game's mouse and stick, including up and down. After you let go while driving, the chase shot centers again. <strong>Camera &gt; Auto-center</strong> matches Keyboard vehicle controls: Console, Off, or 1.5 s. Reverse, drift and 360 shots ease in more slowly. Collision keeps the lens outside walls and the car, and the car's detailed model stays loaded at speed in town.</p>
@@ -200,7 +219,7 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <h3 id="upgrading-from-1-2">Upgrading from 1.2</h3>
 <p>Run the installer again. Your custom presets carry over. ViceCam updates old default values for camera mode, camera placement, arrows, drunk cam, effects strength and drift freedom. Turn arrows start off until you switch them on under <strong>Arrows &gt; Turn arrows</strong>. Focus now uses the game camera.</p>
 <p>[1.3.0]: https://github.com/etaif725/CineCam/releases/tag/v1.3.0</p>
-<h2 id="v1.2.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v1.2.0">1.2.0</a> - 2026-12-18</h2>
+<h2 id="v1.2.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v1.2.0" target="_blank" rel="noopener noreferrer">1.2.0</a> - 2026-12-18</h2>
 <h3 id="release-notes-2">Release notes</h3>
 <p>Follow your GPS right on the asphalt. At the next junction, a pulse sweeps across the chevrons above traffic and points you into the turn. The route turns red over the last 80 metres and clears when you arrive.</p>
 <p>The chase camera now ducks under low ceilings and rises over walls to keep your car in frame. Hold the right stick click for a quick look behind you. Release it to snap back to chase. In Dead Eye, the right stick stays in charge even when you reverse.</p>
@@ -215,7 +234,7 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 </ul>
 <h3 id="removed">Removed</h3>
 <ul>
-<li><strong>Motion blur</strong> and <strong>Scenery warp</strong> are gone from both menus. GTA VI 1.0.2.1 doesn't draw blur on a script camera, and it has no warp effect a script can play, so neither switch did anything. ViceCam still clears any blur an older version left on the camera.</li>
+<li><strong>Motion blur</strong> and <strong>Scenery warp</strong> are gone from both menus. 1.0.2.1 doesn't draw blur on a script camera, and it has no warp effect a script can play, so neither switch did anything. ViceCam still clears any blur an older version left on the camera.</li>
 <li><strong>Size</strong> and <strong>Hide behind objects</strong> are gone from the Arrows menus. Game objects come in one size, and the game covers them by itself. Saved files that still have them load fine.</li>
 </ul>
 <h3 id="fixed-2">Fixed</h3>
@@ -257,7 +276,7 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <h3 id="upgrading-from-1-1">Upgrading from 1.1</h3>
 <p>Run the installer again. Your saved presets carry over. ViceCam updates the old default values for nitro FOV, drunk cam and road opacity.</p>
 <p>[1.2.0]: https://github.com/etaif725/CineCam/releases/tag/v1.2.0</p>
-<h2 id="v1.1.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v1.1.0">1.1.0</a> - 2026-12-17</h2>
+<h2 id="v1.1.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">1.1.0</a> - 2026-12-17</h2>
 <p>Speed, nitro and drift.</p>
 <h3 id="release-notes-3">Release notes</h3>
 <p>Going fast finally feels fast. The lens opens up with speed, and nitro now hits like the movies, with a FOV punch, a camera kick, rumble, 3D wind streaks, and white speed lines at the screen edges. Motion blur is there too, as an opt-in. Throw the car sideways and the new drift cam follows the slide, so you see the side of the car. Cinematic chase was rebuilt as the showcase, and every other preset brings its own level.</p>
@@ -328,10 +347,10 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <li>A very quick tap of an arrow or the D-pad can still reach the game while the menu is open, when the press lands between script ticks.</li>
 </ul>
 <p>[1.1.0]: https://github.com/etaif725/CineCam/releases/tag/v1.1.0</p>
-<h2 id="v1.0.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v1.0.0">1.0.0</a> - 2026-12-17</h2>
+<h2 id="v1.0.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">1.0.0</a> - 2026-12-17</h2>
 <p>The first public release.</p>
 <h3 id="release-notes-4">Release notes</h3>
-<p>ViceCam gives you full control of the car camera in GTA VI. Put it anywhere from bumper-close to a high drone, swing it around with your mouse, and follow your route with glowing 3D turn arrows that sit right in the street. It starts on the Coil V15 drone view, and from there the shot is yours.</p>
+<p>ViceCam gives you full control of the car camera. Put it anywhere from bumper-close to a high drone, swing it around with your mouse, and follow your route with glowing 3D turn arrows that sit right in the street. It starts on the Coil V15 drone view, and from there the shot is yours.</p>
 <ul>
 <li>Eight built-in camera presets, including two close-up Rider views for motorcycles, plus ten slots for your own</li>
 <li>3D turn arrows in mission pink or waypoint blue, covered by the buildings and cars in front of them</li>
@@ -339,7 +358,7 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <li>A GTA IV-style drunk cam for cars and bikes</li>
 <li>An in-game menu on Page Up, with the same settings in VISE Menu</li>
 </ul>
-<p>Needs VODKA 0.7.x and VISE 0.7.0 or newer with vise-luau.asi enabled, on GTA VI 1.0.2.1.</p>
+<p>Needs VODKA 0.7.x and VISE 0.7.0 or newer with vise-luau.asi enabled, on 1.0.2.1.</p>
 <h3 id="added-4">Added</h3>
 <p><strong>Camera</strong></p>
 <ul>
@@ -385,7 +404,7 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <p>Early test builds were called CoilCam. The installer removes the old CoilCam scripts and carries your settings over the first time you run it.</p>
 <h3 id="known-issues-1">Known issues</h3>
 <ul>
-<li>Tested on VODKA 0.7.7 with GTA VI 1.0.2.1. Other builds may behave differently.</li>
+<li>Tested on VODKA 0.7.7 with 1.0.2.1. Other builds may behave differently.</li>
 </ul>
 <p>[1.0.0]: https://github.com/etaif725/CineCam/releases/tag/v1.0.0</p>
 </main></body></html>

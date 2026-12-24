@@ -4,7 +4,7 @@ const pages={
  Camera:'Camera enabled|:Body|Pin this vehicle|Preset|Distance|Height|Side|Pitch|FOV|Follow speed|!Reset to preset|!Save preset|>More options',
  Navigation:'Turn arrows|Road line|Mission color|Waypoint color|Brightness|Arrows|Glow|Road opacity|Appear within|Fade length|Hide closer than|>Custom colors',
  Presets:'Named preset|Override preset|Forced preset|!Save as new preset|!Save to|!Rename|!Delete',
- More:'Overlay theme|Units|>Camera extras|>Input|>Effects|>Combat|>Hotkeys|>Saved settings|>About|>Debug|!Close',
+ More:'Overlay theme|Language|Units|>Camera extras|>Input|>Effects|>Combat|>Hotkeys|>Saved settings|>About|>Debug|!Close',
  Input:'Input mode',
  'Camera extras':'Mode|Off in garages and shops|Off during missions|Reverse flip|Camera collision|Look around|Auto-center|Drone auto-zoom|Drone zoom in|Drone zoom out|Close family zoom|Mid family zoom|Far family zoom|!Reset burnout zooms|Drunk cam|Intensity|Sway speed',
  Effects:'Effects strength|Speed FOV|Speed rumble|Nitro effects|FOV punch|Camera kick|Rumble|Edge streaks|3D wind streaks|Drift cam|Drift freedom',
@@ -51,7 +51,8 @@ const help={
  "Overlay theme": "Christmas is the 2.0 default. New Year 2027 uses the gold night look. CineCam is the regular brand theme.",
  "Units": "Units used for every distance in the menus.",
  "Camera extras": "Mode, garages and shops, reverse flip, collision, look around, drone zoom, Auto-center and burnout zooms.",
- "Input": "Controller or MKB. On MKB, hold right click and move the mouse to look around.",
+ "Language": "English, Spanish, Russian, Ukrainian, French, German or Portuguese. Names you typed yourself stay as saved.",
+ "Input": "Controller or MKB. On MKB, move the mouse to look around. Set VODKA Vehicle camera auto-center to Off.",
  "Effects": "Speed, nitro and drift: lens punch, rumble, streaks and the drift cam.",
  "Combat": "How the mod steps aside while you aim or shoot from a vehicle.",
  "Hotkeys": "Rebind the menu and camera keys.",
@@ -59,15 +60,15 @@ const help={
  "About": "Credits, version and the CineCam disclaimer.",
  "Debug": "Live state of the camera, route, arrows and probes.",
  "Close": "Close the CineCam menu.",
- "Input mode": "Controller looks with the right stick. MKB holds right click and moves the mouse. Left click is the controller right trigger. MKB sets Auto-center to Off.",
+ "Input mode": "Controller looks with the right stick. MKB looks with the mouse. MKB sets Auto-center to Off.",
  "Mode": "Hotkey: the camera key switches the view. Auto: it turns on when you get in a vehicle.",
  "Off in garages and shops": "On: CineCam stands down completely in garages, mod shops and car shops, and comes back when you drive out.",
  "Off during missions": "On: CineCam stays off for every story mission. Off: missions keep CineCam while you drive, and firefights and passenger seats still stay vanilla.",
- "Reverse flip": "Swing the camera to the front of the car while reversing. Look around and the reverse shot waits. Gas brings chase back.",
+ "Reverse flip": "With a controller, backing up swings the chase shot to the front. A mouse keeps its own angle.",
  "Camera collision": "Keep the camera out of walls, hulls and low ceilings, and keep your car in the shot.",
- "Look around": "Controller looks with the right stick. MKB holds right click and moves the mouse. Auto-center decides when the shot returns behind the car. Flying drone, Flying drone (dynamic) and Chopper chase keep this off.",
+ "Look around": "The shot follows the gameplay camera. Mouse and stick look stay with the game. Flying drone, Dynamic drone and Chopper chase keep CineCam's own shot.",
  "Auto-center": "Match Keyboard vehicle controls. Console is vanilla. Off keeps the look. 1.5 s waits 1.5 seconds after you let go. More > Input > MKB sets this to Off.",
- "Drone auto-zoom": "Flying drone and Flying drone (dynamic) zoom with the road and the car speed. Off holds the preset lens.",
+ "Drone auto-zoom": "Flying drone and Dynamic drone zoom with the road and the car speed. Off holds the preset lens.",
  "Drone zoom in": "Tightest lens the drone may use. Lower FOV is more zoomed in.",
  "Drone zoom out": "Widest lens the drone may use. Higher FOV is more zoomed out.",
  "Close family zoom": "Burnout and 360 shot for cars and motorcycles. Default Close.",
@@ -116,7 +117,7 @@ const help={
  "Delete saved settings": "Forget the saved settings. CineCam starts where you left off.",
  "Probes see foliage": "Test switch. Off: camera collision ignores trees, bushes and leaves."
 };
-const defs={},sliders={},choices={'Pin this vehicle':bodies,Units:['Imperial (ft)','Metric (m)'],'Overlay theme':seasons,Mode:['Hotkey','Auto'],'Input mode':['Controller','MKB'],'Auto-center':['Console','Off','1.5 s']};
+const defs={},sliders={},choices={'Pin this vehicle':bodies,Units:['Imperial (ft)','Metric (m)'],'Overlay theme':seasons,Language:['English','Español','Русский','Українська','Français','Deutsch','Português'],Mode:['Hotkey','Auto'],'Input mode':['Controller','MKB'],'Auto-center':['Console','Off','1.5 s']};
 for(const rows of Object.values(pages))for(const code of rows){
  const key=code.replace(/^[:!@>?]/,''),o=optionsData.find(d=>d.name===(alias[key]||key));
  if(o){help[key]=help[key]||o.help;
@@ -131,7 +132,7 @@ sliders.Side=[-7,7,.5,'ft'];sliders.Height=[1.3,30,.5,'ft'];
 defs['Off during missions']=false;defs['Forced preset']=null;
 const zoom=['Close','Mid','Far'];zoom.forEach(n=>{choices[n+' family zoom']=zoom;defs[n+' family zoom']=n});
 const binds={'Open menu':'F2','Toggle CineCam':'F3','Override preset key':'Home','Override preset pad':'Share'};
-Object.assign(defs,binds,{'Aim key':'Right Mouse','Aim intent key':true,'Pin this vehicle':'Auto',Units:'Imperial (ft)','Overlay theme':'Christmas',Mode:'Auto','Input mode':'Controller','Auto-center':'Console',Mission:'FF69B4',Waypoint:'5AC8FA',Preset:0,'Load saved settings on start':false,'Probes see foliage':false});
+Object.assign(defs,binds,{'Aim key':'Right Mouse','Aim intent key':true,'Pin this vehicle':'Auto',Units:'Imperial (ft)','Overlay theme':'Christmas',Language:'English',Mode:'Auto','Input mode':'Controller','Auto-center':'Console',Mission:'FF69B4',Waypoint:'5AC8FA',Preset:0,'Load saved settings on start':false,'Probes see foliage':false});
 let state={...defs},custom=[],profile=null,modified=false,pg='Camera',stack=[],pointer=0,closed=false,capture=null,last='—',noteTimer;
 const keyName=r=>r.replace(/^[:!@>?]/,'');
 const activeName=()=>presets[state.Preset]?.[0]||custom[state.Preset-10]?.name||'Custom';
@@ -246,11 +247,11 @@ function highlight(scroll){
 function draw(focus=false){
  sceneUpdate();hud.hidden=false;hud.classList.toggle('wide',pg==='Debug');
  let prior=$('rows')?.scrollTop||0,same=hud.dataset.page===pg;hud.dataset.page=pg;
- hud.innerHTML='<div class="mast"><img class="wordmark" alt="CineCam" src="'+themeLogo(state['Overlay theme'])+'"><strong>V2.0.0</strong></div><div id="navtabs"></div><div id="rows"></div><div id="foot"></div><div id="hint"></div><div id="toast" hidden role="status"></div>';
+ hud.innerHTML='<div class="mast"><img class="wordmark" alt="CineCam" src="'+themeLogo(state['Overlay theme'])+'"><strong>V2.1.0</strong></div><div id="navtabs"></div><div id="rows"></div><div id="foot"></div><div id="hint"></div><div id="toast" hidden role="status"></div>';
  const root=tabs.includes(pg)?pg:pg==='Colors'?'Navigation':'More';
  tabs.forEach(t=>{let b=btn(t,()=>go(t));b.classList.toggle('active',t===root);$('navtabs').append(b)});
  if(pg==='About'){
- $('rows').innerHTML='<div class="about"><strong>CineCam &nbsp; V2.0.0</strong><br>Driving camera for GTA VI.<b>MADE BY</b>HungryBamba<br>@etaif725 on GitHub<b>THANKS</b>VODKA by skuza and contributors<br>VISE by letilav0 and contributors<b>DISCLAIMER</b>ViceCam was created by PEVsufferer. CineCam is a separate mod.<br>Fan-made for single-player. Not affiliated with Rockstar Games, Take-Two Interactive, or any vehicle manufacturer.</div>';
+ $('rows').innerHTML='<div class="about"><strong>CineCam &nbsp; V2.1.0</strong><br>Driving camera for story mode.<b>MADE BY</b>HungryBamba<br>@etaif725 on GitHub<b>THANKS</b>VODKA by skuza and contributors<br>VISE by letilav0 and contributors<b>DISCLAIMER</b>ViceCam was created by PEVsufferer. CineCam is a separate mod.<br>Fan-made for single-player. Not affiliated with Rockstar Games, Take-Two Interactive, or any vehicle manufacturer.</div>';
  $('hint').hidden=true
  }else pages[pg].forEach((code,i)=>{
  const k=keyName(code),r=make('div','','item');let label=k;

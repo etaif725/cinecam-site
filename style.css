@@ -33,8 +33,8 @@ header .wordmark{width:132px}
 #burger{display:none}
 header .pill,#season{padding:10px 16px}
 footer{display:grid;width:min(92%,1560px);margin:26px auto 0;grid-template-columns:2fr 1fr 1fr auto;padding:4vw;border-radius:32px;gap:28px}
-footer>div{display:grid;gap:6px}footer small{text-transform:uppercase;margin-bottom:6px}footer p{margin:0}
-.credits{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:13px;color:#d8dedb}
+footer>div:not(.credits){display:grid;gap:6px}footer small{text-transform:uppercase;margin-bottom:6px}footer p{margin:0}
+footer .credits{display:block;grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:13px;color:#d8dedb;line-height:1.6}
 #options{border-bottom:0}
 #install{border:1px solid #ffffff45;border-radius:26px;overflow:hidden;background-clip:padding-box;overflow-wrap:anywhere}
 body:not(.classic) #install{background-image:linear-gradient(90deg,#031410f7,#041b16bb 45%,#08171333),url(media/vehicle-preview.png)}

@@ -1,4 +1,4 @@
-# CineCam 2.0 website
+# CineCam 2.1.0 website
 Open index.html locally or upload this directory to a static host. This is a website preview. The game mod is distributed separately. The release link lives in config.js.
 
 ## Adding gameplay
@@ -12,4 +12,4 @@ Artwork stays visible for 1.5 seconds in view, or longer if the clip is bufferin
 ## Updating the site
 CHANGELOG.md is the supplied release history. changelog.html renders it with version links and the active theme. settings.js contains the 55 reference rows. The website follows the EST holiday schedule in holiday.js and shares manual theme choices with the changelog until the next seasonal boundary.
 
-The Get Started card includes a browser recreation of the supplied CineCam menu. It follows the active site theme. All demo settings are local to the browser. Debug has no connection to GTA VI. The driving simulator stays disabled.
+The Get Started card includes a browser recreation of the supplied CineCam menu. It follows the active site theme. All demo settings are local to the browser. Debug has no connection to the game. The driving simulator stays disabled.
