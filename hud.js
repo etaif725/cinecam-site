@@ -230,7 +230,7 @@ function activate(code){
 }
 function finishBind(value){if(!capture)return;clearTimeout(window.bindTimer);if(value)state[capture]=value;capture=null;persist();draw(true);toast(value?'Bound to '+value:'Rebind cancelled')}
 function info(k){
- return ({Body:state['Pin this vehicle']==='Auto'?(state.vehicle||'Sports'):state['Pin this vehicle'],Saved:profile?'Yes':'No','Also in VISE Menu':'F4 / Insert','VISE Menu':'F4 / Insert',Camera:activeName(),'Last key':last,Effects:state['Effects strength']+'×','Chopper beam':state['Chase helicopter light beam']?'On':'Off','Road band':state['Road line']?'On':'Off',Disclaimer:''})[k]??'No telemetry'
+ return ({Body:state['Pin this vehicle']==='Auto'?(state.vehicle||'Sports'):state['Pin this vehicle'],Saved:profile?'Yes':'No','Also in VISE Menu':'F4 / Insert','VISE Menu':'F4 / Insert',Camera:activeName(),'Last key':last,Effects:state['Effects strength']+'×','Chopper beam':state['Chase helicopter light beam']?'On':'Off','Road band':state['Road line']?'On':'Off',Disclaimer:'','Bug report':'Not submitted'})[k]??'No telemetry'
 }
 function value(k){
  if(k==="Overlay theme"&&state[k]==='New Year')return 'New Year 2027';
