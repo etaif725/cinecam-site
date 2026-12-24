@@ -60,7 +60,7 @@ const help={
  "About": "Credits, version and the CineCam disclaimer.",
  "Debug": "Live state of the camera, route, arrows and probes.",
  "Bug report": "Not submitted. A real report stays on the PC until you run Send CineCam report.",
- "Submit bug report": "The site preview does not save a session. In the game, press twice, then run Send CineCam report and type YES.",
+ "Submit bug report": "The site preview does not save a session. In the game, confirm it, then run Send CineCam report and type YES.",
  "Close": "Close the CineCam menu.",
  "Input mode": "Controller looks with the right stick. MKB looks with the mouse. MKB sets Auto-center to Off.",
  "Mode": "Hotkey: the camera key switches the view. Auto: it turns on when you get in a vehicle.",
@@ -206,7 +206,7 @@ function naming(k){
 }
 function act(k){
  if(k==='Close')return closeHud();
- if(k==='Submit bug report')return toast('Preview only. In the game, press twice, then run Send CineCam report.');
+ if(k==='Submit bug report')return toast('Preview only. In the game, confirm it, then run Send CineCam report.');
  if(['Rename','Delete','Save to'].includes(k)&&!user())return toast('Select a custom preset first');
  if(k.endsWith(' hex')||['Rename','Save as new preset'].includes(k)||k==='Save preset'&&!user())return naming(k);
  if(k==='Save preset'||k==='Save to'){user().data=snapshot();modified=false}

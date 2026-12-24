@@ -1,5 +1,7 @@
 #install{display:grid;grid-template-columns:49% 51%;align-items:center;padding:0;isolation:isolate}
 .instructions{padding:42px 0 42px clamp(30px,5vw,96px);min-width:0}
+#install .instructions li{line-height:1.55}
+#install .instructions li br{display:block;margin-top:8px}
 #install h2{font-size:clamp(52px,5.7vw,107px)}
 #install .tryMenu{font-size:14px;color:var(--aqua);margin:20px 0 0}
 #install #stage{background:none;display:flex;align-items:center;justify-content:center;isolation:auto;overflow:visible;border:none;padding:0;width:100%;height:clamp(600px,48vw,860px);position:relative;min-width:0}

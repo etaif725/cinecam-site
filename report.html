@@ -1,78 +1,135 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CineCam · Report a bug</title>
-<meta name="description" content="How to send a CineCam bug report. Nothing is collected unless you submit it yourself.">
-<link rel="stylesheet" href="style.css?v=11">
-<style>
-body{max-width:850px;margin:auto;padding:0 5vw 10vh;box-sizing:content-box}
-aside{position:sticky;top:0;padding:15px 0;background:var(--night);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:5px;z-index:1}
-aside a{font:bold 13px monospace;padding:8px;border-radius:20px;background:var(--panel)}
-aside a:first-child{margin-right:auto;background:none;color:var(--aqua)}
-h1{font-size:clamp(48px,9vw,92px);margin:40px 0 18px}
-h2{font-size:clamp(28px,5vw,44px);margin:36px 0 12px;color:var(--gold)}
-ol,ul{padding-left:22px}
-li{margin:12px 0;color:#eee}
-p,li{max-width:none}
-code{color:var(--gold)}
-.note{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-.steps{counter-reset:step}
-.steps li{list-style:none;position:relative;padding:14px 0 14px 48px;border-top:1px solid var(--line)}
-.steps li:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:14px;width:32px;height:32px;border-radius:50%;display:grid;place-content:center;background:var(--pink);color:#140919;font-weight:bold}
-@media(max-width:520px){aside a:first-child{width:100%}aside a{padding:6px;font-size:12px}html{scroll-padding-top:118px}}
-</style>
-<body>
+<meta name="description" content="How to send a CineCam bug report. Nothing is collected unless you choose to send it.">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="report.css?v=1">
+</head>
+<body class="report" id="top">
+<header>
+  <a href="index.html#top"><img src="media/xlogo.png" class="wordmark" alt="CineCam"></a>
+  <nav id="links">
+    <a href="index.html#shots">Cameras</a>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="index.html#install">Install</a>
+    <a href="index.html#controls">FAQ</a>
+    <a href="report.html" aria-current="page">Report a bug</a>
+  </nav>
+  <button id="season" type="button">❄ Christmas</button>
+  <a class="pill" href="https://github.com/etaif725/CineCam/releases/latest" target="_blank" rel="noopener noreferrer">Download Mod ↗</a>
+  <button id="burger" type="button" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">☰</button>
+</header>
+<main class="reportPage">
+  <section class="reportHero">
+    <small>CineCam 2.1.1</small>
+    <h1>Report a <em>bug.</em></h1>
+    <p class="lead">If a ride goes wrong, you can send CineCam the details from that session. Nothing leaves your PC unless you choose to send it.</p>
+  </section>
+
+  <div class="reportNote">
+    <p>CineCam does not upload a report while you drive. Install sharing is a separate optional question after setup.</p>
+  </div>
+
+  <section class="reportBlock">
+    <h2>Send a <em>report.</em></h2>
+    <ol class="reportSteps">
+      <li>
+        <b>1</b>
+        <div>
+          <strong>Install CineCam and start driving</strong>
+          <p>Use CineCam 2.1.1 or newer. Get in a car in story mode so the session is running.</p>
+        </div>
+      </li>
+      <li>
+        <b>2</b>
+        <div>
+          <strong>Open Debug when the problem happens</strong>
+          <p>Press <code>F2</code>, open <code>More</code>, then <code>Debug</code>.</p>
+        </div>
+      </li>
+      <li>
+        <b>3</b>
+        <div>
+          <strong>Confirm Submit bug report</strong>
+          <p>Choose <code>Submit bug report</code>. The menu asks you to confirm, so a report is not saved by accident. Confirm it. CineCam keeps that ride on this PC. Nothing is uploaded yet.</p>
+        </div>
+      </li>
+      <li>
+        <b>4</b>
+        <div>
+          <strong>Run Send CineCam report</strong>
+          <p>You can close the game first. Open the CineCam folder and double-click <code>Send CineCam report.cmd</code>.</p>
+        </div>
+      </li>
+      <li>
+        <b>5</b>
+        <div>
+          <strong>Type YES to send it</strong>
+          <p>Type <code>YES</code> and press Enter. That is the only time a report is uploaded.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="reportCards">
+    <article>
+      <h2>What gets sent</h2>
+      <ul>
+        <li>CineCam version, input mode, camera preset and session length.</li>
+        <li>The Debug rows from that ride, plus settings, events, samples and script errors.</li>
+        <li>The report is stored in English, whichever language the mod menu is using.</li>
+      </ul>
+    </article>
+    <article>
+      <h2>What stays private</h2>
+      <ul>
+        <li>No report is sent while you drive.</li>
+        <li>Confirming Submit bug report only keeps the session on this PC.</li>
+        <li>The website menu preview cannot send a real report. Use the game, then Send CineCam report.</li>
+      </ul>
+    </article>
+  </div>
+
+  <section class="reportHelp">
+    <h2>If the sender cannot find a session</h2>
+    <p>Open Debug again, confirm Submit bug report, then run Send CineCam report from the same extracted CineCam folder you installed from. After a VISE update, run <code>Install CineCam.cmd</code> again so the scripts stay current.</p>
+    <a class="pill" href="https://github.com/etaif725/CineCam/releases/latest" target="_blank" rel="noopener noreferrer">Download the latest CineCam zip ↗</a>
+  </section>
+</main>
+<footer>
+  <div>
+    <a href="index.html#top"><img class="wordmark" src="media/xlogo.png" alt="CineCam"></a>
+    <p>Story mode camera mod by <a href="https://github.com/etaif725" target="_blank" rel="noopener noreferrer">HungryBamba</a></p>
+  </div>
+  <div><small>Explore</small><a href="index.html#shots">Cameras</a><a href="index.html#gallery">Gallery</a><a href="changelog.html">Changelog</a></div>
+  <div><small>Get started</small><a href="index.html#install">Install</a><a href="index.html#controls">Controls &amp; FAQ</a><a href="report.html">Report a bug</a></div>
+  <a class="pill" href="#top">Back to top ↑</a>
+  <div class="credits">Also on <a href="https://gta6-mods.fr/en/vicecam-driving-camera-3d-turn-arrows/" target="_blank" rel="noopener noreferrer">GTA6 Mods</a> and <a href="https://portwatch-vi.xyz/mods/#cinecam" target="_blank" rel="noopener noreferrer">PortWatch</a>. VISE by letilav0 and contributors. This fan project is independent of Rockstar Games, Take-Two Interactive and vehicle manufacturers.</div>
+</footer>
 <script src="holiday.js"></script>
-<aside>
-  <a href="index.html#top"><img id="mark" width="100" alt="CineCam home"></a>
-  <a href="index.html#install">Install</a>
-  <a href="changelog.html">Changelog</a>
-  <a href="index.html#controls">FAQ</a>
-</aside>
 <script>
 function setReport(n){
  document.body.classList.toggle('classic',n!=='Christmas');
  document.body.classList.toggle('newyear',n==='New Year');
- document.getElementById('mark').src=themeLogo(n);
+ document.querySelectorAll('.wordmark').forEach(img=>img.src=themeLogo(n));
+ const season=document.getElementById('season');
+ season.textContent=({'New Year':'✦ 2027','CineCam':'✦ CineCam','Christmas':'❄ Christmas'})[n];
+ season.title='Switch to '+seasons[(seasons.indexOf(n)+1)%3];
  document.documentElement.style.background=getComputedStyle(document.body).backgroundColor;
  saveTheme(n)
 }
-setReport(activeSeason(true));followTheme(setReport);let reportPeriod=seasonDefault();
+setReport(activeSeason(true));followTheme(setReport);
+document.getElementById('season').onclick=()=>setReport(seasons[(seasons.indexOf(activeSeason())+1)%3]);
+const links=document.getElementById('links'),burger=document.getElementById('burger');
+function expand(on){links.classList.toggle('open',on);burger.setAttribute('aria-expanded',on);burger.textContent=on?'×':'☰'}
+burger.onclick=()=>expand(!links.classList.contains('open'));
+document.addEventListener('click',e=>{if(e.target!==burger)expand(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){expand(false);burger.focus()}});
+let reportPeriod=seasonDefault();
 setInterval(()=>{if(reportPeriod!==seasonDefault()){reportPeriod=seasonDefault();setReport(reportPeriod)}},1000)
 </script>
-<main>
-  <small>CineCam 2.1.1</small>
-  <h1>Report a <em>bug.</em></h1>
-  <p>CineCam can save a session report from the Debug page. The mod never uploads that session by itself. A report leaves your PC only after you run Send CineCam report and type YES.</p>
-  <p class="note">If you do not submit a report, CineCam collects nothing from that ride. Install sharing is a separate optional question after setup.</p>
-
-  <h2>Send a report</h2>
-  <ol class="steps">
-    <li>Install CineCam 2.1.1 or newer, then get in a car in story mode.</li>
-    <li>When the problem happens, press <code>F2</code>, open <code>More</code>, then <code>Debug</code>.</li>
-    <li>Highlight <code>Submit bug report</code> and press Enter or A twice. The first press arms it. The second press saves the session on this PC.</li>
-    <li>Close the game if you want. Open the CineCam folder and double-click <code>Send CineCam report.cmd</code>.</li>
-    <li>Type <code>YES</code> and press Enter. That is the only upload step.</li>
-  </ol>
-
-  <h2>What the report contains</h2>
-  <ul>
-    <li>CineCam version, input mode, camera preset and session length.</li>
-    <li>The live Debug rows from that ride, plus settings, events, samples and script errors.</li>
-    <li>The report is stored in English, whichever language the mod menu is using.</li>
-  </ul>
-
-  <h2>What it does not do</h2>
-  <ul>
-    <li>It does not upload while you drive.</li>
-    <li>It does not send a report when you press Submit bug report in the menu. That press only saves the file locally.</li>
-    <li>The website menu preview cannot send a real report. Use the game, then Send CineCam report.</li>
-  </ul>
-
-  <h2>If Send CineCam report cannot find a session</h2>
-  <p>Submit the report again from Debug, then run the sender from the same extracted CineCam folder you installed from. After a VISE update, rerun <code>Install CineCam.cmd</code> so the scripts and share URL stay current.</p>
-  <p><a class="pill" href="https://github.com/etaif725/CineCam/releases/latest" target="_blank" rel="noopener noreferrer">Download the latest CineCam zip ↗</a></p>
-</main>
 </body>
 </html>

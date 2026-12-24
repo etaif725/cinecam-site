@@ -401,8 +401,8 @@ const optionsData = [
   {
     "category": "Debug",
     "name": "Submit bug report",
-    "label": "Press twice",
+    "label": "Confirm",
     "range": "Local save only",
-    "help": "Press twice to save this session on this PC. Nothing is sent until you run Send CineCam report and type YES."
+    "help": "Confirm Submit bug report to keep this session on this PC. Nothing is sent until you run Send CineCam report and type YES."
   }
 ];
