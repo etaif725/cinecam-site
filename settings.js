@@ -130,7 +130,7 @@ const optionsData = [
     "name": "Input mode",
     "label": "Controller",
     "range": "Controller / MKB",
-    "help": "Lives on More \u2192 Input. Controller looks with the right stick. MKB looks with the mouse and sets Auto-center to Off. Set VODKA Vehicle camera auto-center to Off as well"
+    "help": "Lives on More \u2192 Input. Controller looks with the right stick. MKB looks with the mouse and sets Auto-center to Off. Set the game's Vehicle camera auto-center to Off as well"
   },
   {
     "category": "Camera",
@@ -144,7 +144,7 @@ const optionsData = [
     "name": "Auto-center",
     "label": "Console",
     "range": "Console / Off / 1.5 s",
-    "help": "Match Keyboard vehicle controls. Console is vanilla. Off keeps the look. 1.5 s waits 1.5 seconds after you let go. MKB sets this to Off"
+    "help": "Match the game's Vehicle camera auto-center. Console is vanilla. Off keeps the look. 1.5 s waits 1.5 seconds after you let go. MKB sets this to Off"
   },
   {
     "category": "Camera",

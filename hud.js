@@ -13,7 +13,7 @@ const pages={
  Hotkeys:'@Open menu|@Toggle CineCam|@Override preset key|@Override preset pad|!Reset hotkeys|:Also in VISE Menu',
  'Saved settings':'!Save settings|Load saved settings on start|!Load saved settings now|!Delete saved settings|:Saved',
  About:'?Credits',
- Debug:':Camera|:Collision|Probes see foliage|:Last key|:Motion|:Effects|:Combat|:Scene|:Route|:Next turn|:Road band|:Objects|:Projection|:Raster|:VISE Menu'
+ Debug:':Camera|:Collision|Probes see foliage|:Last key|:Motion|:Effects|:Combat|:Scene|:Route|:Next turn|:Road band|:Objects|:Projection|:Raster|:VISE Menu|:Bug report|!Submit bug report'
 };
 for(const name in pages)pages[name]=pages[name].split('|');
 const tabs=Object.keys(pages).slice(0,4);
@@ -52,13 +52,15 @@ const help={
  "Units": "Units used for every distance in the menus.",
  "Camera extras": "Mode, garages and shops, reverse flip, collision, look around, drone zoom, Auto-center and burnout zooms.",
  "Language": "English, Spanish, Russian, Ukrainian, French, German or Portuguese. Names you typed yourself stay as saved.",
- "Input": "Controller or MKB. On MKB, move the mouse to look around. Set VODKA Vehicle camera auto-center to Off.",
+ "Input": "Controller or MKB. On MKB, move the mouse to look around. Set the game's Vehicle camera auto-center to Off.",
  "Effects": "Speed, nitro and drift: lens punch, rumble, streaks and the drift cam.",
  "Combat": "How the mod steps aside while you aim or shoot from a vehicle.",
  "Hotkeys": "Rebind the menu and camera keys.",
  "Saved settings": "Save the live look, family zoom, Auto-center and theme.",
  "About": "Credits, version and the CineCam disclaimer.",
  "Debug": "Live state of the camera, route, arrows and probes.",
+ "Bug report": "Not submitted. A real report stays on the PC until you run Send CineCam report.",
+ "Submit bug report": "The site preview does not save a session. In the game, press twice, then run Send CineCam report and type YES.",
  "Close": "Close the CineCam menu.",
  "Input mode": "Controller looks with the right stick. MKB looks with the mouse. MKB sets Auto-center to Off.",
  "Mode": "Hotkey: the camera key switches the view. Auto: it turns on when you get in a vehicle.",
@@ -67,7 +69,7 @@ const help={
  "Reverse flip": "With a controller, backing up swings the chase shot to the front. A mouse keeps its own angle.",
  "Camera collision": "Keep the camera out of walls, hulls and low ceilings, and keep your car in the shot.",
  "Look around": "The shot follows the gameplay camera. Mouse and stick look stay with the game. Flying drone, Dynamic drone and Chopper chase keep CineCam's own shot.",
- "Auto-center": "Match Keyboard vehicle controls. Console is vanilla. Off keeps the look. 1.5 s waits 1.5 seconds after you let go. More > Input > MKB sets this to Off.",
+ "Auto-center": "Match the game's Vehicle camera auto-center. Console is vanilla. Off keeps the look. 1.5 s waits 1.5 seconds after you let go. More > Input > MKB sets this to Off.",
  "Drone auto-zoom": "Flying drone and Dynamic drone zoom with the road and the car speed. Off holds the preset lens.",
  "Drone zoom in": "Tightest lens the drone may use. Lower FOV is more zoomed in.",
  "Drone zoom out": "Widest lens the drone may use. Higher FOV is more zoomed out.",
@@ -247,11 +249,11 @@ function highlight(scroll){
 function draw(focus=false){
  sceneUpdate();hud.hidden=false;hud.classList.toggle('wide',pg==='Debug');
  let prior=$('rows')?.scrollTop||0,same=hud.dataset.page===pg;hud.dataset.page=pg;
- hud.innerHTML='<div class="mast"><img class="wordmark" alt="CineCam" src="'+themeLogo(state['Overlay theme'])+'"><strong>V2.1.0</strong></div><div id="navtabs"></div><div id="rows"></div><div id="foot"></div><div id="hint"></div><div id="toast" hidden role="status"></div>';
+ hud.innerHTML='<div class="mast"><img class="wordmark" alt="CineCam" src="'+themeLogo(state['Overlay theme'])+'"><strong>V2.1.1</strong></div><div id="navtabs"></div><div id="rows"></div><div id="foot"></div><div id="hint"></div><div id="toast" hidden role="status"></div>';
  const root=tabs.includes(pg)?pg:pg==='Colors'?'Navigation':'More';
  tabs.forEach(t=>{let b=btn(t,()=>go(t));b.classList.toggle('active',t===root);$('navtabs').append(b)});
  if(pg==='About'){
- $('rows').innerHTML='<div class="about"><strong>CineCam &nbsp; V2.1.0</strong><br>Driving camera for story mode.<b>MADE BY</b>HungryBamba<br>@etaif725 on GitHub<b>THANKS</b>VODKA by skuza and contributors<br>VISE by letilav0 and contributors<b>DISCLAIMER</b>ViceCam was created by PEVsufferer. CineCam is a separate mod.<br>Fan-made for single-player. Not affiliated with Rockstar Games, Take-Two Interactive, or any vehicle manufacturer.</div>';
+ $('rows').innerHTML='<div class="about"><strong>CineCam &nbsp; V2.1.1</strong><br>Driving camera for story mode.<b>MADE BY</b>HungryBamba<br>@etaif725 on GitHub<b>THANKS</b>VISE by letilav0 and contributors<b>DISCLAIMER</b>ViceCam was created by PEVsufferer. CineCam is a separate mod.<br>Fan-made for single-player. Not affiliated with Rockstar Games, Take-Two Interactive, or any vehicle manufacturer.</div>';
  $('hint').hidden=true
  }else pages[pg].forEach((code,i)=>{
  const k=keyName(code),r=make('div','','item');let label=k;

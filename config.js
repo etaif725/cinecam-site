@@ -97,7 +97,7 @@ const presets=[
 const guides=[
  {
   "title": "Look around",
-  "text": "Move the right stick or the mouse. The shot follows the game camera. Set VODKA auto-center to Off for mouse look. Flying drone, Dynamic drone and Chopper chase keep CineCam's own shot."
+  "text": "Move the right stick or the mouse. The shot follows the game camera. Set the game's Vehicle camera auto-center to Off for mouse look. Flying drone, Dynamic drone and Chopper chase keep CineCam's own shot."
  },
  {
   "title": "Reverse flip",

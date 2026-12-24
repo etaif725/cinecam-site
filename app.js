@@ -275,7 +275,6 @@ function reference(c='All'){
 }
 for(const c of ['All',...new Set(optionsData.map(o=>o.category))])$('groups').append(btn(c,()=>reference(c)));
 reference();
-
 for(const table of document.querySelectorAll('table')){
  const labels=Array.from(table.tHead.rows[0].cells,h=>h.textContent);
  for(const row of table.tBodies[0].rows)Array.from(row.cells).forEach((td,i)=>td.dataset.field=labels[i]);

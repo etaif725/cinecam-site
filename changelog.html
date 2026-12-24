@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CineCam - The Best GTA VI Camera Mod · Changelog</title><link rel="stylesheet" href="style.css?v=8"><link rel="stylesheet" href="hud.css"><style>
-body{max-width:850px;margin:auto;padding:0 5vw 10vh;box-sizing:content-box}aside{position:sticky;top:0;padding:15px 0;background:var(--night);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:5px;z-index:1}aside a{font:bold 13px monospace;padding:8px;border-radius:20px;background:var(--panel)}aside a:first-child{margin-right:auto;background:none;color:var(--aqua)}h1{font-size:clamp(54px,10vw,108px);margin:55px 0 20px}h2{font-size:clamp(34px,6vw,58px);border-top:1px solid var(--line);padding-top:36px;margin:65px 0 0;color:var(--gold)}h3{font:700 23px DM;text-transform:none;letter-spacing:0;color:var(--aqua);margin-top:35px}li{margin:12px 0;color:#eee;overflow-wrap:anywhere}li::marker,p a{color:var(--aqua)}ul{padding-left:21px}p a,h2 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}code{color:var(--gold)}@media(max-width:520px){aside a:first-child{width:100%}aside a{padding:6px;font-size:12px}html{scroll-padding-top:118px}}main>p{width:100%;max-width:none;margin:10px 0;padding:0;border:0}main li{max-width:none;margin:7px 0}main ul{margin:8px 0 14px}main h3{margin:24px 0 8px}main h2{margin:32px 0 0;padding-top:24px}main h1{margin:30px 0 16px}</style><body><script src="holiday.js"></script><aside><a href="index.html#top"><img id="mark" width="100" alt="CineCam home"></a><a href="#v2.1.0">2.1.0</a><a href="#v2.0.0">2.0</a><a href="#v1.3.0">1.3.0</a><a href="#v1.2.0">1.2.0</a><a href="#v1.1.0">1.1.0</a><a href="#v1.0.0">1.0.0</a></aside><script>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CineCam - The Best GTA VI Camera Mod · Changelog</title><link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="hud.css"><style>
+body{max-width:850px;margin:auto;padding:0 5vw 10vh;box-sizing:content-box}aside{position:sticky;top:0;padding:15px 0;background:var(--night);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:5px;z-index:1}aside a{font:bold 13px monospace;padding:8px;border-radius:20px;background:var(--panel)}aside a:first-child{margin-right:auto;background:none;color:var(--aqua)}h1{font-size:clamp(54px,10vw,108px);margin:55px 0 20px}h2{font-size:clamp(34px,6vw,58px);border-top:1px solid var(--line);padding-top:36px;margin:65px 0 0;color:var(--gold)}h3{font:700 23px DM;text-transform:none;letter-spacing:0;color:var(--aqua);margin-top:35px}li{margin:12px 0;color:#eee;overflow-wrap:anywhere}li::marker,p a{color:var(--aqua)}ul{padding-left:21px}p a,h2 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}code{color:var(--gold)}@media(max-width:520px){aside a:first-child{width:100%}aside a{padding:6px;font-size:12px}html{scroll-padding-top:118px}}main>p{width:100%;max-width:none;margin:10px 0;padding:0;border:0}main li{max-width:none;margin:7px 0}main ul{margin:8px 0 14px}main h3{margin:24px 0 8px}main h2{margin:32px 0 0;padding-top:24px}main h1{margin:30px 0 16px}</style><body><script src="holiday.js"></script><aside><a href="index.html#top"><img id="mark" width="100" alt="CineCam home"></a><a href="#v2.1.1">2.1.1</a><a href="#v2.1.0">2.1.0</a><a href="#v2.0.0">2.0</a><a href="#v1.3.0">1.3.0</a><a href="#v1.2.0">1.2.0</a><a href="#v1.1.0">1.1.0</a><a href="#v1.0.0">1.0.0</a></aside><script>
 function setLog(n){
  document.body.classList.toggle('classic',n!=='Christmas');
  document.body.classList.toggle('newyear',n==='New Year');
@@ -12,9 +12,20 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 </script><main><h1 id="changelog">Changelog</h1>
 <p>Every notable change to CineCam lives here. The format follows <a href="https://keepachangelog.com/en/1.1.0/" target="_blank" rel="noopener noreferrer">Keep a Changelog</a>, and versions follow <a href="https://semver.org/" target="_blank" rel="noopener noreferrer">Semantic Versioning</a>.</p>
 <p>Find CineCam on <a href="https://gta6-mods.fr/en/vicecam-driving-camera-3d-turn-arrows/" target="_blank" rel="noopener noreferrer">GTA6 Mods</a> and <a href="https://portwatch-vi.xyz/mods/#cinecam" target="_blank" rel="noopener noreferrer">PortWatch</a>.</p>
+<h2 id="v2.1.1"><a href="https://github.com/etaif725/CineCam/releases/tag/v2.1.1" target="_blank" rel="noopener noreferrer">2.1.1</a> - 2026-12-24</h2>
+<h3 id="release-notes-211">Release notes</h3>
+<p>CineCam 2.1.1 is ready for VISE 0.9.8 in story mode.</p>
+<p>The installer looks for VISE, asks the setup questions, and can share those answers if you agree. Debug can save a session bug report on this PC. Send CineCam report asks again before anything is posted. Reports stay in English, whichever language the mod is using.</p>
+<p>Download <a href="https://github.com/etaif725/CineCam/releases/download/v2.1.1/CineCam-2.1.1.zip" target="_blank" rel="noopener noreferrer">CineCam-2.1.1.zip</a> from the <a href="https://github.com/etaif725/CineCam/releases/tag/v2.1.1" target="_blank" rel="noopener noreferrer">2.1.1 release</a>.</p>
+<ul>
+<li>The installer finds VISE and asks language, input, start mode and camera. Controller is the default.</li>
+<li>After install, sharing those answers is optional.</li>
+<li>More &gt; Debug &gt; Submit bug report saves the session on this PC after a second press. Nothing is sent until you run Send CineCam report and type YES.</li>
+<li>Install notes talk about the VISE scripts folder.</li>
+</ul>
 <h2 id="v2.1.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v2.1.0" target="_blank" rel="noopener noreferrer">2.1.0</a> - 2026-12-23</h2>
 <h3 id="release-notes-210">Release notes</h3>
-<p>CineCam 2.1.0 is ready for VODKA 0.9.2 with VISE 0.9.8 in story mode.</p>
+<p>CineCam 2.1.0 is ready for VISE 0.9.8 in story mode.</p>
 <p>New animation engine, updated for VISE 0.9.x, with many bug fixes and quality of life changes. Cinematic chase now moves like a camera car. A launch drops the lens back. Braking brings it in. A corner turns the lens toward the exit and banks the horizon.</p>
 <p>Pure vanilla control for player input. CineCam doesn't alter your experience. Steering, gas, reverse, look, Focus and streaming stay with the game. Flying drone, Dynamic drone and Chopper chase keep CineCam's own shot, because those three are specific experiences.</p>
 <p>CineCam is a controller-first console driving camera. Mouse and keyboard stay simulated either way. MKB support may be lacking for the time being. Better MKB support is planned for the future.</p>
@@ -37,7 +48,7 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <h3 id="added">Added</h3>
 <ul>
 <li>Camera, Navigation, Presets and More tabs, with the Christmas header art, logo and a large <strong>V2.x.x</strong> version over the trees.</li>
-<li><strong>More &gt; About</strong> credits HungryBamba (@etaif725), VODKA and VISE, and says ViceCam was created by PEVsufferer.</li>
+<li><strong>More &gt; About</strong> credits HungryBamba (@etaif725) and VISE, and says ViceCam was created by PEVsufferer.</li>
 <li>Mouse control in the F2 menu when Input mode is MKB. A pointer appears with the menu and can travel the full screen. Move the mouse to hover a row, click tabs and toggles, drag a slider, and right-click to go back. Controller mode keeps the pointer hidden. Keyboard and controller still work.</li>
 <li>While the F2 menu is open, in-game controls stay frozen. Gas, brake, look, weapons and the rest wait until the menu closes.</li>
 <li>Typed names when you save or rename a custom preset, and typed hex colors on Custom colors. Enter keeps the suggested Custom name.</li>
@@ -98,7 +109,7 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <li>Camera Preset cycles the global library. Pin this vehicle can correct a wrong body for framing and burnout family. It does not change the preset.</li>
 <li>Close burnout and 360 shots scale in for motorcycles, bicycles, quads and carts. Cars, sports, muscle and supers stay on Close. The tire shot moves out with a longer or wider hull.</li>
 <li>Save settings stores the one live look, the active preset, the per-family burnout zooms, Input mode, Auto-center and the overlay theme.</li>
-<li>Docs now mention VODKA 0.8.1.</li>
+<li>Docs now mention VISE 0.8.1.</li>
 </ul>
 <h3 id="fixed">Fixed</h3>
 <ul>
@@ -109,7 +120,7 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <li>Looking up stops smoothly where the car would leave the frame. It used to stop in 2 degree steps, most visibly on close, narrow-lens presets like Rider close and Cinematic chase.</li>
 <li>The F2 menu background fades smoothly. It used to draw the gradient in four flat bands with dark seams between them.</li>
 <li>The phone camera and streaming apps render cleanly in a vehicle. Taking out the phone stops steering the game's streaming focus, HD area and streaming view at once. After the glide, the driving camera is removed instead of kept active behind the phone. CineCam also stays off while a phone app's own camera is on screen, even when the phone checks drop out, and comes back once the game camera returns.</li>
-<li>Mouse and keyboard stay on VODKA's native look while CineCam is on. The script camera keeps look enabled, closing F2 gives the mouse back on that same tick, and chase look copies the game mouse instead of a second smoothed stick path.</li>
+<li>Mouse and keyboard stay on the game's native look while CineCam is on. The script camera keeps look enabled, closing F2 gives the mouse back on that same tick, and chase look copies the game mouse instead of a second smoothed stick path.</li>
 <li>On water the road band sits just above the surface. It used to lie on the water, or on the seabed when the ground query found the bottom.</li>
 <li>Rider close on a motorboat, speedboat or jet ski sits just behind the stern. The hull length no longer scales that shot out like a chase cam.</li>
 <li>The boat chase shot stays steady while you drive. Wave pitch no longer lifts and dips the camera like a hill, and Rider close keeps a little room behind the stern so the hull keep-out does not snap.</li>
@@ -119,7 +130,7 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <li>Burnout, left and right 360, reverse and the return to chase ease between shots. Keep-out no longer snaps the lens when a swing passes close to the body.</li>
 <li>Hold RS for an instant look behind on every vehicle and every camera view, including boats, bikes, aircraft and Rider close.</li>
 <li>Drive-by and Dead Eye now glide out of CineCam the same way they glide back in. The handoff starts on the shot already on screen and eases to the game camera.</li>
-<li>Look around follows the mouse on VODKA's native keyboard and mouse, and on vise-mnk. Mouse deltas, disabled look controls and a still hidden camera no longer leave the chase shot stuck. The right stick path is unchanged.</li>
+<li>Look around follows the mouse on the game's native keyboard and mouse, and on vise-mnk. Mouse deltas, disabled look controls and a still hidden camera no longer leave the chase shot stuck. The right stick path is unchanged.</li>
 <li>MKB no longer uses the Controller chase return. Holding gas or reverse keeps the mouse look, and Auto-center stays Off.</li>
 <li>MKB keeps the same chase distance, height, pitch and FOV as Controller. Hold right click and the mouse looks around, including a full 360 and up and down. Right click no longer hands the camera off as aim.</li>
 <li>The F2 menu pointer follows the mouse again on MKB, including vise-mnk mouse look on the virtual right stick. Controller mode no longer draws that pointer.</li>
@@ -166,7 +177,7 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <h2 id="v1.3.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v1.3.0" target="_blank" rel="noopener noreferrer">1.3.0</a> - 2026-12-19</h2>
 <h3 id="release-notes-1">Release notes</h3>
 <p>ViceCam now changes the driving camera shot and leaves the rest of driving to the game. Focus, markers, the loadout, reverse, look and steering stay vanilla. Car shops and mod shops give the camera back, and Home previews the car while you customize.</p>
-<p>Look around follows the game's mouse and stick, including up and down. After you let go while driving, the chase shot centers again. <strong>Camera &gt; Auto-center</strong> matches Keyboard vehicle controls: Console, Off, or 1.5 s. Reverse, drift and 360 shots ease in more slowly. Collision keeps the lens outside walls and the car, and the car's detailed model stays loaded at speed in town.</p>
+<p>Look around follows the game's mouse and stick, including up and down. After you let go while driving, the chase shot centers again. <strong>Camera &gt; Auto-center</strong> matches the game's Vehicle camera auto-center: Console, Off, or 1.5 s. Reverse, drift and 360 shots ease in more slowly. Collision keeps the lens outside walls and the car, and the car's detailed model stays loaded at speed in town.</p>
 <p>Defaults start on Cinematic chase, Auto mode, turn arrows off and drunk cam on. Burnout zoom pulls back for larger vehicles.</p>
 <h3 id="added-1">Added</h3>
 <ul>
@@ -175,7 +186,7 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <li><strong>Home</strong> previews the car with ViceCam while a shop has the game camera. Press it again to give the shop camera back. The key is rebindable under Hotkeys, and a small hint shows the current key while the shop is up.</li>
 <li><strong>Burnout zoom</strong> in the Camera menu: Auto, Close, Mid or Far. Auto keeps Close on cars and motorcycles, the original tire shot. Mid is for SUVs, vans and pickups. Far is for trucks and buses. The 360 diagonal uses the same family, so a large vehicle stays in that shot too.</li>
 <li>Look around now includes up and down, at the game's own mouse and stick sensitivity. Looking up or down tilts the boom around the car, and the lens stays with it.</li>
-<li><strong>Camera &gt; Auto-center</strong>: Console, Off, or 1.5 s. Match Keyboard vehicle controls. Console keeps the vanilla delay. Off leaves the look where you put it. 1.5 s waits 1.5 seconds after you let go.</li>
+<li><strong>Camera &gt; Auto-center</strong>: Console, Off, or 1.5 s. Match the game's Vehicle camera auto-center. Console keeps the vanilla delay. Off leaves the look where you put it. 1.5 s waits 1.5 seconds after you let go.</li>
 <li>The Quick Navigation control hands the view back even when D-pad Down is not the mapped button. R3 on that overlay sets a destination. It does not become a rear-view shot.</li>
 <li>The Debug camera row names the burnout zoom in use. <code>vise.log</code> now prints the ViceCam version on load.</li>
 </ul>
@@ -203,7 +214,7 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <li>After reverse, look still comes home even if the hidden camera stays swung out. A late hidden-camera return no longer pulls a centered shot off the car.</li>
 <li>Reverse flip waits while you look around, and it ignores the game's own reverse camera swing. Press gas and the chase shot comes back, even if the car is still rolling backward. Look still works in reverse when the hidden camera is frozen.</li>
 <li>Mid-drive, the chase camera returns behind the car after you look around, even when the hidden gameplay camera stays still.</li>
-<li>Look around now honors Console, Off, and 1.5 s. Set <strong>Camera &gt; Auto-center</strong> to the same choice as Keyboard vehicle controls.</li>
+<li>Look around now honors Console, Off, and 1.5 s. Set <strong>Camera &gt; Auto-center</strong> to the same choice as the game's Vehicle camera auto-center.</li>
 <li>The camera no longer drifts ahead of the car when you stop. Sparse position updates are bridged for a short lead, then the pivot comes back onto the car. This was easiest to see from the side.</li>
 <li>Walls shorten the boom without pushing the car out of frame. The camera moves back out once the wall clears.</li>
 <li>Collision keeps the camera outside your car. A wall close behind used to shove the lens into the body, and the car vanished in chunks. This holds on every preset, including burnout, reverse and look-behind.</li>
@@ -358,7 +369,7 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <li>A GTA IV-style drunk cam for cars and bikes</li>
 <li>An in-game menu on Page Up, with the same settings in VISE Menu</li>
 </ul>
-<p>Needs VODKA 0.7.x and VISE 0.7.0 or newer with vise-luau.asi enabled, on 1.0.2.1.</p>
+<p>Needs VISE 0.7.0 or newer with vise-luau.asi enabled, on 1.0.2.1.</p>
 <h3 id="added-4">Added</h3>
 <p><strong>Camera</strong></p>
 <ul>
@@ -398,13 +409,13 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <li>ViceCam pages in VISE Menu under Extensions &amp; Custom Menus.</li>
 <li>Feet or meters, rebindable keys for keyboard, mouse and controller, and automatic saving.</li>
 <li>Debug page for bug reports.</li>
-<li>Double-click installer (<code>Install ViceCam.cmd</code>), with portable VODKA support through <code>install.ps1 -Target</code>.</li>
+<li>Double-click installer (<code>Install ViceCam.cmd</code>), with a portable install through <code>install.ps1 -Target</code>.</li>
 </ul>
 <h3 id="upgrading-from-a-pre-release">Upgrading from a pre-release</h3>
 <p>Early test builds were called CoilCam. The installer removes the old CoilCam scripts and carries your settings over the first time you run it.</p>
 <h3 id="known-issues-1">Known issues</h3>
 <ul>
-<li>Tested on VODKA 0.7.7 with 1.0.2.1. Other builds may behave differently.</li>
+<li>Tested with VISE on 1.0.2.1. Other builds may behave differently.</li>
 </ul>
 <p>[1.0.0]: https://github.com/etaif725/CineCam/releases/tag/v1.0.0</p>
 </main></body></html>
