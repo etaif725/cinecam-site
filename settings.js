@@ -390,5 +390,19 @@ const optionsData = [
     "label": "F3",
     "range": "Any key",
     "help": ""
+  },
+  {
+    "category": "Debug",
+    "name": "Bug report",
+    "label": "Not submitted",
+    "range": "Saved on this PC after you submit",
+    "help": "Lives on More → Debug. A report stays on the PC until you run Send CineCam report."
+  },
+  {
+    "category": "Debug",
+    "name": "Submit bug report",
+    "label": "Press twice",
+    "range": "Local save only",
+    "help": "Press twice to save this session on this PC. Nothing is sent until you run Send CineCam report and type YES."
   }
 ];

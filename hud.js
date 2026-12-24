@@ -206,6 +206,7 @@ function naming(k){
 }
 function act(k){
  if(k==='Close')return closeHud();
+ if(k==='Submit bug report')return toast('Preview only. In the game, press twice, then run Send CineCam report.');
  if(['Rename','Delete','Save to'].includes(k)&&!user())return toast('Select a custom preset first');
  if(k.endsWith(' hex')||['Rename','Save as new preset'].includes(k)||k==='Save preset'&&!user())return naming(k);
  if(k==='Save preset'||k==='Save to'){user().data=snapshot();modified=false}

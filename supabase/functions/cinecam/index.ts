@@ -1,4 +1,4 @@
-/// <reference path="../edge.d.ts" />
+/// <reference path="./edge.d.ts" />
 // CineCam share API. Deploy as function "cinecam" with JWT verification off.
 // The installer is public. Admin reads verify a Supabase Auth user token here.
 // Secrets stay in the function environment. The installer and admin page never see the service role.

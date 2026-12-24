@@ -67,4 +67,8 @@ revoke all on public.install_answers from anon, authenticated, public;
 revoke all on public.share_tokens from anon, authenticated, public;
 revoke all on public.bug_reports from anon, authenticated, public;
 
+grant all on public.install_answers to service_role;
+grant all on public.share_tokens to service_role;
+grant all on public.bug_reports to service_role;
+
 drop table if exists public.share_sessions;

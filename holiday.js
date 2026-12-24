@@ -21,7 +21,7 @@ function watchSeason(change){
 const themeKey='cinecam-season-v3';
 function saveTheme(name){
  try{localStorage.setItem(themeKey,JSON.stringify({name,period:seasonDefault()}))}catch{}
- for(const a of document.querySelectorAll('a[href^="changelog.html"],a[href^="index.html"]')){
+ for(const a of document.querySelectorAll('a[href^="changelog.html"],a[href^="index.html"],a[href^="report.html"]')){
   if(location.protocol==='file:')a.href=a.pathname.split('/').pop()+'?theme='+seasons.indexOf(name)+'&period='+seasons.indexOf(seasonDefault())+a.hash;
  }
 }

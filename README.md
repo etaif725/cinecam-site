@@ -10,13 +10,17 @@ Open index.html locally or upload this directory to a static host. This is a web
 Artwork stays visible for 1.5 seconds in view, or longer if the clip is buffering. The crossfade takes 0.6 seconds. Inline videos loop muted. The hero uses the original PNGs and its pause button is independent. Reduced motion starts the camera guide on artwork and keeps gallery cards still.
 
 ## Updating the site
-CHANGELOG.md is the supplied release history. changelog.html renders it with version links and the active theme. settings.js contains the 55 reference rows. The website follows the EST holiday schedule in holiday.js and shares manual theme choices with the changelog until the next seasonal boundary.
+CHANGELOG.md is the supplied release history. changelog.html renders it with version links and the active theme. settings.js contains the settings reference rows, including Debug bug report. The website follows the EST holiday schedule in holiday.js and shares manual theme choices with the changelog until the next seasonal boundary.
 
 The Get Started card includes a browser recreation of the supplied CineCam menu. It follows the active site theme. All demo settings are local to the browser. Debug has no connection to the game. The driving simulator stays disabled.
+
+`report.html` is the player guide for sending a bug report. The preview menu cannot upload a session.
 
 ## Install answers
 This public site does not host the admin reports. Those live in the separate `cinecam-admin` site. Players never receive a Supabase URL, anon key, or service role key.
 
 The installer asks the share API for a one-time token, hashes that token with the answers, and posts the hash. The API checks the token and stores the row. A bug report uses the same token path on `/bug`, and only after the player saved a session in Debug and ran Send CineCam report. Admin reads require a Supabase Auth session for a user whose `app_metadata.role` is `cinecam_admin`.
 
-For local checks, run `share_server.py` with `CINECAM_SUPABASE_URL` and `CINECAM_SUPABASE_ANON_KEY` set, then point `install_share.json` at `http://127.0.0.1:8787`. For the live store, run `supabase/install_answers.sql` in a dedicated CineCam project and deploy `supabase/functions/cinecam` with JWT verification off, because the installer is public. Put only the public function URL in `install_share.json`. Put the project URL, publishable or anon key, and function URL in the admin site `config.js`.
+The live share API is `https://uxdnpizkjgxpfisyysjg.supabase.co/functions/v1/cinecam`. The admin site reads that API after a Supabase Auth session. Players never receive a database key.
+
+For local checks, run `share_server.py` with `CINECAM_SUPABASE_URL` and `CINECAM_SUPABASE_ANON_KEY` set, then point `install_share.json` at `http://127.0.0.1:8787`.
