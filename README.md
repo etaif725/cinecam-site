@@ -19,7 +19,7 @@ The Get Started card includes a browser recreation of the supplied CineCam menu.
 ## Install answers
 This public site does not host the admin reports. Those live in the separate `cinecam-admin` site. Players never receive a Supabase URL, anon key, or service role key.
 
-The installer asks the share API for a one-time token, hashes that token with the answers, and posts the hash. The API checks the token and stores the row. A bug report uses the same token path on `/bug`, and only after the player recorded a session, stopped it, pressed Send report, and ran Send CineCam report. Admin reads require a Supabase Auth session for a user whose `app_metadata.role` is `cinecam_admin`.
+The installer asks the share API for a one-time token, hashes that token with the answers, and posts the hash. The API checks the token and stores the row. A bug report uses the same token path on `/bug`, and only after the player recorded a session, stopped it, and pressed Send report. The installer starts a background helper that posts that recording while the player stays in the game. Admin reads require a Supabase Auth session for a user whose `app_metadata.role` is `cinecam_admin`.
 
 The live share API is `https://uxdnpizkjgxpfisyysjg.supabase.co/functions/v1/cinecam`. The admin site reads that API after a Supabase Auth session. Players never receive a database key.
 

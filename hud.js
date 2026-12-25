@@ -61,8 +61,8 @@ const help={
  "Debug": "Live state of the camera, route, arrows and probes.",
  "Bug report": "Not recording. CineCam collects nothing from a ride until you record it.",
  "Record session": "Start recording this ride. The site preview does not save a real session.",
- "Stop recording": "Stop recording and keep the session on this PC. Nothing is sent yet.",
- "Send report": "Mark the stopped recording. Then run Send CineCam report. It sends immediately.",
+ "Stop recording": "Stop recording when you have the moment. Nothing is sent yet.",
+ "Send report": "Send this recording. You can stay in the game.",
  "Close": "Close the CineCam menu.",
  "Input mode": "Controller looks with the right stick. MKB looks with the mouse. MKB sets Auto-center to Off.",
  "Mode": "Hotkey: the camera key switches the view. Auto: it turns on when you get in a vehicle.",
@@ -208,7 +208,7 @@ function naming(k){
 }
 function act(k){
  if(k==='Close')return closeHud();
- if(k==='Record session'||k==='Stop recording'||k==='Send report')return toast('Preview only. In the game, record the session, stop it, then send it.');
+ if(k==='Record session'||k==='Stop recording'||k==='Send report')return toast('Preview only. In the game, record the session, stop it, then press Send report.');
  if(['Rename','Delete','Save to'].includes(k)&&!user())return toast('Select a custom preset first');
  if(k.endsWith(' hex')||['Rename','Save as new preset'].includes(k)||k==='Save preset'&&!user())return naming(k);
  if(k==='Save preset'||k==='Save to'){user().data=snapshot();modified=false}

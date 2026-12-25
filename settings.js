@@ -403,20 +403,20 @@ const optionsData = [
     "name": "Record session",
     "label": "Start",
     "range": "Local recording only",
-    "help": "Starts recording this ride on this PC. Nothing is sent yet."
+    "help": "Starts recording this ride. Nothing is sent until you press Send report."
   },
   {
     "category": "Debug",
     "name": "Stop recording",
     "label": "Stop",
     "range": "Local save only",
-    "help": "Stops recording and keeps the session on this PC. Nothing is sent yet."
+    "help": "Stops recording when you have the moment. Nothing is sent yet."
   },
   {
     "category": "Debug",
     "name": "Send report",
     "label": "Send",
-    "range": "Marks the recording",
-    "help": "Marks the stopped recording. Then run Send CineCam report. It sends immediately."
+    "range": "Sends from the menu",
+    "help": "Sends the stopped recording. You can stay in the game."
   }
 ];
