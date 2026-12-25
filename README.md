@@ -1,6 +1,26 @@
 # CineCam 2.1.1 website
 Open index.html locally or upload this directory to a static host. This is a website preview. The game mod is distributed separately. The release link lives in config.js.
 
+![CineCam 2.1.1](media/features/cover.webp)
+
+`features.html` is the player page for the eight camera options. It uses the posters in `media/features/`. Home stays on index.html.
+
+## Feature posters
+These shots are the new marketing cards.
+
+| Look | Poster |
+| --- | --- |
+| Cinematic chase | ![Cinematic chase](media/features/cinematic.webp) |
+| Flying drone | ![Flying drone](media/features/flying-drone.webp) |
+| Camera collision | ![Camera collision](media/features/collision.webp) |
+| Chopper chase | ![Chopper chase](media/features/chopper.webp) |
+| Rider | ![Rider view](media/features/rider.webp) |
+| Water routes | ![Water routes](media/features/water.webp) |
+| Reverse | ![Reverse view](media/features/reverse.webp) |
+| Custom presets | ![Custom presets](media/features/presets.webp) |
+| Setup | ![CineCam setup](media/features/setup.webp) |
+| Report a bug | ![Report a bug](media/features/report.webp) |
+
 ## Adding gameplay
 1. Keep all the PNG artwork. Put your footage in media/ beside it. Use 16:9 WebM, MP4 or animated WebP. A still WebP or JPEG works too.
 2. In media.js, fill in the matching empty string in replacements. For example, set "drift" to "drift.webm" and "rider-close" to "helmet.webp". File names are case sensitive. Each entry drives its gallery card, expanded view and matching camera guide. Use demoFiles for a different cut in the camera guide. The two drone entries share one starting poster but take independent clips.
