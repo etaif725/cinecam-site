@@ -11,7 +11,7 @@ CineCam 2.1.1 is ready for VISE 0.9.8 in story mode.
 The installer looks for VISE and asks the setup questions. Setup then shares those answers and the choices you made. Debug records a session only after you press Record session. Stop recording keeps it ready. Send report sends it while you stay in the game. Reports stay in English, whichever language the mod is using.
 
 - The installer finds VISE and asks language, input, start mode and camera.
-- After install, setup shares the installer answers and the choices you made. CineCam does not collect telemetry, hardware info, or IDs. The data is anonymous and goes only to HungryBamba.
+- After install, setup shares the installer answers and the choices you made. CineCam collects no telemetry, hardware info, or IDs. Those shares are for analytics and for understanding the community, usage, and player feedback. The data is anonymous and goes only to HungryBamba, the official developer.
 - More > Debug records a bug report only after Record session. Stop recording keeps it ready. Send report sends it from the menu.
 - Install notes talk about the VISE scripts folder.
 
