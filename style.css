@@ -83,8 +83,8 @@ header .wordmark{width:103px}
 #season{background:#ffffff08}
 header .pill{transition:transform .22s,background .22s}
 header .pill:hover{transform:translateY(-2px)}
-@media(min-width:821px){#links,#links.open{display:flex;position:static;overflow:visible;box-shadow:none}#burger{display:none}}
-@media(max-width:820px){
+@media(min-width:901px){#links,#links.open{display:flex;position:static;overflow:visible;box-shadow:none}#burger{display:none}}
+@media(max-width:900px){
 header{width:min(92%,420px);top:10px;padding:6px 7px 6px 14px;gap:6px}
 #season{margin-left:auto}
 #links{margin:0;background:var(--glass);padding:10px;border:1px solid var(--line)}

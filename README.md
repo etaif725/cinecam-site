@@ -3,7 +3,7 @@ Open index.html locally or upload this directory to a static host. This is a web
 
 ![CineCam 2.1.1](media/features/cover.webp)
 
-`features.html` is the player page for the eight camera options. It uses the posters in `media/features/`. Home stays on index.html.
+`features.html` is the player page for the eight camera options. It uses the posters in `media/features/`. The site nav and footer link to it. Home stays on index.html.
 
 ## Feature posters
 These shots are the new marketing cards.

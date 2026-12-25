@@ -58,10 +58,12 @@ body.features footer{width:min(92%,1280px)}
 .closeBand p{margin:0 0 18px;max-width:38rem;color:#dce8e1}
 .closeBand .pill{margin-top:4px;white-space:nowrap}
 
-@media(max-width:860px){
+@media(max-width:900px){
  body.features{padding-top:86px}
  body.features:before{height:76px}
  body.features #links{background:var(--night)}
+}
+@media(max-width:860px){
  .featurePage{width:92%;padding:6px 0 40px}
  body.features footer{width:92%}
  .featurePage > .featureHero{padding:4px 0 12px}
