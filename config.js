@@ -2,7 +2,7 @@ const releaseURL = "https://github.com/etaif725/CineCam/releases/latest";
 const shots = [
  {title:"Chopper chase",text:"Your view stays between 85 and 115 ft in the open. A building on the right cuts to the left side. In a crash the heli stays put, zooms in and the game runs in slow motion."},
  {title:"Flying drone",text:"Both drone modes fly under the deck. They stay low through closely spaced spans and rise gently once the road opens up."},
- {title:"Vehicle framing",text:"Keep your favorite preset as you switch cars. CineCam adjusts the framing to fit each measured body. Motorcycles start on Rider far. Use Pin this vehicle to correct a missed body type."},
+ {title:"Vehicle framing",text:"Choose a view for each of 21 vehicle classes under Presets → Assign class. For the game’s own movement with your camera position and lens, try More → Camera extras → Framing only."},
  {title:"Burnout & 360°",text:"Choose Close, Mid or Far for each vehicle family. The 360° shot follows your choice, and the tire view pulls back for a longer or wider body."},
  {title:"3D navigation",text:"Look for glowing turn arrows at street level. Buildings hide the arrows when they block your view."}
 ];
@@ -10,7 +10,7 @@ shots.push(
 {title:"Water routes",text:"Follow the band just above the water. Motorboats, speedboats and jet skis start on Rider close. Yachts and work boats keep your chosen view. Speed effects stay off on water."},
 {title:"Nitro",text:"The lens punches wide, overshoots and settles. The camera kicks back as white lines race to the edges and 3D wind streaks pass the car. Adjust rumble and each effect separately, or scale the whole set from 0 to 2×."},
 {title:"Drift cam",text:"See the side of the car as the camera follows your direction of travel. Drift freedom sets how much of the slide you see. The view eases back when you straighten out. Available on cars, bikes and quads."},
-{title:"Mod shops",text:"Pull into a shop to use the game camera and menus. Your view, route and speed effects return when you drive out."});
+{title:"Mod shops",text:"The game keeps the camera through the paint preview and the exit shot. CineCam returns once the shop is done."});
 shots[3].text="Hold gas and brake for half a second to drop beside the tire. The camera eases back when you release. Auto chooses Close for cars, Mid for SUVs, vans and pickups, and Far for trucks and buses. Override each family under More.";
 const presets=[
  [
@@ -19,7 +19,7 @@ const presets=[
   6.0,
   50,
   1.5,
-  "Start here for a low chase that moves like a camera car. A launch drops the lens back. A corner turns the lens toward the exit and banks the horizon."
+  "Stay centered through bends. Braking and passing traffic leave the zoom alone. At speed the view drops closer to the road. Nitro still kicks it back."
  ],
  [
   "Coil V15",
@@ -67,7 +67,7 @@ const presets=[
   8.0,
   64,
   0.45,
-  "Follow just above the roof and look through corners. The drone dips under bridges without changing its lens or pulling right up to the car. Free look is off."
+  "Hold a level view above the roof. Speed controls auto-zoom, so steering alone won’t change the lens. The drone ducks under low bridges."
  ],
  [
   "Dynamic drone",
@@ -75,7 +75,7 @@ const presets=[
   8.0,
   64,
   0.45,
-  "Start close in traffic. Hold over 54 mph for about 2.5 seconds and the view rises, pulls back and widens. On a bike it blends the two Rider views with a higher angle. Free look is off."
+  "Bank through bends and swing wide in a slide. The drone glides in and out on long straights without the extra vertical bob. Slow down in traffic for a closer shot."
  ],
  [
   "Chopper chase",
@@ -109,7 +109,7 @@ const guides=[
  },
  {
   "title": "Crests and hills",
-  "text": "The camera follows the grade on long climbs. As the slope eases it rises to show the road beyond the crest."
+  "text": "Keep your chosen pitch on climbs. A low view lifts on steep descents so you can see over the roof."
  },
  {
   "title": "Camera clearance",
@@ -133,7 +133,7 @@ const guides=[
  },
  {
   "title": "Speed and rumble",
-  "text": "At speed the lens widens by 6° by default, adjustable up to 15°. A light rumble builds. Nitro has a separate punch and shake. There is no added scenery warp or blur."
+  "text": "Cinematic chase holds its zoom through gear changes. Speed FOV adjusts the wider view on other chase presets. Nitro has its own kick and rumble."
  },
  {
   "title": "360° camera",
@@ -149,11 +149,11 @@ const guides=[
  },
  {
   "title": "Phone and cutscenes",
-  "text": "Opening your phone restores the game view. Cutscenes and mission shots clear the camera, guidance and effects on the first frame. CineCam returns about a second after the scene ends."
+  "text": "Opening the phone in the car switches to first person. A text alert or a connected call keeps your chase view. The game handles cutscenes and stunt jumps."
  },
  {
   "title": "Focus and quick navigation",
-  "text": "Click both sticks for Focus or a highlight. The CineCam shot stays at the same angle, distance and lens. Hold D-pad Down to check markers, and the game camera takes over for that."
+  "text": "Click both sticks for Focus. The game gets the right stick immediately. When slow motion ends, let go of the stick to glide back from your last angle. Hold D-pad Down to check markers."
  },
  {
   "title": "Loadout",
@@ -161,10 +161,10 @@ const guides=[
  },
  {
   "title": "VISE and hotkeys",
-  "text": "Press F4 or Insert and open Extensions & Custom Menus. Adjust camera, effects, arrows, combat or saved settings. Rebind F2, F3, Home, Share and aim under More → Hotkeys."
+  "text": "Press F4 or Insert and open Extensions & Custom Menus. Use the Camera page to assign the current class or restore a built-in preset. Rebind F2, F3 and Home under More → Hotkeys."
  },
  {
   "title": "Ten custom slots",
-  "text": "Save preset stores your framing, effects, combat and setup rows. Rename, overwrite or delete a slot. Save settings pins your startup view, input, auto-center, theme and family zooms. Resetting to Cinematic chase keeps custom presets."
+  "text": "Save over a built-in preset for every class that uses it, or choose Save as new preset for a separate copy. Save settings also remembers class assignments."
  }
 ];

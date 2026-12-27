@@ -1,9 +1,9 @@
-# CineCam 2.1.1 website
+# CineCam 2.1.2 website
 Open index.html locally or upload this directory to a static host. This is a website preview. The game mod is distributed separately. The release link lives in config.js.
 
-![CineCam 2.1.1](media/features/cover.webp)
+![CineCam 2.1.2](media/features/cover.webp)
 
-`features.html` is the player page for the eight camera options. It uses the posters in `media/features/`. The site nav and footer link to it. Home stays on index.html.
+`features.html` is the player page for the camera and driving features. It uses the posters in `media/features/`. The site nav and footer link to it. Home stays on index.html.
 
 ## Feature posters
 These shots are the new marketing cards.

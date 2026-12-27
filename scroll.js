@@ -9,9 +9,9 @@
  document.addEventListener('focusin',e=>{if(!header.contains(e.target))expand(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){expand(false);burger.focus()}});
  new MutationObserver(()=>{if(selectedDemo===-1&&!trailerFile)chooseDemo(-1)}).observe(document.body,{attributes:true,attributeFilter:["class"]});
- document.querySelectorAll('.release').forEach(a=>a.href=releaseURL||a.href);
  const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>x*x*(3-2*x);
- const anchors=[...links.children].map(a=>[a,document.querySelector(a.hash)]);
+ const anchors=[...links.querySelectorAll('a[href^="#"]')]
+  .map(a=>[a,document.getElementById(a.hash.slice(1))]).filter(([,section])=>section);
  const targets=[...document.querySelectorAll('.copy,h2,#screenBox,#shots .spec,#install,footer')];
  let queued=false;
  function update(){

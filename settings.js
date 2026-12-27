@@ -25,7 +25,7 @@ const optionsData = [
     "name": "Override preset",
     "label": "Off",
     "range": "On / Off",
-    "help": "Forces the picked preset on every vehicle class. Home or pad Share switches it. Lives on Presets"
+    "help": "Press Home to use one preset across supported vehicles. Press again to restore your class choices."
   },
   {
     "category": "Camera",
@@ -39,7 +39,28 @@ const optionsData = [
     "name": "Preset",
     "label": "Cinematic chase",
     "range": "10 built-in, 10 of your own",
-    "help": "Loads a named look. Cars keep that preset. Motorcycles come up on Rider far. Electric scooters come up on Scooter. Motorboats, speedboats and jet skis come up on Rider close. Each measured vehicle frames that look"
+    "help": "Choose a view for the vehicle you’re in. CineCam remembers that choice for its class."
+  },
+  {
+    "category": "Camera",
+    "name": "Assign class",
+    "label": "Class default",
+    "range": "21 vehicle classes",
+    "help": "Open Presets. Pick a class with Left or Right and confirm to assign the current preset. Clear class assignment resets that class."
+  },
+  {
+    "category": "Camera",
+    "name": "Framing only",
+    "label": "Off",
+    "range": "On / Off",
+    "help": "Under More → Camera extras, keep distance, height, pitch and field of view. Let the game handle look and terrain."
+  },
+  {
+    "category": "Camera",
+    "name": "Save to",
+    "label": "Current preset",
+    "range": "Built-in or custom",
+    "help": "Save changes for every class that uses this preset. Restore factory values resets a built-in. Save as new preset makes a separate copy."
   },
   {
     "category": "Camera",
@@ -88,7 +109,7 @@ const optionsData = [
     "name": "Drone auto-zoom",
     "label": "On",
     "range": "On / Off",
-    "help": "More \u2192 Camera extras. Flying drone and Dynamic drone zoom with the road and the car speed. Off holds the preset lens"
+    "help": "More → Camera extras. Both drones adjust zoom with speed. Only Dynamic drone reacts to turns."
   },
   {
     "category": "Camera",
@@ -186,14 +207,14 @@ const optionsData = [
     "name": "Effects strength",
     "label": "1.5x",
     "range": "0 to 2.0x",
-    "help": "One slider for every speed and nitro effect. Saved with presets"
+    "help": "Adjust speed and nitro effects. Set this to zero on Cinematic chase to disable the free-roam crash shot."
   },
   {
     "category": "Effects",
     "name": "Speed FOV",
     "label": "+6 deg",
     "range": "Off to +15 deg",
-    "help": "How much wider the lens gets at high speed"
+    "help": "How much the view widens at speed. Cinematic chase keeps a steady field of view during normal driving."
   },
   {
     "category": "Effects",

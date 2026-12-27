@@ -3,14 +3,14 @@ const bodies='Auto|Super|Sports|Sports Classic|Muscle|Coupe|Compact|Sedan|SUV|Pi
 const pages={
  Camera:'Camera enabled|:Body|Pin this vehicle|Preset|Distance|Height|Side|Pitch|FOV|Follow speed|!Reset to preset|!Save preset|>More options',
  Navigation:'Turn arrows|Road line|Mission color|Waypoint color|Brightness|Arrows|Glow|Road opacity|Appear within|Fade length|Hide closer than|>Custom colors',
- Presets:'Named preset|Override preset|Forced preset|!Save as new preset|!Save to|!Rename|!Delete',
+ Presets:'Named preset|Override preset|Forced preset|!Save as new preset|!Save to|Assign class|!Clear class assignment|!Restore factory values|!Rename|!Delete',
  More:'Overlay theme|Language|Units|>Camera extras|>Input|>Effects|>Combat|>Hotkeys|>Saved settings|>About|>Debug|!Close',
  Input:'Input mode',
- 'Camera extras':'Mode|Off in garages and shops|Off during missions|Reverse flip|Camera collision|Look around|Auto-center|Drone auto-zoom|Drone zoom in|Drone zoom out|Close family zoom|Mid family zoom|Far family zoom|!Reset burnout zooms|Drunk cam|Intensity|Sway speed',
+ 'Camera extras':'Mode|Off in garages and shops|Off during missions|Reverse flip|Camera collision|Look around|Framing only|Auto-center|Drone auto-zoom|Drone zoom in|Drone zoom out|Close family zoom|Mid family zoom|Far family zoom|!Reset burnout zooms|Drunk cam|Intensity|Sway speed',
  Effects:'Effects strength|Speed FOV|Speed rumble|Nitro effects|FOV punch|Camera kick|Rumble|Edge streaks|3D wind streaks|Drift cam|Drift freedom',
  Colors:'Mission preset|Mission red|Mission green|Mission blue|!Mission hex|Waypoint preset|Waypoint red|Waypoint green|Waypoint blue|!Waypoint hex|!Reset colors',
  Combat:'Hand off camera on aim|Hide arrows in combat|Blend duration|Return delay|Aim intent key|@Aim key',
- Hotkeys:'@Open menu|@Toggle CineCam|@Override preset key|@Override preset pad|!Reset hotkeys|:Also in VISE Menu',
+ Hotkeys:'@Open menu|@Toggle CineCam|@Override preset key|!Reset hotkeys|:Also in VISE Menu',
  'Saved settings':'!Save settings|Load saved settings on start|!Load saved settings now|!Delete saved settings|:Saved',
  About:'?Credits',
  Debug:':Camera|:Collision|Probes see foliage|:Last key|:Motion|:Effects|:Combat|:Scene|:Route|:Next turn|:Road band|:Objects|:Projection|:Raster|:VISE Menu|:Bug report|!Record session|!Stop recording|!Send report'
@@ -19,14 +19,16 @@ for(const name in pages)pages[name]=pages[name].split('|');
 const tabs=Object.keys(pages).slice(0,4);
 const alias={'Camera enabled':'CineCam',FOV:'Field of view','Follow speed':'Smoothing','Road line':'Road band','Named preset':'Preset'};
 const help={
- "Named preset": "Left and Right switch the named preset library. Cars keep that look. Motorcycles come up on Rider far. Motorboats, speedboats and jet skis come up on Rider close.",
- "Override preset": "On: the forced preset loads on every vehicle class, bikes, scooters and boats included. Home or the pad Share button switches it.",
+ "Named preset": "Use Left and Right to pick a view. CineCam remembers the preset for your vehicle class.",
+ "Override preset": "Press Home to use one preset across supported vehicles.",
+ "Assign class": "Use the arrows to pick a class. Click the row or press Enter to assign the preset on screen.",
+ "Clear class assignment": "Forget the preset for the class selected above.",
+ "Restore factory values": "Reset the selected built-in for every class that uses it.",
  "Forced preset": "Left and Right pick the preset the override loads. Built-in and custom presets both work.",
  "Save as new preset": "Type a name, then Enter. Leave the suggested name for Custom 1, Custom 2, and so on. Up to 10.",
  "Camera enabled": "Turns the CineCam driving camera on or off.",
  "Body": "The vehicle body CineCam detected for framing and burnout. Pin this vehicle if that is wrong.",
  "Pin this vehicle": "Left and Right pin this vehicle to a body when detection is wrong. The preset stays the same.",
- "Preset": "Left and Right load a named preset. Cars keep that look. Motorcycles come up on Rider far. Electric scooters come up on Scooter. Motorboats, speedboats and jet skis come up on Rider close.",
  "Distance": "How far behind the car the camera floats. Rider and scooter looks can sit closer than 10 ft.",
  "Height": "How high above the car the camera floats. Rider looks can sit down at the bars. Chopper chase stays between 85 ft and 115 ft.",
  "Side": "Shifts the camera left or right of the ride. Use it for a handlebar or cockpit angle.",
@@ -34,7 +36,7 @@ const help={
  "FOV": "Camera field of view.",
  "Follow speed": "How quickly the camera swings around with the car. Higher is snappier.",
  "Reset to preset": "Restore the current named preset.",
- "Save preset": "Save the current camera, effects, combat and setup rows. A new preset asks for a name.",
+ "Save preset": "Name a new copy. To overwrite the active view, use Save to under Presets.",
  "More options": "Mode, garages and shops, look around, Auto-center, burnout zooms and the rest of setup.",
  "Turn arrows": "Neon chevrons over the lane at the next turn on your GPS route.",
  "Road line": "Chevrons follow your GPS route and turn red near the destination.",
@@ -72,7 +74,6 @@ const help={
  "Camera collision": "Keep the camera out of walls, hulls and low ceilings, and keep your car in the shot.",
  "Look around": "The shot follows the gameplay camera. Mouse and stick look stay with the game. Flying drone, Dynamic drone and Chopper chase keep CineCam's own shot.",
  "Auto-center": "Match the game's Vehicle camera auto-center. Console is vanilla. Off keeps the look. 1.5 s waits 1.5 seconds after you let go. More > Input > MKB sets this to Off.",
- "Drone auto-zoom": "Flying drone and Dynamic drone zoom with the road and the car speed. Off holds the preset lens.",
  "Drone zoom in": "Tightest lens the drone may use. Lower FOV is more zoomed in.",
  "Drone zoom out": "Widest lens the drone may use. Higher FOV is more zoomed out.",
  "Close family zoom": "Burnout and 360 shot for cars and motorcycles. Default Close.",
@@ -82,8 +83,6 @@ const help={
  "Drunk cam": "A woozy GTA IV style sway for cars and bikes. Other vehicles stay steady.",
  "Intensity": "How far the camera sways and tilts.",
  "Sway speed": "How fast the sway drifts.",
- "Effects strength": "How strong every speed and nitro effect is. Saved with camera presets.",
- "Speed FOV": "How much wider the lens gets at high speed.",
  "Speed rumble": "A light, fast rumble at high speed.",
  "Nitro effects": "Everything below kicks in while nitro fires.",
  "FOV punch": "The most nitro widens the lens, at the peak of the punch, on any preset.",
@@ -113,9 +112,8 @@ const help={
  "Open menu": "Press Enter, then the new key or pad button.",
  "Toggle CineCam": "Press Enter, then the new key or pad button.",
  "Override preset key": "Switches the override preset on and off. Pick the forced preset on the Presets tab.",
- "Override preset pad": "The pad button for the override preset. Share on Xbox Series pads and DualSense.",
- "Reset hotkeys": "F2 for the menu, F3 for the camera, Home and pad Share for the override preset.",
- "Save settings": "Save every CineCam setting, the live look, the active preset, family zooms, Auto-center and the overlay theme.",
+ "Reset hotkeys": "F2 for the menu, F3 for the camera and Home for the override preset.",
+ "Save settings": "Save the current setup, including class choices and edits to built-in presets.",
  "Load saved settings on start": "On: every game start or mod restart loads your saved settings. Off: CineCam starts where you left off.",
  "Load saved settings now": "Go back to your saved settings, dropping any changes since.",
  "Delete saved settings": "Forget the saved settings. CineCam starts where you left off.",
@@ -135,11 +133,17 @@ for(const rows of Object.values(pages))for(const code of rows){
 sliders.Side=[-7,7,.5,'ft'];sliders.Height=[1.3,30,.5,'ft'];
 defs['Off during missions']=false;defs['Forced preset']=null;
 const zoom=['Close','Mid','Far'];zoom.forEach(n=>{choices[n+' family zoom']=zoom;defs[n+' family zoom']=n});
-const binds={'Open menu':'F2','Toggle CineCam':'F3','Override preset key':'Home','Override preset pad':'Share'};
+choices['Assign class']=bodies.slice(1);
+Object.assign(defs,{'Assign class':'Sports',classes:{},builtins:{}});
+const binds={'Open menu':'F2','Toggle CineCam':'F3','Override preset key':'Home'};
 Object.assign(defs,binds,{'Aim key':'Right Mouse','Aim intent key':true,'Pin this vehicle':'Auto',Units:'Imperial (ft)','Overlay theme':'Christmas',Language:'English',Mode:'Auto','Input mode':'Controller','Auto-center':'Console',Mission:'FF69B4',Waypoint:'5AC8FA',Preset:0,'Load saved settings on start':false,'Probes see foliage':false});
 let state={...defs},custom=[],profile=null,modified=false,pg='Camera',stack=[],pointer=0,closed=false,capture=null,last='—',noteTimer;
 const keyName=r=>r.replace(/^[:!@>?]/,'');
-const activeName=()=>presets[state.Preset]?.[0]||custom[state.Preset-10]?.name||'Custom';
+const presetName=i=>presets[i]?.[0]||custom[i-10]?.name;
+const activeName=()=>presetName(state.Preset)||'Custom';
+function remember(body){
+ state.classes={...state.classes,[body]:state.Preset}
+}
 const user=()=>custom[state.Preset-10];
 const isFlight=()=>[6,7,8].includes(state.Preset);
 function persist(){
@@ -148,13 +152,19 @@ function persist(){
 try{let saved=JSON.parse(localStorage.getItem('cinecam-overlay-v3'));if(saved){custom=saved.custom;profile=saved.profile;state={...defs,...saved.state};modified=saved.modified;if(state['Load saved settings on start']&&profile)restore()}}catch{}
 state['Overlay theme']=activeSeason(true);
 function restore(){if(profile){let load=state['Load saved settings on start'];state={...defs,...profile,'Load saved settings on start':load};if(state.Preset>=10&&!user())state.Preset=0;modified=false}}
-function applyPreset(i){
+function applyPreset(i,rememberPick=false){
  state.Preset=i;
- if(i<10){const [,d,h,f,x]=presets[i];Object.assign(state,{Distance:d,Height:h,FOV:f,'Effects strength':x,Side:i===3?-.2:0,Pitch:({2:-13,3:-10,4:0})[i]??-6,'Follow speed':[3,4].includes(i)?8:2.5})}
+ if(i<10){
+ const [,d,h,f,x]=presets[i];
+ for(const k of presetKeys)state[k]=defs[k];
+ Object.assign(state,{Distance:d,Height:h,FOV:f,'Effects strength':x,Side:i===3?-.2:0,Pitch:({2:-13,3:-10,4:0})[i]??-6,'Follow speed':[3,4].includes(i)?8:2.5},state.builtins[i])
+ }
  else if(user())Object.assign(state,user().data);
+ if(rememberPick)remember(info('Body'));
  modified=false;persist()
 }
-function snapshot(){const keys=[...pages.Camera,...pages.Effects,...pages.Combat,...pages['Camera extras']].map(keyName).filter(k=>k!=='Preset'&&k!=='Pin this vehicle'&&k in state);return Object.fromEntries(keys.map(k=>[k,state[k]]))}
+const presetKeys=['Distance','Height','Side','Pitch','FOV','Follow speed','Reverse flip','Look around',...pages.Effects].filter(k=>k in defs);
+function snapshot(){return Object.fromEntries(presetKeys.map(k=>[k,state[k]]))}
 function sceneUpdate(){
  sliders.Height=state.Preset===8?[85,115,.5,'ft']:[1.3,30,.5,'ft'];
  $('reopen').hidden=!closed;
@@ -172,9 +182,10 @@ function colorKey(k){return k.split(' ')[0]}
 const hexbyte=n=>n.toString(16).toUpperCase().padStart(2,'0');
 function change(k,dir){
  const group=colorKey(k),chan=['red','green','blue'].indexOf(k.split(' ')[1]);
- if(k==='Preset'||k==='Named preset'){let n=10+custom.length;applyPreset((state.Preset+n+dir)%n)}
+ if(k==='Preset'||k==='Named preset'){let n=10+custom.length;applyPreset((state.Preset+n+dir)%n,true)}
  else if(k==='Override preset'){
  state[k]=!state[k];if(state[k]){state['Forced preset']=state['Forced preset']??state.Preset;applyPreset(state['Forced preset'])}
+ else applyPreset(state.classes[info('Body')]??0)
  }
  else if(k==='Forced preset'){
  const total=presets.length+custom.length;
@@ -202,17 +213,47 @@ function naming(k){
  const form=make('form'),input=make('input');input.value=initial;input.maxLength=hex?6:36;input.required=true;input.pattern=hex?'[A-Fa-f0-9]{6}':'[A-Za-z0-9 _\\-]+';input.setAttribute('aria-label',k);
  const cancel=btn('Cancel',()=>draw(true));cancel.type='button';form.append(input,make('button','Save'),cancel);$('hint').replaceChildren(form);
  form.onsubmit=e=>{e.preventDefault();const val=input.value.trim();if(!val)return;
- if(hex)state[key]=val.toUpperCase();else if(ren)user().name=val;else{custom.push({name:val,data:snapshot()});state.Preset=9+custom.length;modified=false}
+ if(hex)state[key]=val.toUpperCase();else if(ren)user().name=val;else{custom.push({name:val,data:snapshot()});state.Preset=9+custom.length;remember(info('Body'));modified=false}
  persist();draw(true);toast('Saved')};
  input.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')draw(true)};input.select()
 }
 function act(k){
  if(k==='Close')return closeHud();
  if(k==='Record session'||k==='Stop recording'||k==='Send report')return toast('Preview only. In the game, record the session, stop it, then press Send report.');
- if(['Rename','Delete','Save to'].includes(k)&&!user())return toast('Select a custom preset first');
- if(k.endsWith(' hex')||['Rename','Save as new preset'].includes(k)||k==='Save preset'&&!user())return naming(k);
- if(k==='Save preset'||k==='Save to'){user().data=snapshot();modified=false}
- if(k==='Delete'){for(const entry of [state,profile])if(entry&&entry['Forced preset']>=state.Preset)entry['Forced preset']=entry['Forced preset']===state.Preset?null:entry['Forced preset']-1;if(profile?.Preset===state.Preset)profile.Preset=0;else if(profile?.Preset>state.Preset)profile.Preset--;custom.splice(state.Preset-10,1);state.Preset=0;modified=true}
+ if(['Rename','Delete'].includes(k)&&!user())return toast('Select a custom preset first');
+ if(k.endsWith(' hex')||['Rename','Save as new preset','Save preset'].includes(k))return naming(k);
+ if(k==='Save to'){
+  if(user())user().data=snapshot();
+  else state.builtins={...state.builtins,[state.Preset]:snapshot()};
+  remember(info('Body'));modified=false
+ }
+ if(k==='Assign class')remember(state[k]);
+ if(k==='Clear class assignment'){
+  state.classes={...state.classes};
+  delete state.classes[state['Assign class']]
+ }
+ if(k==='Restore factory values'){
+  if(user())return toast('Select a built-in preset first');
+  state.builtins={...state.builtins};
+  delete state.builtins[state.Preset];
+  applyPreset(state.Preset)
+ }
+ if(k==='Delete'){
+  const removed=state.Preset;
+  for(const entry of [state,profile]){
+   if(!entry)continue;
+   if(entry['Forced preset']===removed){entry['Forced preset']=null;entry['Override preset']=false}
+   else if(entry['Forced preset']>removed)entry['Forced preset']--;
+   entry.classes={...entry.classes};
+   for(const [body,i] of Object.entries(entry.classes)){
+    if(i===removed)delete entry.classes[body];
+    else if(i>removed)entry.classes[body]--
+   }
+   if(entry.Preset===removed)entry.Preset=0;
+   else if(entry.Preset>removed)entry.Preset--
+  }
+  custom.splice(removed-10,1);modified=true
+ }
  if(k==='Reset to preset')applyPreset(state.Preset);
  if(k==='Reset hotkeys')Object.assign(state,binds);
  if(k==='Reset colors')Object.assign(state,{Mission:defs.Mission,Waypoint:defs.Waypoint});
@@ -226,7 +267,7 @@ function activate(code){
  if(!code)return;
  const k=keyName(code);
  if(code.startsWith('>'))return go(({'Custom colors':'Colors','More options':'More'})[k]||k,true);
- if(code.startsWith('!'))return act(k);
+ if(code.startsWith('!')||k==='Assign class')return act(k);
  if(code.startsWith('@')){capture=k;clearTimeout(window.bindTimer);window.bindTimer=setTimeout(()=>finishBind(''),8000);$('hint').textContent='Press a key or button · Esc cancels';return}
  if(!sliders[k])change(k,1)
 }
@@ -235,6 +276,7 @@ function info(k){
  return ({Body:state['Pin this vehicle']==='Auto'?(state.vehicle||'Sports'):state['Pin this vehicle'],Saved:profile?'Yes':'No','Also in VISE Menu':'F4 / Insert','VISE Menu':'F4 / Insert',Camera:activeName(),'Last key':last,Effects:state['Effects strength']+'×','Chopper beam':state['Chase helicopter light beam']?'On':'Off','Road band':state['Road line']?'On':'Off',Disclaimer:'','Bug report':'Not recording'})[k]??'No telemetry'
 }
 function value(k){
+ if(k==='Assign class')return state[k]+' · '+(presetName(state.classes[state[k]])||'Default');
  if(k==="Overlay theme"&&state[k]==='New Year')return 'New Year 2027';
  if(k==='Forced preset'){const n=state[k]??state.Preset;return presets[n]?.[0]||custom[n-10]?.name||activeName()}
  if(k==='Preset'||k==='Named preset')return activeName()+(modified?' *':'');
@@ -252,15 +294,16 @@ function highlight(scroll){
 function draw(focus=false){
  sceneUpdate();hud.hidden=false;hud.classList.toggle('wide',pg==='Debug');
  let prior=$('rows')?.scrollTop||0,same=hud.dataset.page===pg;hud.dataset.page=pg;
- hud.innerHTML='<div class="mast"><img class="wordmark" alt="CineCam" src="'+themeLogo(state['Overlay theme'])+'"><strong>V2.1.1</strong></div><div id="navtabs"></div><div id="rows"></div><div id="foot"></div><div id="hint"></div><div id="toast" hidden role="status"></div>';
+ hud.innerHTML='<div class="mast"><img class="wordmark" alt="CineCam" src="'+themeLogo(state['Overlay theme'])+'"><strong>V2.1.2</strong></div><div id="navtabs"></div><div id="rows"></div><div id="foot"></div><div id="hint"></div><div id="toast" hidden role="status"></div>';
  const root=tabs.includes(pg)?pg:pg==='Colors'?'Navigation':'More';
  tabs.forEach(t=>{let b=btn(t,()=>go(t));b.classList.toggle('active',t===root);$('navtabs').append(b)});
  if(pg==='About'){
- $('rows').innerHTML='<div class="about"><strong>CineCam &nbsp; V2.1.1</strong><br>Driving camera for story mode.<b>MADE BY</b>HungryBamba<br>@etaif725 on GitHub<b>THANKS</b>VISE by letilav0 and contributors<b>DISCLAIMER</b>ViceCam was created by PEVsufferer. CineCam is a separate mod.<br>Fan-made for single-player. Not affiliated with Rockstar Games, Take-Two Interactive, or any vehicle manufacturer.</div>';
+ $('rows').innerHTML='<div class="about"><strong>CineCam &nbsp; V2.1.2</strong><br>Driving cameras for GTA VI story mode.<b>THANKS</b>VISE by letilav0 and contributors<b>DISCLAIMER</b>Independent fan project for single-player use.</div>';
  $('hint').hidden=true
  }else pages[pg].forEach((code,i)=>{
  const k=keyName(code),r=make('div','','item');let label=k;
- if(['Save to','Rename','Delete'].includes(k))label+=' '+(user()?user().name:'preset (custom only)');
+ if(k==='Save to')label+=' '+activeName();
+ if(['Rename','Delete'].includes(k))label+=' '+(user()?user().name:'preset (custom only)');
  r.append(make('span',label));$('rows').append(r);
  if(code[0]===':'){r.append(make('span',info(k)));return}
  r.onmouseenter=()=>{if(hud.querySelector('form')||capture)return;pointer=i;highlight(false)};
@@ -290,7 +333,7 @@ function dispatch(k){
  if(k===state['Toggle CineCam']){state['Camera enabled']=!state['Camera enabled'];persist();if(closed)sceneUpdate();else draw(true);return}
  if(closed)return;
  if(k==='Escape')return pg==='About'?back():closeHud();
- if(k===state['Override preset key']||k===state['Override preset pad'])return change('Override preset',1);
+ if(k===state['Override preset key'])return change('Override preset',1);
  if(k==='Backspace')return back();
  const rows=pages[pg],dir=['ArrowDown','ArrowRight'].includes(k)?1:-1;
  if(k==='ArrowUp'||k==='ArrowDown'){
@@ -325,7 +368,7 @@ function poll(t){
  if(!k){padHeld='';return}
  if(k===padHeld&&(!k.startsWith('DPAD')||t<repeatAt))return;
  repeatAt=t+(padHeld===k?(mag>.92?30:60):350);padHeld=k;
- if(capture||k===state['Override preset pad']||k===state['Open menu']||k===state['Toggle CineCam'])dispatch(k);
+ if(capture||k===state['Open menu']||k===state['Toggle CineCam'])dispatch(k);
  else dispatch(({A:'Enter',B:'Backspace',DPAD_UP:'ArrowUp',DPAD_DOWN:'ArrowDown',DPAD_LEFT:'ArrowLeft',DPAD_RIGHT:'ArrowRight'})[k]||k)
 }
 requestAnimationFrame(poll);
