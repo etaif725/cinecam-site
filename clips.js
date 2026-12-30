@@ -94,3 +94,19 @@ const gameplay=(()=>{
   }
  }
 })();
+(()=>{
+ const host=document.getElementById('demoPlayer');
+ if(!host)return;
+ const play=host.querySelector('.demoPlay');
+ if(!play)return;
+ play.onclick=()=>{
+  const frame=document.createElement('iframe');
+  frame.src='https://www.youtube-nocookie.com/embed/yaQeRsFe6uY?autoplay=1&rel=0';
+  frame.title='GTA 6 Looks Like a Movie Now | CineCam V3 IS OUT NOW!';
+  frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  frame.allowFullscreen=true;
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  host.replaceChildren(frame);
+  host.classList.add('isPlaying')
+ }
+})();

@@ -5,6 +5,9 @@ Open `index.html` locally or serve the directory with `python -m http.server`. T
 
 `features.html` groups the illustrated features by Studio tab and activity. The home page uses the 38 concept scenes in `media/v3/`. The smaller `-sm.webp` versions are for tiles and thumbnails. The `poster-` files contain lettering and appear in the feature catalog and documentation.
 
+## Official demo
+The home page shows the official V3 demo. `media/v3/demo-poster.webp` is the still. A click loads `https://www.youtube-nocookie.com/embed/yaQeRsFe6uY`. The YouTube page is `https://youtu.be/yaQeRsFe6uY`.
+
 ## Adding gameplay
 Put the MP4 in `media/` and add its `file`, display `name` and `camera` key to the catalog in `clips.js`. Use a scene key from `media.js` for `camera` and optionally set `art` to a different scene for the guide thumbnail. The site displays WebP concept art until someone clicks a play button. Closing the modal removes the player iframe.
 
