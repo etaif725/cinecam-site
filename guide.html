@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineCam V3 · Player guide</title><meta name="description" content="Install CineCam V3 and learn the Studio controls for GTA VI story mode.">
+<link rel="stylesheet" href="style.css?v=31"><link rel="stylesheet" href="hud.css?v=3"><link rel="stylesheet" href="docs.css?v=2"><link rel="stylesheet" href="clips.css?v=2">
+</head>
+<body id="top" class="docs guide">
+<header>
+  <a href="index.html#top"><img src="media/xlogo.png" class="wordmark" alt="CineCam home"></a>
+  <nav id="links" aria-label="Main">
+    <a href="index.html#shots">Cameras</a>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="index.html#options">Settings</a>
+    <a href="guide.html" aria-current="page">Guide</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="report.html">Report a bug</a>
+  </nav>
+  <button id="season" type="button">❄ Christmas</button>
+  <a class="pill" href="https://github.com/etaif725/CineCam/releases" target="_blank" rel="noopener noreferrer">Download V3 ↗</a>
+  <button id="burger" type="button" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">☰</button>
+</header>
+<main class="docPage">
+  <aside><small>ON THIS PAGE</small><a href="#install">Install</a><a href="#first-drive">First drive</a><a href="#blinkers-and-navigation">GPS & blinkers</a><a href="#auto-drive-and-parking">Auto Drive & parking</a><a href="#picture">Picture</a><a href="#cameras">Cameras</a><a href="#tire-smoke-nitro-and-crashes">Effects</a><a href="#hud-studio">HUD Studio</a><a href="#save-your-setup">Presets</a><a href="#controls">Controls</a><a href="#layouts-and-languages">Layouts & languages</a><a href="#help">Help</a><a href="#privacy-and-bug-reports">Reports & privacy</a><a href="#uninstall-cinecam">Uninstall</a><a href="#gameplay-clips">Gameplay clips</a></aside>
+  <article>
+    <small>CINECAM V3 &nbsp; / &nbsp; GTA VI STORY MODE</small>
+    <h1 id="cinecam-v3-guide">Player guide</h1>
+
+<p><a href="index.html#install">Get CineCam V3</a> · <a href="changelog.html#v3">What changed in V3</a> · <a href="#gameplay-clips">Gameplay clips</a></p>
+<p>GTA VI story mode on Windows x64 · Game 1.0.2.1 · <a href="https://github.com/letilav0/VISE/releases/latest">VISE 1.x or later</a></p>
+<p>Set a waypoint across town after dark. Switch to <strong>Cinematic chase</strong> and try <strong>Night drive</strong>. Your blinker comes on before the turn. You see it on the dash, too. Pull up at the pin, get out and the hazards keep flashing. Drive away and they switch off.</p>
+<p><strong>F2 opens Studio.</strong> Choose a view and a dashboard for your car. Your GPS can control the indicators even with the camera off. On supported builds, hand the wheel to <strong>Auto Drive</strong> and watch the trip from above with <strong>Chopper chase</strong>.</p>
+<h2 id="install">Install</h2>
+<ol>
+<li>Already using VISE 1.x or later with Luau scripts enabled? Skip to step 2. Otherwise, download the Windows x64 <strong>Runner Bundle</strong> from the <a href="https://github.com/letilav0/VISE/releases/latest">latest VISE release</a>. Extract it, run <strong>Install-VISE.cmd</strong> and leave Luau scripts enabled.</li>
+<li>Get the <strong>CineCam ZIP</strong> under <a href="https://github.com/etaif725/CineCam/releases">Releases → Assets</a> and extract the entire ZIP. Skip the source archives.</li>
+<li>Run <strong>Install CineCam.cmd</strong>. Confirm the VISE folder you play with, or drag its <code>scripts</code> folder into the window. Pick your language, choose <strong>Next</strong>, review the options and click <strong>Install</strong>.</li>
+<li>Start story mode, get in a car and press <strong>F2</strong>. <strong>F3</strong> switches between CineCam and the game camera for this ride.</li>
+</ol>
+<p><strong>Updating?</strong> Back up <code>scripts/.data/cinecam.json</code> first. Run the installer over your existing setup and leave <strong>Keep my current settings</strong> on. Editing a setup option switches that choice off. New features and some untouched defaults pick up V3’s settings.</p>
+<p>Setup shares a limited set of answers automatically and installs a background report helper. <a href="#privacy-and-bug-reports">What gets sent</a></p>
+<h2 id="first-drive">First drive</h2>
+<ol>
+<li><strong>Pick a view.</strong> Open <strong>F2 → Home</strong>. Highlight the camera preset and use Left or Right to find <strong>Cinematic chase</strong>. Press <strong>Space / Y / Triangle</strong> to preview it. <strong>Enter / A / Cross</strong> applies it. <strong>Backspace / B / Circle</strong> cancels the preview.</li>
+<li><strong>Try a night look.</strong> On <strong>Picture</strong>, preview <strong>Night drive</strong> and apply it. Press <strong>End</strong> to see the difference on the same street. Press it again to bring the look back.</li>
+<li><strong>Give the car a destination.</strong> Close Studio with <strong>Esc</strong> and set a waypoint. Follow the blue line or take a different turn. Watch what happens to the blinker when you pass the junction.</li>
+</ol>
+<p><img alt="Sidepanel concept with Street chase selected and a diagram beside the camera height slider" src="media/v3-sidepanel.webp"></p>
+<p><em>Studio concept: Sidepanel in Classic. The mockups in this guide show earlier menu labels. In V3, Navigation lives inside HUD Studio.</em></p>
+<h2 id="blinkers-and-navigation">Blinkers and navigation</h2>
+<img loading="lazy" src="media/v3/poster-turn-signals.webp" width="1600" height="900" alt="turn signals concept">
+<p><strong>You can drive the whole route yourself.</strong> The car’s actual indicators follow GPS turns even with the CineCam camera off. A bend in the road alone won’t trigger them.</p>
+<ul>
+<li><strong>Coming up to a junction:</strong> the signal starts a few seconds before the turn. At higher speed it starts farther back. U-turns signal left.</li>
+<li><strong>Crossing a divided road:</strong> two close turns in the same direction can share one signal. It stays on across the median.</li>
+<li><strong>Changed your mind?</strong> Drive past the turn and the signal clears. Cancel it yourself and CineCam leaves it off for that turn. If you already have a blinker on, CineCam leaves it alone.</li>
+<li><strong>At the destination:</strong> stop near the pin and your hazards come on. They can stay on while you’re out of the car. Pull away to clear them.</li>
+</ul>
+<p>Switch <strong>Auto turn signals</strong> and <strong>Hazards on arrival</strong> independently under <strong>F2 → HUD Studio → Navigation → Vehicle controls</strong>. Both start on.</p>
+<p>On <strong>Navigation</strong>, choose <strong>Turn arrows</strong>, <strong>Road line</strong> or both. Your waypoint takes priority over a mission route. The defaults are light blue for your pin and pink for missions. The route turns red over the last 80 meters. Open <strong>Colors</strong> to pick a swatch or enter a hex value.</p>
+<h2 id="auto-drive-and-parking">Auto Drive and parking</h2>
+<img loading="lazy" src="media/v3/poster-parking.webp" width="1600" height="900" alt="parking concept">
+<p><strong>The Auto Drive tab appears only on supported CineCam and VISE builds.</strong> Try it in a road car in free roam. Bikes, boats and aircraft can’t start trips.</p>
+<ol>
+<li>Take the driver’s seat and set a nearby waypoint. Release the steering and pedals.</li>
+<li>Open <strong>F2 → Auto Drive → Speed profile</strong>. Try <strong>Chill</strong> for a first trip. <strong>Hurry</strong> is the default. <strong>Sloth</strong> and <strong>Standard</strong> give you two more paces. <strong>Mad Max</strong> can run lights and pass in the oncoming lane.</li>
+<li>Choose <strong>Start drive</strong> and close Studio. Change camera presets or switch pace mid-trip. Try <strong>Cinematic chase</strong> for a shot from outside a bend or alongside an overtake.</li>
+<li><strong>Take over</strong> with steering, throttle or brake while Studio is closed. You can also select <strong>Stop drive</strong>. GTA handles the steering and can make mistakes. Keep other driving assistants off.</li>
+</ol>
+<p><strong>Driving a Coil Raiden?</strong> A GPS route can bring up a seven-second offer to drive there. The <strong>Coil V15</strong> preset does the same in other eligible cars. This offer can also use a mission destination. Only <strong>Yes</strong> starts a trip. Let the timer expire to keep driving yourself.</p>
+<h3 id="park-near-the-pin">Park near the pin</h3>
+<p>Leave <strong>Stop at destination</strong> on to let CineCam slow down and look for a space near your destination. It tries reverse parking first. With the switch off, you take over on the approach.</p>
+<p>You can also park without a waypoint. Select <strong>Find parking</strong> and drive past parked cars below <strong>25 km/h (15 mph)</strong>. The brightest white chevron marks the nearest candidate. Stop beside it, release the pedals and choose <strong>Reverse park</strong> or <strong>Park forward</strong>. The scan estimates gaps along the curb, so check the space yourself. <strong>Reverse out</strong> backs up a short distance if there’s room.</p>
+<h2 id="picture">Picture</h2>
+<img loading="lazy" src="media/v3/poster-color-controls.webp" width="1600" height="900" alt="color controls concept">
+<p><strong>F2 → Picture</strong> changes the look of the game on foot and behind the wheel. Use <strong>Show original</strong> to compare a look against the game on the same street. Your adjustments stay put.</p>
+<ul>
+<li><strong>Original</strong> starts you with the game’s own picture. <strong>Vanilla Enhanced</strong> adds warmth and richer color.</li>
+<li><strong>Night drive</strong> brightens dark streets. <strong>Neon After Dark</strong> pushes the blues and deepens shadows.</li>
+<li><strong>The One</strong> gives the city a muted green cast. <strong>Saturday Hue</strong> turns up the color in daylight.</li>
+<li><strong>Quarter Mile</strong> makes shadows much darker and highlights brighter. <strong>Cape Hour</strong> gives you bold color with a lighter touch on the shadows.</li>
+</ul>
+<p>Open <strong>Color &amp; light</strong> to fine-tune exposure or pull detail back into the highlights. <strong>Filmmaker Mode</strong> reduces motion blur, darkened corners and color fringing where supported. Choose <strong>Save as new picture</strong> in the Picture library to keep your version.</p>
+<h3 id="do-i-need-reshade">Do I need ReShade?</h3>
+<p>No. Picture adjusts the game’s own color and lighting controls as the weather and time change. It keeps the HUD colors intact and adds no extra full-screen shader pass. The camera and driving tools also share vehicle and route readings to keep the work per frame down. FPS impact depends on your hardware and what’s on screen.</p>
+<h2 id="cameras">Cameras</h2>
+<p><strong>Vanilla close</strong> is the starting camera on a fresh setup. Your vehicle class can have its own view. Pick from <strong>12 built-ins</strong> on Home:</p>
+<ul>
+<li><strong>Vanilla close</strong>, <strong>Vanilla normal</strong> and <strong>Vanilla far</strong> keep a centered view at different distances. For the game’s own motion with just distance and field of view adjusted, use <strong>Camera → Framing → Framing only</strong>. This pauses Picture and camera effects.</li>
+<li><strong>Cinematic chase</strong> follows your line through a turn. On a clear stretch it can cut to a side shot or look back at you from ahead. Brake or look around to come back to chase.</li>
+<li><strong>Street chase</strong> gives you room to see nearby traffic. <strong>Coil V15</strong> looks farther up the road from a higher angle.</li>
+<li><strong>Rider close</strong> puts you just behind the rider or near the stern of a speedboat. <strong>Rider far</strong> shows the whole bike. <strong>Scooter</strong> puts the view near helmet height.</li>
+<li><strong>Flying drone</strong> holds a level horizon. <strong>Dynamic drone</strong> banks and pulls back as you pick up speed. <strong>Chopper chase</strong> follows from high above and can switch sides around buildings.</li>
+</ul>
+<p><img alt="Blueprint concept showing a side view of the camera’s position and field of view behind a sports car" src="media/v3-blueprint.webp"></p>
+<p><em>Studio concept: Blueprint with the New Year theme. Raise Height to see over traffic. Increase Distance to fit more of the car into the shot.</em></p>
+<details>
+<summary>Match a Vanilla preset to your car’s actual game camera</summary>
+<p>Park on level ground with open space behind you. Choose a Vanilla preset, switch <strong>Framing only</strong> off and close Studio. Press <strong>F3</strong> to give the game the camera. Cycle through its three third-person views. Let each settle for a second without moving the car or looking around.</p>
+<p>Press <strong>F3</strong> again. CineCam keeps the last complete set of measurements for one model. Saved edits take priority. If the game already has the matching view, it can keep control until you adjust a slider.</p>
+</details>
+<h3 id="tire-smoke-nitro-and-crashes">Tire smoke, nitro and crashes</h3>
+<p>Open <strong>Camera → Effects → Drift cam</strong>. Set <strong>Tire smoke</strong> to <strong>Mist</strong> or <strong>Dense</strong>. A front-wheel-drive burnout smokes at the front. Pull the handbrake into a slide and smoke comes off the rear tires. Under <strong>Smoke colors</strong>, pick a color for each side and raise <strong>Color mix</strong> above 0% to see it. Leave it at zero for white smoke.</p>
+<p>Try <strong>Neon</strong> or <strong>Ember</strong> drift trails with <strong>Effects strength</strong> above zero. In <strong>Nitro effects</strong>, switch off <strong>Camera kick</strong> if you like the streaks but want the car to stay the same distance away.</p>
+<p>For less motion after a hit, turn off <strong>Camera → Effects → Crash slow-mo</strong>. It has its own switch across camera presets. Lowering <strong>Effects strength</strong> alone won’t disable it.</p>
+<h2 id="hud-studio">HUD Studio</h2>
+<img loading="lazy" src="media/v3/poster-hud-studio.webp" width="1600" height="900" alt="hud studio concept">
+<p>Want just your speed? Open <strong>F2 → HUD Studio → HUD dials</strong> and switch off RPM, fuel and nitrous. Want a dashboard that matches the car? Start with one of <strong>nine kits</strong>:</p>
+<ul>
+<li><strong>Sedan ABS</strong>, <strong>Street tuner</strong>, <strong>Formula carbon</strong> or <strong>Walnut classic</strong> for cars.</li>
+<li><strong>Bike analog</strong> or <strong>Bike OLED</strong> for motorcycles, plus <strong>Scooter LCD</strong>.</li>
+<li><strong>Marine</strong> for boats and <strong>Aviation</strong> for aircraft.</li>
+</ul>
+<p>Open <strong>HUD Studio → Manage presets → Edit preset</strong>. Move a gauge, resize it or change a layer such as the needle or bezel. Choose <strong>Save as new HUD</strong> to keep the original. <strong>Override HUD</strong> can put one dash in all your cars while your bike and boat keep theirs.</p>
+<p>The HUD starts on for supported drivers. It can stay on during a phone call, Focus or a drive-by. Shops and cutscenes hide it. Some vehicles lack individual readings, and bicycles have no dashboard.</p>
+<h2 id="save-your-setup">Save your setup</h2>
+<p>Each library has <strong>10 custom slots</strong>. Camera and Picture share the <strong>Presets</strong> tab. HUDs have their own library under <strong>HUD Studio → Manage presets</strong>.</p>
+<p><strong>Example: give SUVs a higher view.</strong> Start with Street chase and raise <strong>Height</strong>. In <strong>Presets</strong>, choose <strong>Save as new preset</strong> and name it. Open <strong>Actions → Assign class</strong>, select <strong>SUV</strong> and confirm. Your sedan can keep the original. You can set up all 21 classes without hunting down each vehicle.</p>
+<p>Slider changes autosave separately from named presets. Saving over a built-in changes it for every class that uses it. <strong>Actions → Restore factory values</strong> puts that preset back.</p>
+<p><strong>An old setup keeps coming back?</strong> Open <strong>Settings → Saved settings</strong>. Choose <strong>Save settings</strong> to update your startup copy, or switch off <strong>Load saved settings on start</strong> to resume where you left off.</p>
+<h2 id="controls">Controls</h2>
+<p><strong>F2</strong> opens Studio. <strong>F3</strong> toggles the driving camera. <strong>Home</strong> toggles your camera override across classes. <strong>End</strong> toggles Picture. Rebind them in <strong>Settings → Input → Hotkeys</strong>. Home and End actions use keyboard keys only.</p>
+<ul>
+<li><strong>Keyboard:</strong> arrows move and adjust. Tab and Shift+Tab switch tabs. Space previews a camera or look. Enter applies, R resets a field and M opens the selected library. Backspace goes back. Esc closes Studio.</li>
+<li><strong>Controller:</strong> use the D-pad and shoulder buttons. Y / Triangle previews, A / Cross accepts and B / Circle goes back. X / Square resets a field. Click the right stick on a selector to manage presets. While driving in chase view, hold the right stick button to look behind.</li>
+<li><strong>Mouse:</strong> choose <strong>Settings → Input → Input mode → MKB</strong>. Click a row, drag a slider or scroll with the wheel. Right-click goes back. Mouse input is simulated. To hold a side view, disable vehicle camera auto-center in the game.</li>
+</ul>
+<h3 id="layouts-and-languages">Layouts and languages</h3>
+<p>Under <strong>Settings → Display</strong>, pick <strong>Sidepanel</strong> for help beside each control, <strong>Blueprint</strong> for a large camera diagram or <strong>Compact</strong> for a smaller menu in the corner. Choose Classic, Christmas or New Year separately. You can also change text size or turn on <strong>Reduce motion</strong> for menu transitions.</p>
+<details>
+<summary>See the Compact concept with the Christmas theme</summary>
+<p><img src="media/v3-compact.webp" width="375" alt="Compact Studio concept with a Christmas skyline and camera height selected"></p>
+</details>
+<p>Setup offers <strong>14 languages</strong>: English, Spanish, Russian, Ukrainian, French, German, Portuguese, Hebrew, Arabic, Persian, Urdu, Japanese, Korean and Traditional Chinese. Hebrew, Arabic, Persian and Urdu use mirrored layouts.</p>
+<p>Setup installs English plus your chosen language. Run it again to install a different one. <strong>Settings → Language &amp; units</strong> lets you keep Metric or Imperial across language changes. Auto uses Imperial for English and Metric for the other languages.</p>
+<h2 id="help">Help</h2>
+<p><strong>F2 won’t open.</strong> Check that VISE has Luau scripts enabled and that you installed CineCam into the same VISE folder you launch. If setup can’t decode artwork, update <strong>WebP Image Extensions</strong> in the Microsoft Store and run setup again.</p>
+<p><strong>I keep getting the game camera.</strong> Try F3 in a car outside a garage. Stunt jumps and shop previews use the game camera. Planes and some heavy work vehicles keep it even with an override. If the wrong preset loads instead, check the <strong>Home</strong> override and your class assignment.</p>
+<p><strong>Picture looks unchanged.</strong> Check that <strong>Framing only</strong> is off and <strong>Show original</strong> is off. Apply <strong>Night drive</strong> instead of Original. Picture requires VISE support for the game’s lighting controls.</p>
+<h3 id="privacy-and-bug-reports">Privacy and bug reports</h3>
+<p>After a successful install, setup automatically shares the version, language and install mode. For each setup option, it says whether you chose it, kept an existing value or used the default. Only options you explicitly chose include their values. Custom presets appear as <code>custom</code>. Setup sends no folder paths, saved preset contents or gameplay.</p>
+<p>Open <strong>F2 → Settings → Help → Debug</strong> for live readings. If a feature stays off, look for the reason beside its name. For example, Framing only blocks Picture. You can also open Debug in VISE Menu.</p>
+<p>To report a problem, choose <strong>F2 → Settings → Help → Bug report → Record session</strong>. Reproduce it and choose <strong>Stop recording</strong>. CineCam saves your current settings and the recording on your PC. The report includes feature decisions, camera timing and script error categories. It leaves out custom names, raw inputs, video and map coordinates. Older details drop out as the recording fills up. Starting another recording replaces the previous one.</p>
+<p>Choose <strong>Send report</strong> to queue it. Setup adds a helper to Windows Startup that retries queued reports if delivery fails. <a href="report.html">Report guide</a></p>
+<h2 id="uninstall-cinecam">Uninstall CineCam</h2>
+<p>Close GTA VI and double-click <strong>Uninstall CineCam.cmd</strong> beside the installer in your extracted V3 folder. Check the VISE folder, choose <strong>Review</strong>, then <strong>Uninstall</strong>.</p>
+<p><strong>Keep settings and presets</strong> is on by default. Turn it off before you confirm to delete your CineCam presets, settings and local reports. The uninstaller removes the report helper for that installation and leaves VISE and your other mods alone.</p>
+<h2 id="gameplay-clips">Gameplay clips</h2>
+<p>These earlier clips show the camera angles. Studio and the dashboard have changed since then.</p>
+<div id="clipGrid"></div>
+<p><a href="changelog.html">Release history</a> · <a href="https://github.com/letilav0/VISE">VISE</a> · <a href="https://github.com/etaif725/CineCam/blob/main/LICENSE">License</a></p>
+<p>CineCam is a single-player fan project. No game files are included.</p>
+  </article>
+</main>
+<footer>
+  <div><a href="index.html#top"><img class="wordmark" src="media/xlogo.png" alt="CineCam"></a><p>CineCam V3 for GTA VI story mode.</p></div>
+  <div><small>Explore</small><a href="features.html">Features</a><a href="index.html#shots">Cameras</a><a href="index.html#gallery">Gallery</a><a href="changelog.html#v3">What’s new in V3</a></div>
+  <div><small>Get started</small><a href="index.html#install">Download &amp; install</a><a href="guide.html">Player guide</a><a href="index.html#controls">Controls &amp; FAQ</a><a href="report.html">Report a bug</a></div>
+  <a class="pill" href="#top">Back to top ↑</a>
+  <div class="credits">Also on <a href="https://gta6-mods.fr/en/vicecam-driving-camera-3d-turn-arrows/" target="_blank" rel="noopener noreferrer">GTA6 Mods</a> and <a href="https://portwatch-vi.xyz/mods/#cinecam" target="_blank" rel="noopener noreferrer">PortWatch</a>. VISE by letilav0 and contributors. Independent fan project for single-player use.</div>
+</footer>
+<script src="holiday.js?v=3"></script><script src="clips.js?v=2"></script><script src="pages.js?v=2"></script>
+</body></html>

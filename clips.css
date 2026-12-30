@@ -1,0 +1,55 @@
+html:has(#gameplay[open]){overflow:hidden;scrollbar-gutter:stable}
+#gameplay{width:min(94vw,1100px,calc(170dvh - 205px));min-width:min(92vw,380px);max-height:95dvh;padding:0;border-radius:20px;background:var(--night);overscroll-behavior:contain}
+#gameplay::backdrop{background:#03040be6;backdrop-filter:blur(10px)}
+.clipHeader,.clipFooter{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:14px 18px}
+.clipHeader strong{font-size:19px}
+.clipHeader select{margin-left:auto;min-width:0;min-height:44px;padding:8px 12px;background:var(--panel);font-size:16px;color:white}
+.clipHeader button{background:var(--panel);padding:0;width:44px;height:44px;line-height:1;font-size:28px;flex:none}
+.clipBody{background:#000;aspect-ratio:16/9;width:100%;max-height:calc(95dvh - 136px)}
+.clipBody iframe{width:100%;height:100%;display:block;border:0}
+.clipFooter{font-size:14px;color:#ddd}
+.clipFooter a{color:var(--aqua);white-space:nowrap;display:flex;align-items:center;min-height:44px}
+.clipFooter{padding-block:4px}
+
+/* The image is the anchor, regardless of the length of the clip title. */
+#shots .clipCTA,#viewer .cinema .clipCTA{
+ position:absolute;bottom:16px;right:16px;z-index:1;white-space:nowrap;
+ min-height:44px;padding:0 16px;border-radius:24px;border:1px solid #ffffff70;
+ background:#080b16e6;color:#fff;font:700 14px/1.3 DM,Arial;box-shadow:0 2px 12px #0004
+}
+.clipCTA:before,#clipGrid .clipPreview:after{
+ content:'';display:inline-block;vertical-align:middle;background:var(--pink);
+ width:12px;height:14px;clip-path:polygon(10% 0,100% 50%,10% 100%)
+}
+.clipCTA:before{margin:-2px 8px 0 0}
+#shots .clipCTA:is(:hover,:focus-visible),#viewer .cinema .clipCTA:is(:hover,:focus-visible){border-color:var(--pink);background:#080b16}
+#clipGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:16px}
+#clipGrid button{display:flex;flex-direction:column;text-align:left;overflow:hidden;background:var(--panel);border-radius:14px;padding:0;font-size:15px;line-height:1.35}
+#clipGrid .clipPreview{position:relative;width:100%;padding:0}
+#clipGrid .clipPreview:before,#clipGrid .clipPreview:after{content:'';position:absolute;right:12px;bottom:12px}
+#clipGrid .clipPreview:before{width:38px;height:38px;border-radius:50%;background:#080b16e6;border:1px solid #ffffff70}
+#clipGrid .clipPreview:after{margin:0 13px 13px 0}
+#clipGrid button:is(:hover,:focus-visible){border-color:var(--pink);color:white}
+#clipGrid button:is(:hover,:focus-visible) .clipPreview:before{border-color:var(--pink)}
+#clipGrid span{padding:12px}
+#clipGrid img{width:100%;aspect-ratio:16/9;object-fit:cover;margin:0;border-radius:0}
+@media(max-width:650px){
+ #shots .clipCTA,#viewer .cinema .clipCTA{right:10px;bottom:10px;padding-inline:14px}
+ .clipCTA span{display:none}
+ #clipGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #clipGrid button{font-size:14px}
+ #clipGrid span{padding:10px}
+ #clipGrid .clipPreview:before,#clipGrid .clipPreview:after{right:6px;bottom:6px}
+ .clipHeader strong{position:absolute;clip-path:inset(50%)}
+ .clipHeader select{flex:1}
+ .clipHeader{padding:10px;gap:8px}
+ .clipFooter{padding-inline:12px;font-size:13px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #gameplay{width:min(96vw,calc((96dvh - 106px) * 16 / 9));min-width:0;max-height:96dvh;border-radius:12px}
+ .clipHeader,.clipFooter{padding:2px 10px}
+ .clipHeader strong{display:none}
+ .clipHeader select{flex:1}
+ .clipBody{max-height:none}
+ .clipFooter{font-size:12px}
+}

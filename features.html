@@ -3,151 +3,203 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CineCam · Features</title>
-<meta name="description" content="See what CineCam does in GTA VI story mode. Cinematic chase, flying drone, chopper crash shots, bike cameras, water routes, reverse view, and custom presets.">
-<link rel="stylesheet" href="style.css?v=14">
-<link rel="stylesheet" href="features.css?v=7">
+<title>CineCam V3 · Features</title>
+<meta name="description" content="Explore CineCam V3 Studio, from custom dashboards and GPS blinkers to Picture and Auto Drive.">
+<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="hud.css?v=3">
+<link rel="stylesheet" href="features.css?v=31">
 </head>
 <body class="features" id="top">
 <header>
-  <a href="index.html#top"><img src="media/xlogo.png" class="wordmark" alt="CineCam"></a>
-  <nav id="links">
-    <a href="features.html" aria-current="page">Features</a>
+  <a href="index.html#top"><img src="media/xlogo.png" class="wordmark" alt="CineCam home"></a>
+  <nav id="links" aria-label="Main">
     <a href="index.html#shots">Cameras</a>
     <a href="index.html#gallery">Gallery</a>
     <a href="index.html#options">Settings</a>
-    <a href="index.html#controls">FAQ</a>
+    <a href="guide.html">Guide</a>
+    <a href="changelog.html">Changelog</a>
     <a href="report.html">Report a bug</a>
   </nav>
   <button id="season" type="button">❄ Christmas</button>
-  <a class="pill" href="https://github.com/etaif725/CineCam/releases/latest" target="_blank" rel="noopener noreferrer">Download Mod ↗</a>
+  <a class="pill" href="https://github.com/etaif725/CineCam/releases" target="_blank" rel="noopener noreferrer">Download V3 ↗</a>
   <button id="burger" type="button" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">☰</button>
 </header>
-
 <main class="featurePage">
   <section class="featureHero">
-    <small>STORY MODE &nbsp; · &nbsp; 2.1.2</small>
-    <h1>The camera <em>options.</em></h1>
-    <p class="featureLead">Choose a view for each of 21 vehicle classes. Press F2 to try it in story mode, or <a class="release" href="changelog.html#v2.1.2">see what changed in 2.1.2</a>.</p>
-    <img class="cover" src="media/features/cover.webp" width="1672" height="941" alt="A teal sports car drives a wet neon boulevard at sunset.">
+    <small>STORY MODE &nbsp; · &nbsp; V3</small>
+    <h1>Inside <em>Studio.</em></h1>
+    <p class="featureLead">Press F2 on foot to change the light. Get behind the wheel to frame your shot and build a dashboard for the car you’re driving.</p>
     <div class="featureActions">
-      <a class="pill" href="https://github.com/etaif725/CineCam/releases/latest" target="_blank" rel="noopener noreferrer">Download Mod ↗</a>
-      <a class="bare" href="#cameras">See the cameras ↓</a>
+      <a class="pill" href="index.html#install">Get CineCam V3 ↓</a>
+      <a class="bare" href="changelog.html#v3">What changed in V3 ↗</a>
     </div>
+    <img class="cover" src="media/v3/poster-studio.webp" width="1600" height="900" alt="CineCam Studio. A sports car on a palm-lined boulevard at dusk.">
   </section>
 
-  <section class="cameraList" id="cameras">
-    <div class="cameraIntro">
-      <small>CAMERAS</small>
-      <h2>What the cameras <em>do.</em></h2>
-      <p>Choose a preset under Camera. If you prefer the game’s own movement, switch on More → Camera extras → Framing only.</p>
-    </div>
-
+<div class="jumpLinks" aria-label="Feature sections"><a href="#driving">Driving</a><a href="#dashboards">HUD Studio</a><a href="#picture">Picture</a><a href="#cameras">Cameras</a><a href="#effects">Effects</a><a href="#studio">Studio</a></div>
+<section class="cameraList" id="driving">
+  <div class="cameraIntro"><small>DRIVING</small><h2>Let the car signal<em>.</em></h2><a class="release" href="guide.html#blinkers-and-navigation">Open the guide ↗</a></div>
+  <div class="posterGrid">
     <article class="cameraCard">
-      <small>01 &nbsp; / &nbsp; CARS</small>
-      <img src="media/features/cinematic.webp" width="1672" height="941" alt="Cinematic chase. A lime sports car takes a waterfront corner at dusk.">
-      <p>Cinematic chase keeps the car centered through turns. Passing traffic and braking leave the zoom alone. At speed the camera rides lower. A hard crash in free roam can briefly slow time and dip the view.</p>
+      <a href="media/v3/poster-turn-signals.webp" aria-label="Open full-size artwork: Turn signals"><img src="media/v3/poster-turn-signals.webp" width="1600" height="900" loading="lazy" alt="Turn signals concept art"></a>
+      <h3>Turn signals</h3><p>Your blinker comes on before the junction. Two close left turns across a median can share one signal. Cancel it yourself and it stays off for that turn.</p>
     </article>
-
     <article class="cameraCard">
-      <small>02 &nbsp; / &nbsp; AIR</small>
-      <img src="media/features/flying-drone.webp" width="1672" height="941" alt="Flying drone. A red car drives out from under a bridge on a sunny causeway.">
-      <p>Flying drone stays level through bends and ducks under low bridges. Its auto-zoom follows speed. Choose Dynamic drone for banking turns and a wider view when you slide.</p>
+      <a href="media/v3/poster-arrival.webp" aria-label="Open full-size artwork: Arrival hazards"><img src="media/v3/poster-arrival.webp" width="1600" height="900" loading="lazy" alt="Arrival hazards concept art"></a>
+      <h3>Arrival hazards</h3><p>Stop at your destination and get out. The hazards keep flashing until you drive away. Switch them off under HUD Studio → Navigation → Vehicle controls.</p>
     </article>
-
     <article class="cameraCard">
-      <small>03 &nbsp; / &nbsp; CLOSE STREETS</small>
-      <img src="media/features/collision.webp" width="1672" height="941" alt="Camera collision. A white hatchback passes a wall while a yellow taxi blurs past.">
-      <p>A wall beside the car pulls the camera in so you can still see the road. A taxi or a palm passing you stays in the shot. The view moves only when something solid is in the way.</p>
+      <a href="media/v3/poster-auto-drive.webp" aria-label="Open full-size artwork: Auto Drive"><img src="media/v3/poster-auto-drive.webp" width="1600" height="900" loading="lazy" alt="Auto Drive concept art"></a>
+      <h3>Auto Drive</h3><p>On supported builds, set a waypoint in a road car and choose Start drive. Try Chill for a cruise. Hurry is the default. Steer or press either pedal with Studio closed to take over.</p>
     </article>
-
     <article class="cameraCard">
-      <small>04 &nbsp; / &nbsp; AIR</small>
-      <img src="media/features/chopper.webp" width="1672" height="941" alt="Chopper chase. An orange car drives a coastal road seen from high above.">
-      <p>The heli sits high and off to the side. After a hard crash the lens zooms in, tilts a little, and slows the moment down. Then the chase shot comes back.</p>
+      <a href="media/v3/poster-parking.webp" aria-label="Open full-size artwork: Park near the pin"><img src="media/v3/poster-parking.webp" width="1600" height="900" loading="lazy" alt="Park near the pin concept art"></a>
+      <h3>Park near the pin</h3><p>Auto Drive checks for space near the destination and tries to reverse in first. For parking without a trip, choose Find parking and pass parked cars below 15 mph. Check the gap before you confirm.</p>
     </article>
-
     <article class="cameraCard">
-      <small>05 &nbsp; / &nbsp; BIKES</small>
-      <img src="media/features/rider.webp" width="1672" height="941" alt="Rider view. A motorcycle takes a sunset corner past painted walls.">
-      <p>On a bike the camera stays behind the rider. Lean into a tight corner or a drift and the view holds that line. You still see the bars and the road ahead.</p>
+      <a href="media/v3/poster-navigation.webp" aria-label="Open full-size artwork: Route colors"><img src="media/v3/poster-navigation.webp" width="1600" height="900" loading="lazy" alt="Route colors concept art"></a>
+      <h3>Route colors</h3><p>Your waypoint takes priority over a mission route. Follow the road line or turn arrows. Both turn red in the last 80 meters.</p>
     </article>
-
+  </div>
+</section>
+<section class="cameraList" id="dashboards">
+  <div class="cameraIntro"><small>HUD STUDIO</small><h2>Build your dashboard<em>.</em></h2><a class="release" href="guide.html#hud-studio">Open the guide ↗</a></div>
+  <div class="posterGrid">
     <article class="cameraCard">
-      <small>06 &nbsp; / &nbsp; BOATS</small>
-      <img src="media/features/water.webp" width="1672" height="941" alt="Water routes. A speedboat follows a glowing cyan path across the bay at sunset.">
-      <p>Set a waypoint to follow a glowing route across the water. Pan around your boat or jet ski and the view clears the stern without bouncing twice on each wave.</p>
+      <a href="media/v3/poster-hud-studio.webp" aria-label="Open full-size artwork: Nine instrument kits"><img src="media/v3/poster-hud-studio.webp" width="1600" height="900" loading="lazy" alt="Nine instrument kits concept art"></a>
+      <h3>Nine instrument kits</h3><p>Try Street tuner in a sports car or Walnut classic in a vintage coupe. Move individual gauges and save your layout in one of ten custom HUD slots.</p>
     </article>
-
     <article class="cameraCard">
-      <small>07 &nbsp; / &nbsp; REVERSE</small>
-      <img src="media/features/reverse.webp" width="1672" height="941" alt="Reverse view. A muscle car backs out of a lit garage toward the palms and skyline.">
-      <p>Reverse keeps the chase view, so you can see where you are backing. Hold the right stick click, or your look-behind key, to see behind you. Let go and the chase shot comes back.</p>
+      <a href="media/v3/poster-hud-dials.webp" aria-label="Open full-size artwork: Keep just your speed"><img src="media/v3/poster-hud-dials.webp" width="1600" height="900" loading="lazy" alt="Keep just your speed concept art"></a>
+      <h3>Keep just your speed</h3><p>Switch off RPM, fuel and nitrous under HUD Studio → HUD dials. The dashboard can stay on through calls and steps aside in shops.</p>
     </article>
-
     <article class="cameraCard">
-      <small>08 &nbsp; / &nbsp; PRESETS</small>
-      <img src="media/features/presets.webp" width="1672" height="941" alt="Make it yours. A teal coupe and a white pickup parked on a wet beach lot.">
-      <p>Open Presets → Assign class to set up another vehicle before you get in. Edit any built-in or save up to ten custom copies. Restore factory values resets the selected built-in.</p>
+      <a href="media/v3/poster-marine.webp" aria-label="Open full-size artwork: Marine gauges"><img src="media/v3/poster-marine.webp" width="1600" height="900" loading="lazy" alt="Marine gauges concept art"></a>
+      <h3>Marine gauges</h3><p>Read boat speed in knots. Assign a Marine dashboard to boats and keep a separate layout for cars.</p>
     </article>
-  </section>
-
-  <section class="sideShots">
-    <article class="sideShot">
-      <small>SETUP</small>
-      <img src="media/features/setup.webp" width="1672" height="941" alt="CineCam setup screen on a laptop. Confirm the VISE folder or drag the scripts folder into the installer.">
-      <h2>Drop it in and <em>drive.</em></h2>
-      <p>Double-click Install CineCam. Confirm the VISE folder, or drag the scripts folder into the window. Then start story mode and get in a car.</p>
+    <article class="cameraCard">
+      <a href="media/v3/poster-flight.webp" aria-label="Open full-size artwork: Aviation HUD"><img src="media/v3/poster-flight.webp" width="1600" height="900" loading="lazy" alt="Aviation HUD concept art"></a>
+      <h3>Aviation HUD</h3><p>Keep your instruments in sight even when the game controls the aircraft camera.</p>
     </article>
-    <article class="sideShot">
-      <small>DEBUG</small>
-      <img src="media/features/report.webp" width="1672" height="941" alt="Night waterfront with a black sports car. Report a bug from More, then Debug, and send it without leaving the game.">
-      <h2>Stay in the <em>game.</em></h2>
-      <p>If a ride goes wrong, press F2, open More, then Debug. Record the session, stop when you catch it, and send the report from the menu. The steps are on the <a href="report.html">Report a bug</a> page.</p>
+  </div>
+</section>
+<section class="cameraList" id="picture">
+  <div class="cameraIntro"><small>PICTURE</small><h2>After dark<em>.</em></h2><a class="release" href="guide.html#picture">Open the guide ↗</a></div>
+  <div class="posterGrid">
+    <article class="cameraCard">
+      <a href="media/v3/poster-color-controls.webp" aria-label="Open full-size artwork: Color & light"><img src="media/v3/poster-color-controls.webp" width="1600" height="900" loading="lazy" alt="Color & light concept art"></a>
+      <h3>Color & light</h3><p>Recover detail in highlights or warm up a sunset. Filmmaker Mode can reduce motion blur, color fringing and dark corners on supported builds.</p>
     </article>
-  </section>
-
+    <article class="cameraCard">
+      <a href="media/v3/picture-night-drive.webp" aria-label="Open full-size artwork: Eight looks"><img src="media/v3/picture-night-drive.webp" width="1600" height="900" loading="lazy" alt="Eight looks concept art"></a>
+      <h3>Eight looks</h3><p>Night drive brightens dark streets. Neon After Dark deepens the shadows. Press End to check the original scene without losing your changes. Picture works on foot and in vehicles.</p>
+    </article>
+  </div>
+</section>
+<section class="cameraList" id="cameras">
+  <div class="cameraIntro"><small>CAMERAS</small><h2>Pick a view<em>.</em></h2><a class="release" href="guide.html#cameras">Open the guide ↗</a></div>
+  <div class="posterGrid">
+    <article class="cameraCard">
+      <a href="media/v3/poster-camera-library.webp" aria-label="Open full-size artwork: Camera library"><img src="media/v3/poster-camera-library.webp" width="1600" height="900" loading="lazy" alt="Camera library concept art"></a>
+      <h3>Camera library</h3><p>Choose from 12 built-in views on Home. Press Space to preview, Enter to apply or Backspace to cancel. Save ten more views of your own.</p>
+    </article>
+    <article class="cameraCard">
+      <a href="media/v3/poster-vanilla-views.webp" aria-label="Open full-size artwork: Vanilla views"><img src="media/v3/poster-vanilla-views.webp" width="1600" height="900" loading="lazy" alt="Vanilla views concept art"></a>
+      <h3>Vanilla views</h3><p>Start with Vanilla close. Switch to Vanilla normal for a little more room, or Vanilla far to see over traffic. Measure the game’s three views on level ground to match your car.</p>
+    </article>
+    <article class="cameraCard">
+      <a href="media/v3/poster-cutaways.webp" aria-label="Open full-size artwork: Cinematic chase"><img src="media/v3/poster-cutaways.webp" width="1600" height="900" loading="lazy" alt="Cinematic chase concept art"></a>
+      <h3>Cinematic chase</h3><p>On clear roads the camera can cut to the side or look back from ahead. Brake or look around to return to chase. With Auto Drive, watch an overtake from alongside.</p>
+    </article>
+    <article class="cameraCard">
+      <a href="media/v3/poster-framing-only.webp" aria-label="Open full-size artwork: Framing only"><img src="media/v3/poster-framing-only.webp" width="1600" height="900" loading="lazy" alt="Framing only concept art"></a>
+      <h3>Framing only</h3><p>Keep the game’s camera movement and adjust distance and field of view. This mode pauses Picture and camera effects.</p>
+    </article>
+    <article class="cameraCard">
+      <a href="media/v3/poster-flying-drone.webp" aria-label="Open full-size artwork: Flying drone"><img src="media/v3/poster-flying-drone.webp" width="1600" height="900" loading="lazy" alt="Flying drone concept art"></a>
+      <h3>Flying drone</h3><p>Hold a level horizon above the road or water. The drone follows changes in elevation and ducks under low bridges.</p>
+    </article>
+    <article class="cameraCard">
+      <a href="media/v3/poster-dynamic-drone.webp" aria-label="Open full-size artwork: Dynamic drone"><img src="media/v3/poster-dynamic-drone.webp" width="1600" height="900" loading="lazy" alt="Dynamic drone concept art"></a>
+      <h3>Dynamic drone</h3><p>Bank into a bend and pull back as the car gathers speed. For a higher view, try Chopper chase.</p>
+    </article>
+    <article class="cameraCard">
+      <a href="media/v3/poster-rear-view.webp" aria-label="Open full-size artwork: Look behind"><img src="media/v3/poster-rear-view.webp" width="1600" height="900" loading="lazy" alt="Look behind concept art"></a>
+      <h3>Look behind</h3><p>Hold the right stick button to check behind you. Release it to glide back to your previous angle.</p>
+    </article>
+    <article class="cameraCard">
+      <a href="media/v3/poster-passenger.webp" aria-label="Open full-size artwork: Passenger camera"><img src="media/v3/poster-passenger.webp" width="1600" height="900" loading="lazy" alt="Passenger camera concept art"></a>
+      <h3>Passenger camera</h3><p>Turn on the passenger camera for rides where someone else has the wheel.</p>
+    </article>
+    <article class="cameraCard">
+      <a href="media/v3/poster-stunt-jump.webp" aria-label="Open full-size artwork: Stunt jumps"><img src="media/v3/poster-stunt-jump.webp" width="1600" height="900" loading="lazy" alt="Stunt jumps concept art"></a>
+      <h3>Stunt jumps</h3><p>The game takes over the shot for the jump. CineCam waits until the stunt ends before it comes back.</p>
+    </article>
+    <article class="cameraCard">
+      <a href="media/v3/poster-vehicle-classes.webp" aria-label="Open full-size artwork: Vehicle classes"><img src="media/v3/poster-vehicle-classes.webp" width="1600" height="900" loading="lazy" alt="Vehicle classes concept art"></a>
+      <h3>Vehicle classes</h3><p>Set up all 21 classes from Presets → Actions → Assign class. Your next motorcycle can start on Rider close while your car keeps Street chase.</p>
+    </article>
+  </div>
+</section>
+<section class="cameraList" id="effects">
+  <div class="cameraIntro"><small>EFFECTS</small><h2>Through the turn<em>.</em></h2><a class="release" href="guide.html#tire-smoke-nitro-and-crashes">Open the guide ↗</a></div>
+  <div class="posterGrid">
+    <article class="cameraCard">
+      <a href="media/v3/poster-smoke.webp" aria-label="Open full-size artwork: Tire smoke"><img src="media/v3/poster-smoke.webp" width="1600" height="900" loading="lazy" alt="Tire smoke concept art"></a>
+      <h3>Tire smoke</h3><p>A burnout smokes at the driven wheels. Pull the handbrake into a slide and smoke comes off the rear tires. Choose Mist or Dense, then raise Color mix for separate colors.</p>
+    </article>
+    <article class="cameraCard">
+      <a href="media/v3/poster-drift.webp" aria-label="Open full-size artwork: Neon trails"><img src="media/v3/poster-drift.webp" width="1600" height="900" loading="lazy" alt="Neon trails concept art"></a>
+      <h3>Neon trails</h3><p>Trace your line through a wet corner. Trails need some Effects strength, but you can leave Drift cam off.</p>
+    </article>
+    <article class="cameraCard">
+      <a href="media/v3/poster-ember.webp" aria-label="Open full-size artwork: Ember trails"><img src="media/v3/poster-ember.webp" width="1600" height="900" loading="lazy" alt="Ember trails concept art"></a>
+      <h3>Ember trails</h3><p>Try Ember for warm streaks behind the rear wheels. Switch trails off to keep just the smoke.</p>
+    </article>
+    <article class="cameraCard">
+      <a href="media/v3/poster-nitro.webp" aria-label="Open full-size artwork: Nitro pull"><img src="media/v3/poster-nitro.webp" width="1600" height="900" loading="lazy" alt="Nitro pull concept art"></a>
+      <h3>Nitro pull</h3><p>As you hold boost the car lunges ahead and the camera catches up. Switch off Camera kick to keep the streaks at a steady distance.</p>
+    </article>
+    <article class="cameraCard">
+      <a href="media/v3/poster-crash.webp" aria-label="Open full-size artwork: Crash slow-mo"><img src="media/v3/poster-crash.webp" width="1600" height="900" loading="lazy" alt="Crash slow-mo concept art"></a>
+      <h3>Crash slow-mo</h3><p>A hard hit can slow the shot for up to a second by default. Use Camera → Effects → Crash slow-mo to change the timing or disable it across presets.</p>
+    </article>
+  </div>
+</section>
+<section class="cameraList" id="studio">
+  <div class="cameraIntro"><small>STUDIO</small><h2>Your F2 menu<em>.</em></h2><a class="release" href="guide.html#layouts-and-languages">Open the guide ↗</a></div>
+  <div class="posterGrid">
+    <article class="cameraCard">
+      <a href="media/v3/poster-live-preview.webp" aria-label="Open full-size artwork: Preview a preset"><img src="media/v3/poster-live-preview.webp" width="1600" height="900" loading="lazy" alt="Preview a preset concept art"></a>
+      <h3>Preview a preset</h3><p>Browse cameras or Picture looks without changing your saved setup. In V3, Navigation lives under HUD Studio. Some artwork shows earlier menu labels.</p>
+    </article>
+    <article class="cameraCard">
+      <a href="media/v3/poster-compact.webp" aria-label="Open full-size artwork: Layouts and themes"><img src="media/v3/poster-compact.webp" width="1600" height="900" loading="lazy" alt="Layouts and themes concept art"></a>
+      <h3>Layouts and themes</h3><p>Choose Sidepanel for help beside each control, Blueprint for a larger diagram or Compact to keep more of the road in sight. Pick a theme separately in Settings → Display.</p>
+    </article>
+    <article class="cameraCard">
+      <a href="media/v3/poster-input.webp" aria-label="Open full-size artwork: Input and language"><img src="media/v3/poster-input.webp" width="1600" height="900" loading="lazy" alt="Input and language concept art"></a>
+      <h3>Input and language</h3><p>Set your controller prompts or choose MKB for mouse input. Setup offers 14 languages. Hebrew, Arabic, Persian and Urdu mirror the menu.</p>
+    </article>
+  </div>
+</section>
+<section class="layoutArt"><h2>Studio <em>layouts.</em></h2>
+<p>Pick a layout under Settings → Display. The artwork shows earlier labels. You’ll find Navigation inside HUD Studio.</p>
+<div class="layoutsGallery"><a href="media/v3-sidepanel.webp"><img loading="lazy" src="media/v3-sidepanel.webp" alt="Sidepanel concept">Sidepanel ↗</a><a href="media/v3-blueprint.webp"><img loading="lazy" src="media/v3-blueprint.webp" alt="Blueprint concept">Blueprint ↗</a><a href="media/v3-compact.webp"><img loading="lazy" src="media/v3-compact.webp" alt="Compact concept">Compact ↗</a></div></section>
   <section class="closeBand">
-    <small>CineCam 2.1.2</small>
-    <h2>Get in a <em>car.</em></h2>
-    <p>Story mode only. VISE 0.9.8. Press F2 once you are driving and switch through the cameras yourself.</p>
-    <a class="pill" href="https://github.com/etaif725/CineCam/releases/latest" target="_blank" rel="noopener noreferrer">Download the latest CineCam zip ↗</a>
+    <small>CineCam V3</small>
+    <h2>Your first <em>drive.</em></h2>
+    <p>Story mode only. Use VISE 1.x or later with Luau scripts enabled. Open Studio with F2 and press F3 to switch back to the game camera.</p>
+    <a class="pill" href="https://github.com/etaif725/CineCam/releases" target="_blank" rel="noopener noreferrer">Download CineCam V3 ↗</a>
   </section>
 </main>
-
 <footer>
-  <div>
-    <a href="index.html#top"><img class="wordmark" src="media/xlogo.png" alt="CineCam"></a>
-    <p>Driving cameras for GTA VI story mode.</p>
-  </div>
-  <div><small>Explore</small><a href="features.html">Features</a><a href="index.html#shots">Cameras</a><a href="index.html#gallery">Gallery</a><a href="changelog.html">Changelog</a></div>
-  <div><small>Get started</small><a href="index.html#install">Install</a><a href="index.html#controls">Controls &amp; FAQ</a><a href="report.html">Report a bug</a></div>
+  <div><a href="index.html#top"><img class="wordmark" src="media/xlogo.png" alt="CineCam"></a><p>CineCam V3 for GTA VI story mode.</p></div>
+  <div><small>Explore</small><a href="features.html">Features</a><a href="index.html#shots">Cameras</a><a href="index.html#gallery">Gallery</a><a href="changelog.html#v3">What’s new in V3</a></div>
+  <div><small>Get started</small><a href="index.html#install">Download &amp; install</a><a href="guide.html">Player guide</a><a href="index.html#controls">Controls &amp; FAQ</a><a href="report.html">Report a bug</a></div>
   <a class="pill" href="#top">Back to top ↑</a>
   <div class="credits">Also on <a href="https://gta6-mods.fr/en/vicecam-driving-camera-3d-turn-arrows/" target="_blank" rel="noopener noreferrer">GTA6 Mods</a> and <a href="https://portwatch-vi.xyz/mods/#cinecam" target="_blank" rel="noopener noreferrer">PortWatch</a>. VISE by letilav0 and contributors. Independent fan project for single-player use.</div>
 </footer>
-<script src="holiday.js"></script>
-<script>
-function setFeatures(n){
- document.body.classList.toggle('classic',n!=='Christmas');
- document.body.classList.toggle('newyear',n==='New Year');
- document.querySelectorAll('.wordmark').forEach(img=>img.src=themeLogo(n));
- const season=document.getElementById('season');
- season.textContent=({'New Year':'✦ 2027','CineCam':'✦ CineCam','Christmas':'❄ Christmas'})[n];
- season.title='Switch to '+seasons[(seasons.indexOf(n)+1)%3];
- document.documentElement.style.background=getComputedStyle(document.body).backgroundColor;
- document.documentElement.style.setProperty('--pageBG', getComputedStyle(document.body).backgroundColor);
- saveTheme(n)
-}
-setFeatures(activeSeason(true));followTheme(setFeatures);
-document.getElementById('season').onclick=()=>setFeatures(seasons[(seasons.indexOf(activeSeason())+1)%3]);
-const links=document.getElementById('links'),burger=document.getElementById('burger'),header=document.querySelector('header');
-function expand(on){links.classList.toggle('open',on);burger.setAttribute('aria-expanded',on);burger.textContent=on?'×':'☰'}
-burger.onclick=()=>expand(!links.classList.contains('open'));
-document.addEventListener('click',e=>{if(e.target!==burger)expand(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){expand(false);burger.focus()}});
-addEventListener('scroll',()=>header.classList.toggle('compact',scrollY>64),{passive:true});
-let featurePeriod=seasonDefault();
-setInterval(()=>{if(featurePeriod!==seasonDefault()){featurePeriod=seasonDefault();setFeatures(featurePeriod)}},1000)
-</script>
+<script src="holiday.js?v=3"></script><script src="pages.js?v=2"></script>
 </body>
 </html>

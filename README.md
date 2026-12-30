@@ -1,38 +1,17 @@
-# CineCam 2.1.2 website
-Open index.html locally or upload this directory to a static host. This is a website preview. The game mod is distributed separately. The release link lives in config.js.
+# CineCam V3 website
+Open `index.html` locally or serve the directory with `python -m http.server`. The mod is distributed separately. Download links open the CineCam Releases page.
 
-![CineCam 2.1.2](media/features/cover.webp)
+![CineCam Studio in Sidepanel layout](media/v3-sidepanel.webp)
 
-`features.html` is the player page for the camera and driving features. It uses the posters in `media/features/`. The site nav and footer link to it. Home stays on index.html.
-
-## Feature posters
-These shots are the new marketing cards.
-
-| Look | Poster |
-| --- | --- |
-| Cinematic chase | ![Cinematic chase](media/features/cinematic.webp) |
-| Flying drone | ![Flying drone](media/features/flying-drone.webp) |
-| Camera collision | ![Camera collision](media/features/collision.webp) |
-| Chopper chase | ![Chopper chase](media/features/chopper.webp) |
-| Rider | ![Rider view](media/features/rider.webp) |
-| Water routes | ![Water routes](media/features/water.webp) |
-| Reverse | ![Reverse view](media/features/reverse.webp) |
-| Custom presets | ![Custom presets](media/features/presets.webp) |
-| Setup | ![CineCam setup](media/features/setup.webp) |
-| Report a bug | ![Report a bug](media/features/report.webp) |
+`features.html` groups the illustrated features by Studio tab and activity. The home page uses the 38 concept scenes in `media/v3/`. The smaller `-sm.webp` versions are for tiles and thumbnails. The `poster-` files contain lettering and appear in the feature catalog and documentation.
 
 ## Adding gameplay
-1. Keep all the PNG artwork. Put your footage in media/ beside it. Use 16:9 WebM, MP4 or animated WebP. A still WebP or JPEG works too.
-2. In media.js, fill in the matching empty string in replacements. For example, set "drift" to "drift.webm" and "rider-close" to "helmet.webp". File names are case sensitive. Each entry drives its gallery card, expanded view and matching camera guide. Use demoFiles for a different cut in the camera guide. The two drone entries share one starting poster but take independent clips.
-3. Set trailerFile to the trailer filename when ready. It has its own player and controls.
-4. Publish media.js and your files together. If a slot is blank, missing or fails to decode, the artwork remains. No gameplay or trailer was supplied with this build.
-
-Artwork stays visible for 1.5 seconds in view, or longer if the clip is buffering. The crossfade takes 0.6 seconds. Inline videos loop muted. The hero uses the original PNGs and its pause button is independent. Reduced motion starts the camera guide on artwork and keeps gallery cards still.
+Put the MP4 in `media/` and add its `file`, display `name` and `camera` key to the catalog in `clips.js`. Use a scene key from `media.js` for `camera` and optionally set `art` to a different scene for the guide thumbnail. The site displays WebP concept art until someone clicks a play button. Closing the modal removes the player iframe.
 
 ## Updating the site
-CHANGELOG.md is the supplied release history. changelog.html renders it with version links and the active theme. settings.js contains the settings reference rows, including Debug bug report. The website follows the EST holiday schedule in holiday.js and shares manual theme choices with the changelog until the next seasonal boundary.
+`guide.html` is the web edition of the V3 README. `CHANGELOG.md` and `changelog.html` include the V3 notes and detailed release history. Keep both editions in sync. `settings.js` supplies the reference rows. The website follows the EST holiday schedule in `holiday.js` and shares manual theme choices until the next seasonal boundary.
 
-The Get Started card includes a browser recreation of the supplied CineCam menu. It follows the active site theme. All demo settings are local to the browser. Debug has no connection to the game. The driving simulator stays disabled.
+Get Started has interactive Sidepanel, Blueprint and Compact layouts. Each links to its original `media/v3-*.webp` concept. All layouts use the same browser-local settings and site theme. At 760px and below the menu is replaced by “View on desktop”. Auto Drive and report actions are illustrative only.
 
 `report.html` is the player guide for recording and sending a bug report. The preview menu cannot upload a session.
 

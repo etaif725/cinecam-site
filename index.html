@@ -1,90 +1,142 @@
 <!doctype html><html lang="en"><head><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CineCam 2.1.2 · Driving cameras for GTA VI</title><meta name="description" content="Keep your car centered through bends, pick a camera for each of 21 vehicle classes and follow your GPS on the road. Download CineCam 2.1.2 for GTA VI story mode."><link rel="stylesheet" href="style.css?v=14"><link rel="stylesheet" href="hud.css"><link rel="stylesheet" href="guide.css?v=7"><link rel="stylesheet" href="install.css?v=2"></head>
+<title>CineCam V3 · Cameras, dashboards and Auto Drive for GTA VI</title><meta name="description" content="Download CineCam V3 for GTA VI story mode. Build your dashboard, set up a camera for each vehicle and let your car signal before GPS turns."><link rel="stylesheet" href="style.css?v=32"><link rel="stylesheet" href="hud.css?v=3"><link rel="stylesheet" href="guide.css?v=11"><link rel="stylesheet" href="install.css?v=31"><link rel="stylesheet" href="clips.css?v=2"></head>
 <body id="top">
-<header><a href="#top"><img src="media/xlogo.png" class="wordmark" alt="CineCam"></a>
-<nav id="links"><a href="features.html">Features</a><a href="#shots">Cameras</a><a href="#gallery">Gallery</a><a href="#options">Settings</a><a href="#controls">FAQ</a><a href="report.html">Report a bug</a></nav>
-<button id="season">❄ Christmas</button><a class="pill" href="https://github.com/etaif725/CineCam/releases/latest" id="get" target="_blank" rel="noopener noreferrer">Download Mod ↗</a><button id="burger" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">☰</button></header>
+<header>
+  <a href="#top"><img src="media/xlogo.png" class="wordmark" alt="CineCam home"></a>
+  <nav id="links" aria-label="Main">
+    <a href="#shots">Cameras</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#options">Settings</a>
+    <a href="guide.html">Guide</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="report.html">Report a bug</a>
+  </nav>
+  <button id="season" type="button">❄ Christmas</button>
+  <a class="pill" href="https://github.com/etaif725/CineCam/releases" target="_blank" rel="noopener noreferrer">Download V3 ↗</a>
+  <button id="burger" type="button" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">☰</button>
+</header>
 <main>
-<div id="hero"><div id="sky"></div><div class="copy"><small>STORY MODE &nbsp; + &nbsp; <a href="changelog.html#v2.1.2" class="release">NEW IN 2.1.2 ↗</a></small><h1>Your drive.<br><em>Your angle.</em></h1><div id="clock" role="timer"></div>
-<p>Stay low through a tight bend or watch the chase from above. Pick a view for each of 21 vehicle classes. CineCam remembers it for your next ride.</p><a href="#install" class="pill">Get started <b>↗</b></a> <a class="bare" href="#shots">Explore cameras ↓</a></div>
+<div id="hero"><div id="sky"></div><div class="copy">
+<small>GTA VI STORY MODE &nbsp; / &nbsp; <a href="changelog.html#v3" class="release">NEW IN V3 ↗</a></small>
+<h1>CineCam <em>V3</em></h1>
+<p>Set a waypoint across town. Your car signals before each turn, and the blinker lights up on your dash. Press F2 to switch from a low chase shot to a view above the rooftops.</p>
+<div class="heroActions"><a href="#install" class="pill">Get CineCam V3 <b>↓</b></a><a class="bare" href="#studio">Explore Studio ↓</a></div>
+<div class="releaseTimer" hidden>
+  <strong>V3 releases in</strong> <span role="timer" aria-label="Time until CineCam V3 releases"></span>
+  <time datetime="2027-01-01T00:00:00-05:00">Jan 1, 2027 · Midnight EST</time>
+</div>
+<div id="clock"></div></div>
 <div class="deck"><button id="pauseMotion" aria-label="Pause hero slideshow">Ⅱ</button><button id="hp" aria-label="Previous scene">←</button><span id="scene"></span><button id="hn" aria-label="Next scene">→</button></div></div>
-<div class="ticker"><div class="tickerTrack"><div><span>10 camera presets</span>✦<span>Stay centered through turns</span>✦<span>Follow neon GPS arrows</span>✦<span>Frame your handlebars</span>✦<span>Watch the whole drift</span>✦<span>Track your route on water</span>✦<span>Edit all 10 built-ins</span>✦<span>Save 10 custom shots</span>✦</div></div></div>
+<div class="ticker"><div class="tickerTrack"><div><span>12 camera presets</span>✦<span>Nine dashboard kits</span>✦<span>GPS turn signals</span>✦<span>Eight Picture looks</span>✦<span>Auto Drive</span>✦<span>Reverse parking</span>✦<span>Colored tire smoke</span>✦<span>14 languages</span>✦</div></div></div>
+<section id="studio" aria-labelledby="studio-heading">
+  <small>F2 &nbsp; / &nbsp; CINECAM STUDIO</small>
+  <h2 id="studio-heading">Take the <em>long way.</em></h2>
+  <div class="studioTour">
+    <div class="tourMedia"><img id="tourArt" src="media/v3/poster-turn-signals.webp" alt="GPS turn signals on a car and its dash" width="1600" height="900" loading="lazy"></div>
+    <div class="tourOptions">
+      <details open data-art="turn-signals"><summary>GPS turn signals</summary><p>Follow your route and the car signals before the junction. Take a different turn and it cancels the signal. Your own blinker always takes priority.</p><a href="guide.html#blinkers-and-navigation">Set up your signals ↗</a></details>
+      <details data-art="hud-studio"><summary>HUD Studio</summary><p>Pick one of nine dashboard kits. Move the tachometer, swap a needle or leave just the speedometer. Your boat and bike can each keep their own instruments.</p><a href="guide.html#hud-studio">Build a dashboard ↗</a></details>
+      <details data-art="auto-drive"><summary>Auto Drive &amp; parking</summary><p>Set a waypoint in a road car and choose your pace. Let GTA look for parking near the pin. Steer or press either pedal with Studio closed to take over. Requires a supported build.</p><a href="guide.html#auto-drive-and-parking">Start a trip ↗</a></details>
+      <details data-art="color-controls"><summary>Picture</summary><p>Try Night drive after dark or give the city a green cast with The One. Press End to compare the same street. All eight looks work on foot too.</p><a href="guide.html#picture">Compare the looks ↗</a></details>
+      <details data-art="smoke"><summary>Tire smoke &amp; drift trails</summary><p>Smoke follows the driven wheels. Give each side its own color, then pull the handbrake to light up the rear tires. Add Neon or Ember trails to trace the slide.</p><a href="guide.html#tire-smoke-nitro-and-crashes">Tune the effects ↗</a></details>
+      <a class="release" href="features.html">Explore all V3 features ↗</a>
+    </div>
+  </div>
+</section>
 <section id="shots" aria-labelledby="pick">
 <small>01 &nbsp; / &nbsp; CAMERA GUIDE</small>
-<div class="guideHead"><h2 id="pick">Pick your <em>view.</em></h2><button id="trailer">▷ &nbsp; Watch trailer <span>↗</span></button></div>
+<h2 id="pick">Pick your <em>view.</em></h2>
 <div class="projection">
-<div class="monitor"><div id="screenBox"></div><div class="infoBar"><small id="clipState" aria-live="polite"></small><button id="replay" hidden>Play demo</button></div></div>
+<div class="monitor"><div id="screenBox"></div><div class="infoBar"><small>Concept art</small></div>
+<button type="button" class="clipCTA" id="watchGameplay" hidden>Watch<span> gameplay</span></button></div>
 <div class="spec">
 <div class="shotNav"><small id="type"></small><button id="earlier" aria-label="Previous camera">←</button><button id="later" aria-label="Next camera">→</button></div>
-<div class="copyShot"><h3 id="shot" aria-live="polite"></h3><p id="feel"></p></div>
+<div class="copyShot" id="shotCopy" aria-live="polite" aria-atomic="true"></div>
 <div id="numbers"></div>
-<a class="how" href="#controls"><kbd>F2</kbd> Camera &nbsp;›&nbsp; Preset <b>↘</b></a>
+<a class="how" href="#install"><kbd>F2</kbd> Home &nbsp;›&nbsp; Preset <b>↘</b></a>
 </div></div>
 <div id="reel" role="group" aria-label="Choose a camera"></div>
 </section>
-<section id="gallery"><small>02 &nbsp; / &nbsp; FEATURE GALLERY</small><h2>On the <em>road.</em></h2><p class="intro">See how the camera follows a slide, where the next turn appears and when the game takes over. Open a scene to see how it works.</p>
+<section id="gallery"><small>02 &nbsp; / &nbsp; FEATURE GALLERY</small><h2>On the <em>road.</em></h2><p class="intro">Open a scene to see what triggers the shot or where to change it in Studio. The artwork illustrates V3. The camera clips come from earlier builds.</p>
 <div id="cats"></div><div id="tiles"></div><div id="paging" class="line"></div>
 </section>
 <dialog id="viewer" aria-labelledby="cap" aria-describedby="desc">
 <div class="cinema"><div id="frame"></div><div class="glassTag" id="collection"></div>
-<button id="dismiss" aria-label="Close gallery"><svg viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
+<button id="dismiss" aria-label="Close gallery"><svg viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
+<button type="button" class="clipCTA" id="watchScene" hidden>Watch<span> gameplay</span></button></div>
 <div class="notes"><div aria-live="polite"><small id="idx"></small><h3 id="cap"></h3></div><p id="desc"></p></div>
 <div class="rail"><button id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5L4 12L11 19"/></svg></button><div id="strip" role="group" aria-label="Scenes"></div><button id="next" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button></div></dialog>
-<section id="options"><small>03 / SETTINGS</small><h2>Make it <em>yours.</em></h2><p class="intro">Want a higher view in your SUV? Press F2 and raise Height under Camera. Choose Presets → Save as new preset for a separate copy, then Assign class → SUV. To change the view everywhere you use it, save over the built-in instead.</p><div id="groups"></div><div id="matchCount" role="status"></div><div id="results"></div></section>
-<section id="install"><div class="instructions">
-<small>Story mode only · 2.1.2</small><h2>Get <em>started.</em></h2>
-<ol>
-<li>On Windows with GTA VI 1.0.2.1, open the <a href="https://github.com/letilav0/VISE/releases/tag/v0.9.8" target="_blank" rel="noopener noreferrer">VISE 0.9.8 release</a>. Extract <code>VISE-Runner-Bundle-0.9.8-windows-x64.zip</code> and run <code>Install-VISE.cmd</code>. Leave scripts enabled.</li>
-<li>Download <a class="release" href="https://github.com/etaif725/CineCam/releases/download/v2.1.2/CineCam-2.1.2.zip">CineCam-2.1.2.zip (21.8 MB)</a> and extract it. Double-click <code>Install CineCam.cmd</code>. Confirm the VISE folder or drag its <code>scripts</code> folder into the window.</li>
-<li>Get in a car in story mode. Press F2 to try a preset. F3 switches back to the game camera.</li>
-</ol>
-<p><strong>Updating?</strong> Run the same installer. Your settings and custom presets stay in place. <a class="release" href="changelog.html#v2.1.2">See what changed in 2.1.2 ↗</a></p>
-<p>Setup automatically shares anonymous installer answers for usage analytics. A separate background helper sends a <a href="report.html">bug report</a> only when you choose Send report.</p>
-<p class="tryMenu">Try the menu here. Changes stay in your browser.</p></div>
-<div id="stage"><div id="hud" tabindex="0" aria-label="CineCam mod menu preview"></div><button id="reopen" hidden>Open Mod Menu</button></div></section><section id="controls"><small>04 / Field guide</small><h2>Before you <em>drive.</em></h2>
-<details open><summary>How do I switch cameras?</summary><p>From the driver’s seat, press F2 and highlight Camera → Preset. Use Left and Right to try a different view. Press Esc to drive again. F3 switches between CineCam and the game camera.</p></details>
-<details><summary>What changed in Cinematic chase?</summary><p>Quick steering corrections no longer swing the camera from side to side. The view banks into a turn and levels out as you straighten up. In traffic, normal acceleration and braking keep the same zoom. At speed the camera can drop up to 32 cm closer to the road. Nitro still gives it a kick.</p><p>In free roam, a hard crash or rollover can briefly slow time and dip the shot once. Set Effects strength to zero to turn off that shot.</p></details>
-<details><summary>Can I keep the game’s camera movement?</summary><p>Turn on More → Camera extras → Framing only. Set distance, height, pitch and field of view. The game handles look and terrain. If CineCam can’t follow the game’s angle reliably, it hands back the view.</p></details>
-<details><summary>How does Focus work while driving?</summary><p>Click L3 + R3 together. The game gets the right stick immediately. Keep looking around when slow motion ends and CineCam waits. Let go to glide back from the angle on screen. Hold R3 alone to look behind you.</p></details>
-<details><summary>Will my phone switch the camera?</summary><p>Open the phone in the car for first person. The camera and selfie apps take over too. A message banner or a call leaves you in chase view.</p></details>
-<details><summary>Can I keep one view across vehicles?</summary><p>Choose Presets → Forced preset. Press Home to use it across supported vehicles. Press Home again to return to your class choices.</p></details>
-<details><summary>Why does the camera switch off in a garage?</summary><p>The game keeps control through the shop preview and exit shot. CineCam returns when the shot finishes. Change this under More → Camera extras → Off in garages and shops.</p></details>
+<section id="options"><small>03 / SETTINGS</small><h2>Make it <em>yours.</em></h2><p class="intro">Find a control by name or browse by Studio tab. Camera values below start with Vanilla close. Each preset has its own framing.</p><label for="search">Search settings</label> <input type="search" id="search" placeholder="Try hazards, smoke or FOV" aria-controls="results"><div id="groups"></div><div id="matchCount" role="status"></div><div id="results"></div></section>
+<section id="install" aria-labelledby="start">
+<div class="instructions">
+  <small>STORY MODE · WINDOWS x64</small>
+  <h2 id="start">Get <em>started.</em></h2>
+  <div class="releaseTimer" hidden>
+    <strong>V3 releases in</strong> <span role="timer" aria-label="Time until CineCam V3 releases"></span>
+    <time datetime="2027-01-01T00:00:00-05:00">Jan 1, 2027 · Midnight EST</time>
+  </div>
+  <a class="pill" href="https://github.com/etaif725/CineCam/releases" target="_blank" rel="noopener noreferrer">Download CineCam V3 ↗</a>
+  <p>Open Assets on the V3 release and grab the CineCam ZIP. Skip the source archives.</p>
+  <strong>Install CineCam V3</strong>
+  <ol>
+    <li>For GTA VI 1.0.2.1, install the <a href="https://github.com/letilav0/VISE/releases/latest">VISE 1.x or later Runner Bundle</a>. Leave Luau scripts enabled.</li>
+    <li>Extract the entire ZIP. Run <code>Install CineCam.cmd</code> and confirm your VISE folder.</li>
+    <li>Choose your language, review your settings and click Install. Press <kbd>F2</kbd> in story mode to open Studio.</li>
+  </ol>
+  <p><a href="guide.html#install">Install &amp; update guide ↗</a> · <a href="changelog.html#v3">V3 changelog ↗</a></p>
+  <p class="privacy">Setup shares limited installer answers automatically. The background helper sends <a href="report.html">bug reports</a> only when you choose Send report.</p>
+</div>
+<div class="mobileLabel studioNotice">
+  <small>CINECAM STUDIO</small>
+  <strong>View on desktop</strong>
+</div>
+<div class="studio">
+  <div class="studioTitle"><small>CINECAM STUDIO</small><a id="concept" href="media/v3-sidepanel.webp" target="_blank" rel="noopener">Original concept ↗</a></div>
+  <div id="layouts" role="tablist" aria-label="Studio layout">
+    <button role="tab" id="sidepanel" aria-controls="stage" aria-selected="true">Sidepanel</button>
+    <button role="tab" id="blueprint" aria-controls="stage" aria-selected="false" tabindex="-1">Blueprint</button>
+    <button role="tab" id="compact" aria-controls="stage" aria-selected="false" tabindex="-1">Compact</button>
+  </div>
+  <div id="stage" role="tabpanel" aria-labelledby="sidepanel">
+    <div id="hud" tabindex="0" role="group" aria-label="Interactive Studio preview"></div>
+    <button id="reopen" hidden>Open Studio</button>
+  </div>
+  <p class="tryMenu">Drag a slider or use the arrow keys. Your changes stay in this browser.</p>
+</div>
+</section>
+<section id="controls"><small>04 / V3 FIELD GUIDE</small><h2>Before you <em>drive.</em></h2>
+<details open><summary>How do I switch cameras?</summary><p>Press F2 and highlight Camera preset on Home. Browse with Left or Right. Press Space to preview and Enter to apply. Backspace cancels the preview. Press Esc to drive again. F3 switches between CineCam and the game camera.</p></details>
+<details><summary>How do I update or remove CineCam?</summary><p>Back up <code>scripts/.data/cinecam.json</code> and leave Keep my current settings on. Editing a setup option switches it off. To remove CineCam, close the game and run <code>Uninstall CineCam.cmd</code>. The uninstaller keeps settings and presets by default. <a href="guide.html#uninstall-cinecam">Uninstall guide ↗</a></p></details>
+<details><summary>Where are the layout and language settings?</summary><p>Pick a layout under Settings → Display. Theme and text size are separate choices. Setup installs English plus your choice from 14 languages. Run it again to change languages. Set your units under Settings → Language &amp; units.</p></details>
+<details><summary>How do I change my dashboard?</summary><p>Start with a kit in HUD Studio. Under Manage presets → Edit preset, move or resize a gauge and change its layers. Choose Save as new HUD to keep the original. Turn off optional dials under HUD dials for a speed-only display.</p></details>
+<details><summary>Can I use GPS blinkers without the camera?</summary><p>Yes. Your indicators follow GPS turns even with the camera off. A manual signal takes priority. Under HUD Studio → Navigation → Vehicle controls you can switch Auto turn signals and Hazards on arrival independently.</p></details>
+<details><summary>How do I start Auto Drive or park?</summary><p>On supported builds, set a waypoint from the driver’s seat of a road car in free roam. Release the controls and choose Auto Drive → Start drive. With Studio closed, steer or press either pedal to take over. GTA handles steering and can make mistakes.</p><p>For parking without a trip, choose Find parking and pass parked cars below 15 mph (25 km/h). Stop beside a marked gap and check the space before you choose a maneuver. <a href="guide.html#auto-drive-and-parking">Auto Drive guide ↗</a></p></details>
+<details><summary>Why does Picture look unchanged?</summary><p>Turn off Show original and Camera → Framing → Framing only. Apply Night drive and press End to compare. Picture uses the game’s lighting controls on supported VISE builds. You don’t need ReShade.</p></details>
+<details><summary>How can I reduce camera motion?</summary><p>For the game’s movement, enable Camera → Framing → Framing only. You can still adjust distance and field of view. This pauses Picture and camera effects. For impacts alone, switch off Camera → Effects → Crash slow-mo. Setting Effects strength to zero won’t disable it.</p></details>
+<details><summary>How do I save a view for one vehicle class?</summary><p>Choose Presets → Save as new preset, then Actions → Assign class. Press Home to toggle an override across supported classes. Camera, Picture and HUD each have ten custom slots. If an old setup keeps loading, check Settings → Saved settings.</p></details>
 <details><summary>Keyboard, mouse and controller reference</summary>
 <table><thead><tr><th>Action</th><th>Keyboard / MKB</th><th>Controller</th></tr></thead><tbody>
-<tr><td>Toggle camera</td><td>F3 in vehicle</td><td>Rebind</td></tr>
-<tr><td>Menu</td><td>F2</td><td>Rebind</td></tr>
-<tr><td>Look around</td><td>Move the mouse in MKB</td><td>Right stick</td></tr>
-<tr><td>Input mode</td><td>More → Input → MKB</td><td>Controller</td></tr>
-<tr><td>Focus</td><td>—</td><td>Click LS + RS</td></tr>
-<tr><td>Look behind</td><td>—</td><td>Hold RS click</td></tr>
-<tr><td>Loadout</td><td>Hold Tab</td><td>Hold LB / L1</td></tr>
-<tr><td>Quick Navigation</td><td>—</td><td>Hold D-pad Down</td></tr>
-<tr><td>Override preset</td><td>Home</td><td>Keyboard only</td></tr>
-<tr><td>Move</td><td>↑ ↓ or hover</td><td>D-pad or either stick ↑ ↓</td></tr>
-<tr><td>Adjust</td><td>← → or drag</td><td>D-pad or either stick ← →</td></tr>
-<tr><td>Select</td><td>Enter or left-click</td><td>A</td></tr>
-<tr><td>Back</td><td>Backspace or right-click</td><td>B</td></tr>
-<tr><td>Close</td><td>Esc</td><td>—</td></tr>
-<tr><td>Names and hex</td><td>Type and press Enter</td><td>Use keyboard</td></tr>
-</tbody></table><p>Driving controls pause while F2 is open. Hold a stick to scroll. Push farther for faster scrolling. The pointer appears only in MKB. Outside the menu left-click acts as the right trigger.</p></details>
-<details><summary>Mouse look or centering problems?</summary><p>Choose More → Input → Input mode → MKB. Enable Look around under Camera extras and close the menu. Set Vehicle camera auto-center to Off in the game. Use a chase or rider view for free look.</p></details>
-<details><summary>Unexpected sway or collision?</summary><p>Disable Drunk cam under More → Camera extras or reduce intensity. If the camera clips through a wall, capture Debug → Collision at that spot. Try Probes see foliage and report whether the result changes.</p></details>
-<details><summary>Arrows show through buildings or never appear?</summary><p>Check the Objects row in Debug. If spawning is off, copy the cinecam: entries from vise.log. If a building fails to hide guidance, include the object count and a screenshot.</p></details>
-<details><summary>Nitro feels wrong or does nothing?</summary><p>Enable Nitro effects and raise Effects strength above zero. During boost check Debug → Motion for “nitro on”. If it stays off, capture the page. CineCam uses camera movement, streaks and lens changes. It adds no scenery warp or motion blur.</p></details>
-<details><summary>Menu input leaks or another issue?</summary><p>Game actions should freeze with F2 open. If your phone, headlights, markers or vehicle still react, note the exact keys and include a screenshot of More → Debug.</p></details>
-<details><summary>How do I report a bug?</summary><p>Press F2, open More → Debug, then press Record session, Stop recording, and Send report. CineCam sends it while you stay in the game. The full steps are on the <a href="report.html">Report a bug</a> page.</p></details>
-<details><summary>Portable installation and removal</summary><p>If the installer asks for the scripts folder, drag the VISE <code>scripts</code> folder into the window or choose that folder.</p><p>To uninstall, remove <code>cinecam.luau</code>, <code>lib\cinecam_*.luau</code>, <code>cinecam_fonts</code> and <code>cinecam_ui</code> from the VISE scripts folder. Also remove <code>scripts\.data\cinecam_send</code> and the Startup shortcut <code>CineCam report helper.vbs</code>. Saved settings are in <code>scripts\.data\cinecam.json</code>.</p></details>
-<details><summary>How do I control the camera?</summary><p>F2 opens the menu. Use Left and Right to change a preset or slider, Esc to close and F3 to toggle the camera. Old Page Up and Page Down defaults migrate automatically. Your custom bindings stay in place.</p><p>Under More → Input → Input mode, choose Controller for right-stick look or MKB for mouse look. MKB sets auto-center to Off. The other auto-center choices are Console and 1.5 seconds.</p></details>
-<details><summary>What happens when I switch vehicles?</summary><p>Choose Rider close on a motorcycle and it comes back on your next bike. Your car keeps its own view. Under Presets → Assign class, choose a class with left or right and confirm. Clear class assignment removes just that choice.</p></details>
-<details><summary>How do I undo a preset change?</summary><p>Restore factory values resets the selected built-in for every class that uses it. Save as new preset makes a separate copy in one of ten custom slots. More → Saved settings now saves class choices and built-in edits too.</p></details>
-<details><summary>When does the game keep the camera?</summary><p>Stunt jumps and cutscenes keep the game camera. Planes and selected heavy work vehicles also use it, even with a forced preset. Pickups and helicopters still work with CineCam. Passenger mode is optional.</p></details>
-<details><summary>What’s planned for 2.2.0?</summary><p>We’re exploring optional Auto Drive to a waypoint and picture controls for color and exposure. These are <a class="release" href="changelog.html#roadmap">plans for 2.2.0</a>. They aren’t in 2.1.2.</p></details>
-<details><summary>Menu shortcuts and saving</summary><p>Move with the arrow keys, D-pad or either stick. Enter, A or left-click selects. Backspace, B or right-click goes back. Use feet or meters. Load saved settings on start restores your pinned setup. Turn it off to resume where you left off.</p></details>
-<details><summary>Missing arrows or camera?</summary><p>Enable Turn arrows in Navigation and set a waypoint. The road band starts on, arrows start off. Check More → Debug → Objects and confirm VISE 0.9.8. If F3 does nothing, take the driver’s seat, check Camera enabled and look for <code>cinecam: ready</code> in vise.log.</p></details>
-<details><summary>How do I fine-tune the shot?</summary><p>Set distance from 4 to 66 ft, Side up to 7 ft either way, pitch from −45° to +18° and FOV from 40° to 90°. Higher smoothing values respond faster. Both Flying drone modes can zoom automatically between 48° and 82° by default. Chopper chase starts at 100 ft and stays between 85 and 115 ft in the open.</p></details>
+<tr><td>Open Studio / Toggle camera</td><td>F2 / F3</td><td>Rebind</td></tr>
+<tr><td>Camera override / Picture</td><td>Home / End</td><td>Keyboard only</td></tr>
+<tr><td>Change tab</td><td>Tab / Shift+Tab</td><td>Shoulder buttons</td></tr>
+<tr><td>Move or adjust</td><td>Arrow keys or drag</td><td>D-pad</td></tr>
+<tr><td>Preview</td><td>Space</td><td>Y / Triangle</td></tr>
+<tr><td>Apply</td><td>Enter or left-click</td><td>A / Cross</td></tr>
+<tr><td>Reset field</td><td>R</td><td>X / Square</td></tr>
+<tr><td>Manage presets</td><td>M</td><td>Click right stick</td></tr>
+<tr><td>Back</td><td>Backspace or right-click</td><td>B / Circle</td></tr>
+<tr><td>Close</td><td>Esc</td><td>Back out</td></tr>
+</tbody></table><p>For mouse input, choose Settings → Input → Input mode → MKB. To hold a side view, disable vehicle camera auto-center in the game.</p></details>
+<details><summary>When does the game keep the camera?</summary><p>Stunt jumps, shop previews and cutscenes use the game camera. Planes and some heavy work vehicles keep it even with an override. On supported vehicles, press F3 outside a garage to switch back.</p></details>
+<details><summary>How do I report a bug?</summary><p>Open F2 → Settings → Help → Bug report. Choose Record session and reproduce the problem. Stop recording saves a local copy. Choose Send report to queue it. <a href="report.html">See what’s included ↗</a></p></details>
+<p><a class="release" href="guide.html">Read the full V3 guide ↗</a></p>
 </section>
-</main><footer><div><a href="#top"><img class="wordmark" src="media/xlogo.png" alt="CineCam"></a><p>Driving cameras for GTA VI story mode.</p></div>
-<div><small>Explore</small><a href="features.html">Features</a><a href="#shots">Cameras</a><a href="#gallery">Gallery</a><a href="changelog.html">Changelog</a></div>
-<div><small>Get started</small><a href="#install">Install</a><a href="#controls">Controls & FAQ</a><a href="report.html">Report a bug</a></div><a class="pill" href="#top">Back to top ↑</a>
-<div class="credits">Also on <a href="https://gta6-mods.fr/en/vicecam-driving-camera-3d-turn-arrows/" target="_blank" rel="noopener noreferrer">GTA6 Mods</a> and <a href="https://portwatch-vi.xyz/mods/#cinecam" target="_blank" rel="noopener noreferrer">PortWatch</a>. VISE by letilav0 and contributors. Independent fan project for single-player use.</div></footer>
-<script src="media.js"></script><script src="config.js?v=212"></script><script src="settings.js?v=212"></script><script src="motion.js"></script><script src="app.js?v=212"></script><script src="holiday.js"></script><script src="hud.js?v=212"></script><script src="scroll.js?v=212"></script></body></html>
+</main>
+<footer>
+  <div><a href="#top"><img class="wordmark" src="media/xlogo.png" alt="CineCam"></a><p>CineCam V3 for GTA VI story mode.</p></div>
+  <div><small>Explore</small><a href="features.html">Features</a><a href="index.html#shots">Cameras</a><a href="index.html#gallery">Gallery</a><a href="changelog.html#v3">What’s new in V3</a></div>
+  <div><small>Get started</small><a href="index.html#install">Download &amp; install</a><a href="guide.html">Player guide</a><a href="index.html#controls">Controls &amp; FAQ</a><a href="report.html">Report a bug</a></div>
+  <a class="pill" href="#top">Back to top ↑</a>
+  <div class="credits">Also on <a href="https://gta6-mods.fr/en/vicecam-driving-camera-3d-turn-arrows/" target="_blank" rel="noopener noreferrer">GTA6 Mods</a> and <a href="https://portwatch-vi.xyz/mods/#cinecam" target="_blank" rel="noopener noreferrer">PortWatch</a>. VISE by letilav0 and contributors. Independent fan project for single-player use.</div>
+</footer>
+<script src="media.js?v=4"></script><script src="clips.js?v=2"></script><script src="config.js?v=3"></script><script src="settings.js?v=3"></script><script src="motion.js"></script><script src="app.js?v=7"></script><script src="holiday.js?v=4"></script><script src="hud.js?v=3"></script><script src="scroll.js?v=6"></script></body></html>

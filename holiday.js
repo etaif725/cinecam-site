@@ -4,24 +4,34 @@ function seasonDefault(now=Date.now()){
  const [start,switchDay,midnight,end]=holidayDates;
  return now<start||now>=end?'CineCam':now<switchDay?'Christmas':'New Year'
 }
-function countdown(now){
- const s=Math.ceil((holidayDates[2]-now)/1000);
- if(s<=0)return 'Happy New Year · 2027';
- return '2027  /  '+Math.floor(s/86400)+'d '+[Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':')+' EST'
+function releaseCountdown(now,releaseAt){
+ const s=Math.ceil((releaseAt-now)/1000);
+ if(s<=0)return '';
+ const pad=n=>String(n).padStart(2,'0');
+ return `${Math.floor(s/86400)}d ${pad(Math.floor(s/3600)%24)}h ${pad(Math.floor(s/60)%60)}m ${pad(s%60)}s`
 }
 function watchSeason(change){
  let prior=seasonDefault();
+ const timers=document.querySelectorAll('.releaseTimer [role="timer"]');
+ const releaseAt=Date.parse(document.querySelector('.releaseTimer time')?.dateTime);
+ const greeting=document.getElementById('clock');
  function update(){
   const now=Date.now(),theme=seasonDefault(now);
   if(prior!==theme){prior=theme;change(theme)}
-  document.getElementById('clock').textContent=countdown(now)
+  const remaining=releaseCountdown(now,releaseAt);
+  for(const timer of timers){
+   if(timer.textContent!==remaining)timer.textContent=remaining;
+   timer.parentElement.hidden=!remaining
+  }
+  const message=now>=holidayDates[2]&&now<holidayDates[3]?'Happy New Year · 2027':'';
+  if(greeting&&greeting.textContent!==message)greeting.textContent=message
  }
  update();setInterval(update,1000);document.addEventListener('visibilitychange',update)
 }
 const themeKey='cinecam-season-v3';
 function saveTheme(name){
  try{localStorage.setItem(themeKey,JSON.stringify({name,period:seasonDefault()}))}catch{}
- for(const a of document.querySelectorAll('a[href^="changelog.html"],a[href^="index.html"],a[href^="report.html"],a[href^="features.html"]')){
+ for(const a of document.querySelectorAll('a[href^="changelog.html"],a[href^="index.html"],a[href^="report.html"],a[href^="features.html"],a[href^="guide.html"]')){
   if(location.protocol==='file:')a.href=a.pathname.split('/').pop()+'?theme='+seasons.indexOf(name)+'&period='+seasons.indexOf(seasonDefault())+a.hash;
  }
 }

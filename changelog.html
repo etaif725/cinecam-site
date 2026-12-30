@@ -1,16 +1,103 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CineCam 2.1.2 · Changelog</title><meta name="description" content="See what changed in CineCam 2.1.2, download the update and read the plans for 2.2.0."><link rel="stylesheet" href="style.css?v=14"><link rel="stylesheet" href="hud.css"><style>
-body{max-width:850px;margin:auto;padding:0 5vw 10vh;box-sizing:content-box}aside{position:sticky;top:0;padding:15px 0;background:var(--night);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:5px;z-index:1}aside a{font:bold 13px monospace;padding:8px;border-radius:20px;background:var(--panel)}aside a:first-child{margin-right:auto;background:none;color:var(--aqua)}h1{font-size:clamp(54px,10vw,108px);margin:55px 0 20px}h2{font-size:clamp(34px,6vw,58px);border-top:1px solid var(--line);padding-top:36px;margin:65px 0 0;color:var(--gold)}h3{font:700 23px DM;text-transform:none;letter-spacing:0;color:var(--aqua);margin-top:35px}li{margin:12px 0;color:#eee;overflow-wrap:anywhere}li::marker,p a{color:var(--aqua)}ul{padding-left:21px}p a,h2 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}code{color:var(--gold)}@media(max-width:520px){aside a:first-child{width:100%}aside a{padding:6px;font-size:12px}html{scroll-padding-top:118px}}main h2[id]{scroll-margin-top:92px}main li{line-height:1.55}main>p{width:100%;max-width:none;margin:10px 0;padding:0;border:0}main li{max-width:none;margin:7px 0}main ul{margin:8px 0 14px}main h3{margin:24px 0 8px}main h2{margin:32px 0 0;padding-top:24px}main h1{margin:30px 0 16px}</style><body><script src="holiday.js"></script><aside><a href="index.html#top"><img id="mark" width="100" alt="CineCam home"></a><a href="features.html">Features</a><a href="report.html">Report a bug</a><a href="#v2.1.2">2.1.2</a><a href="#roadmap">Roadmap</a><a href="#v2.1.1">2.1.1</a><a href="#v2.1.0">2.1.0</a><a href="#v2.0.0">2.0</a><a href="#v1.3.0">1.3.0</a><a href="#v1.2.0">1.2.0</a><a href="#v1.1.0">1.1.0</a><a href="#v1.0.0">1.0.0</a></aside><script>
-function setLog(n){
- document.body.classList.toggle('classic',n!=='Christmas');
- document.body.classList.toggle('newyear',n==='New Year');
- document.getElementById('mark').src=themeLogo(n);
- document.documentElement.style.background=getComputedStyle(document.body).backgroundColor;
- saveTheme(n)
-}
-setLog(activeSeason(true));followTheme(setLog);let logPeriod=seasonDefault();
-setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLog(logPeriod)}},1000)
-</script><main><h1 id="changelog">Changelog</h1>
-<p><a href="https://github.com/etaif725/CineCam/releases/download/v2.1.2/CineCam-2.1.2.zip">Download CineCam 2.1.2 (21.8 MB)</a> · <a href="index.html#install">Installation guide</a> · <a href="#roadmap">2.2.0 roadmap</a></p>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineCam V3 · Changelog</title><meta name="description" content="See what changed in CineCam V3 and browse previous releases.">
+<link rel="stylesheet" href="style.css?v=31"><link rel="stylesheet" href="hud.css?v=3"><link rel="stylesheet" href="docs.css?v=2">
+</head>
+<body id="top" class="docs log">
+<header>
+  <a href="index.html#top"><img src="media/xlogo.png" class="wordmark" alt="CineCam home"></a>
+  <nav id="links" aria-label="Main">
+    <a href="index.html#shots">Cameras</a>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="index.html#options">Settings</a>
+    <a href="guide.html">Guide</a>
+    <a href="changelog.html" aria-current="page">Changelog</a>
+    <a href="report.html">Report a bug</a>
+  </nav>
+  <button id="season" type="button">❄ Christmas</button>
+  <a class="pill" href="https://github.com/etaif725/CineCam/releases" target="_blank" rel="noopener noreferrer">Download V3 ↗</a>
+  <button id="burger" type="button" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">☰</button>
+</header>
+<main class="docPage">
+  <aside><small>ON THIS PAGE</small><a href="#v3">CineCam V3</a><a href="#blinkers-that-follow-your-route">Turn signals</a><a href="#auto-drive-and-parking">Auto Drive & parking</a><a href="#picture-works-beyond-the-drivers-seat">Picture</a><a href="#a-dashboard-for-each-vehicle">HUD Studio</a><a href="#new-camera-angles-and-smoother-transitions">Cameras</a><a href="#burnouts-slides-and-impacts">Effects</a><a href="#studio-input-and-languages">Studio</a><a href="#fixes-and-performance">Fixes</a><a href="#v2.1.2">2.1.2</a><a href="#v2.1.1">Earlier releases</a></aside>
+  <article>
+    <small>CINECAM V3 &nbsp; / &nbsp; GTA VI STORY MODE</small>
+    <h1 id="changelog">Changelog</h1>
+    <p><a href="index.html#install">Get started</a> · <a href="https://github.com/etaif725/CineCam/releases">Download CineCam V3 ↗</a></p>
+<h2 id="v3">CineCam V3</h2>
+<img width="1600" height="900" src="media/v3/poster-new-year-3.0.webp" alt="CineCam New Year Update, version 3.0">
+<p><strong>Start with a night drive.</strong> Take a sports car out at dusk with a Street tuner dash and a low chase camera. Set a route and the car signals before each turn. Switch to a drone halfway across town and your dashboard stays put. When the streetlights come on, try Neon After Dark. You can do all of it from F2.</p>
+<p><a href="guide.html#install">Install or update</a> · <a href="guide.html#first-drive">Take your first drive</a> · <a href="https://github.com/etaif725/CineCam/releases">All releases</a></p>
+<ul>
+<li><strong>F2 now opens Studio.</strong> Home puts camera and Picture choices beside the framing controls. Find Navigation under <strong>HUD Studio → Navigation</strong> and reports under <strong>Settings → Help → Bug report</strong>.</li>
+<li><strong>Vanilla close</strong> is the new starting view. Class assignments still take priority. <strong>Low and tight</strong> has retired. Classes that used it fall back to your general preset.</li>
+<li><strong>Turn arrows and the vehicle HUD start on.</strong> For a clear windshield, turn off <strong>Vehicle HUD</strong> in HUD Studio and switch off <strong>Turn arrows</strong> and <strong>Road line</strong> under Navigation. Your blinkers still work.</li>
+<li><strong>Framing only</strong> now leaves height and angles to the game. Adjust distance and field of view in CineCam. Switch this mode off to use Picture or camera effects again.</li>
+<li>Back up <code>scripts/.data/cinecam.json</code> before you update. <strong>Keep my current settings</strong> preserves your choices. Some untouched older defaults move to V3 values. If an older setup returns at launch, check <a href="guide.html#save-your-setup">Saved settings</a>.</li>
+<li><strong><a href="guide.html#uninstall-cinecam">Uninstall CineCam.cmd</a></strong> opens the same Studio window as setup. Pick the VISE folder and review what will go. Keep your presets for next time or remove your saved data too.</li>
+</ul>
+<h3 id="blinkers-that-follow-your-route">Blinkers that follow your route</h3>
+<ul>
+<li><strong>Automatic indicators work while you drive.</strong> They use the next turn on your waypoint or mission route. Approach faster and the car signals farther back. The matching arrow lights up on the dash.</li>
+<li><strong>Take the turn, skip it or change the route.</strong> CineCam shuts off its signal once you’re through. Two close left turns across a median can share one continuous signal. Ordinary curves stay quiet.</li>
+<li><strong>Manual signals take priority.</strong> CineCam leaves an existing signal alone. Cancel an automatic one and it stays off for that junction.</li>
+<li><strong>Hazards on arrival</strong> can keep the car flashing after you get out at your destination. They clear when you pull away. Both lighting features start on and have separate switches under <strong>Navigation → Vehicle controls</strong>.</li>
+</ul>
+<h3 id="auto-drive-and-parking">Auto Drive and parking</h3>
+<p>Available on supported CineCam and VISE builds. <a href="guide.html#auto-drive-and-parking">How to start a trip and take over</a></p>
+<ul>
+<li><strong>Set a free-roam waypoint and choose Start drive</strong> from the driver’s seat of a supported road car. Change camera or pace without ending the trip. Steer or use either pedal with Studio closed to take over. <strong>Stop drive</strong> also hands control back.</li>
+<li><strong>Five driving profiles.</strong> Sloth is the slowest. Try Chill or Standard for a cruise. Hurry is the default. Mad Max can ignore lights or use the oncoming lane to pass. Hurry and Mad Max can use nitrous on equipped cars.</li>
+<li><strong>A seven-second offer</strong> can appear in a Coil Raiden or with the Coil V15 preset active. You can accept a waypoint or mission destination. Ignore the offer and you stay in control.</li>
+<li><strong>Stop at destination</strong> looks for a space within 25 meters of your pin. It tries to reverse in first and can try a forward approach if the first maneuver won’t start. Switch it off for a handover before the destination.</li>
+<li><strong>Find parking</strong> also works without a trip. Roll past parked cars and look for white chevrons. Stop beside a gap to choose <strong>Reverse park</strong> or <strong>Park forward</strong>. <strong>Reverse out</strong> checks behind you before it backs up.</li>
+</ul>
+<h3 id="picture-works-beyond-the-drivers-seat">Picture works beyond the driver’s seat</h3>
+<ul>
+<li><strong>Eight looks</strong> work on foot and in vehicles. Original keeps the game’s colors. Try Night drive for brighter streets or Quarter Mile for harder contrast. <a href="guide.html#picture">Compare all eight looks</a>.</li>
+<li><strong>Color &amp; light</strong> gives you temperature, saturation, exposure, contrast, tint, shadows, highlights and an HDR look. <strong>Filmmaker Mode</strong> can suppress motion blur, vignette and color fringing where supported.</li>
+<li><strong>Show original</strong> lets you check your changes against the same scene. <strong>End</strong> switches Picture off and back on without losing slider positions. Your ten custom Picture slots are separate from your cameras.</li>
+<li>Picture follows the game’s weather and time of day. The HUD keeps its colors. No ReShade installation or extra full-screen shader pass is required.</li>
+</ul>
+<h3 id="a-dashboard-for-each-vehicle">A dashboard for each vehicle</h3>
+<ul>
+<li><strong>HUD Studio adds nine instrument kits.</strong> Switch from a walnut dash in a classic to a digital display on a motorcycle. Boats and aircraft have their own instruments, even when the game controls the camera.</li>
+<li><strong>Build your own cluster.</strong> Move or resize a gauge, swap compatible parts and change individual layer colors or opacity. Keep the chrome bezel but take the wear off the glass. Save up to ten custom HUDs.</li>
+<li><strong>Choose by vehicle class.</strong> Force one HUD across cars with <strong>Override HUD</strong> and keep separate choices for bikes, scooters, boats and aircraft.</li>
+<li><strong>Keep your speed in sight.</strong> The dashboard can stay up through calls, Focus and drive-by aiming. It steps aside for cutscenes, garages and shops. Turn off optional dials for a speed-only display.</li>
+</ul>
+<h3 id="new-camera-angles-and-smoother-transitions">New camera angles and smoother transitions</h3>
+<ul>
+<li><strong>Vanilla close, Vanilla normal and Vanilla far</strong> bring the camera library to 12 built-ins. Park on level ground to <a href="guide.html#cameras">measure the game’s views for your car</a>. CineCam remembers one model’s measurements at a time.</li>
+<li><strong>Cinematic chase</strong> can cut to a front view, a side shot, a wide shot or a three-quarter angle on clear roads. Brake, look around or meet traffic and it returns to chase. Auto Drive adds outside-of-the-bend and overtaking shots.</li>
+<li><strong>Change your mind mid-shot.</strong> Switch presets again, cancel a preview or toggle an override. The next move starts from the view on screen. Large height changes get more time, and opposite views swing around the car.</li>
+<li><strong>Corner strength</strong> adjusts how far the camera looks into a turn. A GPS instruction by itself won’t pull the view sideways when you go straight. Optional <strong>Braking FOV</strong> narrows a speed-widened view under sustained braking.</li>
+</ul>
+<h3 id="burnouts-slides-and-impacts">Burnouts, slides and impacts</h3>
+<ul>
+<li><strong>Tire smoke follows the driven wheels.</strong> A front-wheel-drive burnout smokes at the front, rear-wheel drive at the back and all-wheel drive at all four. A handbrake slide puts smoke at the rear. Unlisted cars use an estimate based on body type.</li>
+<li><strong>Choose Mist or Dense</strong>, then give the left and right tires separate colors. Smoke starts off. <strong>Color mix</strong> starts at 0% for white smoke. Turn it up for color. Smoke darkens at night and disappears when you pause.</li>
+<li><strong>Neon and Ember trails</strong> trace slides behind the rear tires. You can keep the drift camera off. Trails need some Effects strength, but colored smoke still works at zero.</li>
+<li><strong>Nitro has a new chase motion.</strong> The car jumps ahead and the camera catches up while you hold boost. Release it and the view eases back over half a second. Vanilla views keep nitro rumble and streaks. Choose Classic, Pulse or Neon for the wind and edge streaks, or switch them off.</li>
+<li><strong>Crash slow-mo now works across presets.</strong> The default is a 65% slowdown for up to one real second. Set the strength and duration separately, or disable it under <strong>Camera → Effects → Crash slow-mo</strong>.</li>
+</ul>
+<h3 id="studio-input-and-languages">Studio, input and languages</h3>
+<ul>
+<li><strong>Sidepanel, Compact and Blueprint</strong> offer different ways to work. Pick a theme separately. Adjust text size, turn on <strong>Reduce motion</strong> or choose the button prompts you want to see.</li>
+<li><strong>Preview before you commit.</strong> Browse Camera or Picture without changing your live setup. Back cancels a preview. Save changes to a named preset only when you want them to stick to that preset.</li>
+<li><strong>Mouse and keyboard</strong> users can click rows, drag sliders, scroll with the wheel and right-click to go back. Mouse look stays available in reverse. Select <strong>Settings → Input → Input mode → MKB</strong>.</li>
+<li><strong>Seven new languages bring the total to 14.</strong> Japanese, Korean and Traditional Chinese join Hebrew, Arabic, Persian and Urdu. The four right-to-left languages mirror all three layouts. Setup keeps English plus your chosen language.</li>
+<li><strong>Automatic units</strong> use Imperial for English and Metric for the other languages. Pick a fixed system to keep it when you change languages.</li>
+</ul>
+<h3 id="fixes-and-performance">Fixes and performance</h3>
+<ul>
+<li><strong>GPS:</strong> improved route matching where ramps overlap and when the GPS briefly drops out. Turn chevrons and the road line keep their color and glow until they disappear. The final approach still turns red.</li>
+<li><strong>Camera:</strong> corrected a small delay between car and camera during turns and free look in Framing only. Tight views ease back to the chosen distance once the roof clears the lens.</li>
+<li><strong>Getting out:</strong> CineCam hands the view back to the game and clears driving effects when you leave a vehicle. It leaves shots the game already controls alone.</li>
+<li><strong>Studio:</strong> long confirmations wrap above the answers. Hex color fields show the same swatch as the color list. Unsaved preset edits get a warning before you discard them.</li>
+<li><strong>Frame pacing:</strong> the camera and driving features share motion and GPS readings. Smoke reuses particles. When a nitrous tank reading takes too long, the dashboard switches to an activation light for the rest of the session.</li>
+</ul>
 <h2 id="v2.1.2"><a href="https://github.com/etaif725/CineCam/releases/tag/v2.1.2">2.1.2</a> · 27 December 2026</h2>
 <h3>Cinematic chase</h3>
 <ul>
@@ -75,13 +162,6 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 </ul>
 <h3>Updating from an earlier version</h3>
 <p>Extract <a href="https://github.com/etaif725/CineCam/releases/download/v2.1.2/CineCam-2.1.2.zip">CineCam-2.1.2.zip</a> and run <strong>Install CineCam.cmd</strong>. Your settings and custom presets stay in place. <a href="https://etaif725.github.io/cinecam-site/#install">Installation guide</a></p>
-<h2 id="roadmap">Planned for 2.2.0</h2>
-<p>These are plans for 2.2.0. They aren’t in 2.1.2. Auto Drive needs in-game checks for manual takeover and stopping before it can ship.</p>
-<ul>
-<li><strong>Auto Drive</strong> Set a waypoint in free roam and start a trip from Navigation. Choose Sloth, Chill, Standard, Hurry or Mad Max. Change cameras without interrupting the trip. Steer, press either pedal or choose Stop to take over. Trips should slow for bends and stop at your destination.</li>
-<li><strong>Picture controls</strong> Try a warmer sunset or bring out detail in dark streets. Adjust color, exposure and contrast inside CineCam. Compare the result with the original picture and reset it in one step. No extra installation planned.</li>
-</ul>
-<p><a href="https://github.com/etaif725/CineCam/blob/v2.1.2/README.md#roadmap-for-220">See the full roadmap, including camera and navigation plans</a></p>
 <h2 id="v2.1.1"><a href="https://github.com/etaif725/CineCam/releases/tag/v2.1.1">2.1.1</a> · 24 December 2026</h2>
 <p>The installer gained a folder picker. You could record a problem from Debug and send a report without leaving the game.</p>
 <h2 id="v2.1.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v2.1.0">2.1.0</a> · 23 December 2026</h2>
@@ -97,4 +177,15 @@ setInterval(()=>{if(logPeriod!==seasonDefault()){logPeriod=seasonDefault();setLo
 <h2 id="v1.0.0"><a href="https://github.com/etaif725/CineCam/releases/tag/v1.0.0">1.0.0</a> · 17 December 2026</h2>
 <p>First public release of the driving camera and route guidance.</p>
 <p><a href="https://github.com/etaif725/CineCam/blob/v2.1.1/CHANGELOG.md">Detailed history through 2.1.1</a></p>
-</main></body></html>
+
+  </article>
+</main>
+<footer>
+  <div><a href="index.html#top"><img class="wordmark" src="media/xlogo.png" alt="CineCam"></a><p>CineCam V3 for GTA VI story mode.</p></div>
+  <div><small>Explore</small><a href="features.html">Features</a><a href="index.html#shots">Cameras</a><a href="index.html#gallery">Gallery</a><a href="changelog.html#v3">What’s new in V3</a></div>
+  <div><small>Get started</small><a href="index.html#install">Download &amp; install</a><a href="guide.html">Player guide</a><a href="index.html#controls">Controls &amp; FAQ</a><a href="report.html">Report a bug</a></div>
+  <a class="pill" href="#top">Back to top ↑</a>
+  <div class="credits">Also on <a href="https://gta6-mods.fr/en/vicecam-driving-camera-3d-turn-arrows/" target="_blank" rel="noopener noreferrer">GTA6 Mods</a> and <a href="https://portwatch-vi.xyz/mods/#cinecam" target="_blank" rel="noopener noreferrer">PortWatch</a>. VISE by letilav0 and contributors. Independent fan project for single-player use.</div>
+</footer>
+<script src="holiday.js?v=3"></script><script src="pages.js?v=2"></script>
+</body></html>

@@ -1,0 +1,37 @@
+
+.docPage{display:grid;grid-template-columns:212px minmax(0,1fr);width:min(90%,1160px);margin:auto;padding:128px 0 60px;gap:clamp(32px,6vw,98px);align-items:start}
+.docPage aside{position:sticky;top:100px;max-height:calc(100dvh - 125px);overflow:auto;scrollbar-width:thin;display:grid;gap:3px;padding-bottom:12px;border-right:1px solid var(--line)}
+.docPage aside small{margin:0 0 12px 10px}
+.docPage aside a{font-size:14px;font-weight:400;padding:6px 10px;border-radius:8px;margin-right:12px;color:#e0e2ec}
+.docPage aside a:is(:hover,[aria-current]){background:var(--panel);color:var(--aqua)}
+.docPage article{font-size:clamp(16px,1.18vw,18px);line-height:1.65;overflow-wrap:anywhere}
+.docPage h1{font-size:clamp(54px,7.5vw,112px);margin:14px 0 26px}
+.docPage h2{font-size:clamp(34px,4.5vw,60px);line-height:1;border-top:1px solid var(--line);padding-top:32px;margin:44px 0 18px;color:var(--gold)}
+.docPage h3{font:700 clamp(21px,2vw,28px)/1.25 DM,Arial;text-transform:none;letter-spacing:-.02em;color:var(--aqua);margin:36px 0 12px}
+.docPage li{color:#e7e8ef;margin:12px 0}
+.docPage :is(ul,ol){padding-left:23px}
+.docPage li::marker,.docPage article a{color:var(--aqua)}
+.docPage article a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.docPage article a:hover{color:white}
+.docPage img{display:block;max-width:100%;height:auto;border-radius:16px;margin:24px auto}
+.docPage article em{font-style:italic;background:none;color:inherit;-webkit-text-fill-color:currentColor}
+.docPage code{font-size:.95em;color:var(--gold)}
+.docPage strong{color:white}
+.docPage details{margin:22px 0}
+.docPage p{max-width:none;color:#e0e2ec}
+.docPage h2#install{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:32px 0 0;overflow:visible}
+.docJump{display:none}
+@media(max-width:860px){
+ .docPage{display:flex;flex-direction:column;width:91%;padding:calc(84px + env(safe-area-inset-top)) 0 24px;gap:24px}
+ .docJump{display:block;width:100%;font-size:16px;min-height:46px;border-radius:12px}
+ .docJump+aside{display:none}
+ .docPage article{width:100%}
+ .docPage h1{font-size:clamp(44px,12vw,64px);margin:10px 0 18px}
+ .docPage h2,.docPage h2#install{padding-top:24px;margin:32px 0 14px}
+ .docPage h3{margin-top:26px}
+ .docPage img{margin:16px auto;border-radius:12px}
+ .docPage summary{min-height:44px;display:flex;align-items:center}
+ .docPage aside{width:100%;position:static;display:flex;align-items:center;border:0;gap:6px}
+ .docPage aside small{display:none}
+ .docPage aside a{white-space:nowrap;margin:0;background:var(--panel)}
+}

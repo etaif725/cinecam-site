@@ -1,33 +1,24 @@
 #shots{padding-block:clamp(42px,5vw,84px)}
-.guideHead,.shotNav,.how,.infoBar{display:flex;align-items:center;gap:10px}
-.guideHead{justify-content:space-between;margin:14px 0 30px}
-.guideHead h2{margin:0}
+.shotNav,.how,.infoBar{display:flex;align-items:center;gap:10px}
+#pick{margin:14px 0 30px}
 #shots [hidden]{display:none!important}
-#trailer{width:auto;gap:18px}
 .projection{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(342px,1fr);border-radius:24px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(130deg,var(--panel) 56%,var(--night))}
-.monitor{position:relative;min-width:0;align-self:center}
-#shots #screenBox{border-radius:0;box-shadow:none}
+.monitor{position:relative;min-width:0;align-self:center;margin:16px 0 16px 16px}
+#shots #screenBox{border-radius:16px;box-shadow:none}
+#screenBox .art{object-fit:cover;object-position:center}
 .infoBar{position:absolute;left:16px;top:16px;pointer-events:none}
-.infoBar small,#replay{background:#09091bcc;border:1px solid #ffffff40;border-radius:20px;padding:7px 13px;color:white;font-size:11px;letter-spacing:1px;text-transform:uppercase}
-#screenBox .playClip{z-index:4;left:50%;top:50%;width:72px;height:72px;margin:0;padding:0;border-radius:50%;border:1px solid #ffffffb8;background:#0c0c14b8;color:transparent;font-size:0;line-height:0;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 22px #0007}
-#screenBox .playClip:before{content:'';display:block;width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-left:4px}
-#screenBox .playClip:hover,#screenBox .playClip:focus-visible{background:#1a1a28d6;border-color:#fff;color:transparent}
-#screenBox .playClip.loading:before{display:none}
-#screenBox .playClip.loading:after{content:'';width:20px;height:20px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:playSpin .7s linear infinite}
-@keyframes playSpin{to{transform:rotate(360deg)}}
-#shots #reel .reelPlay{position:absolute;left:50%;top:50%;z-index:1;width:26px;height:26px;border-radius:50%;background:#0c0c14b8;border:1px solid #ffffffb8;color:transparent;font-size:0;font-style:normal;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 2px 8px #0006}
-#shots #reel .reelPlay:before{content:'';display:block;width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff;margin-left:2px}
-#screenBox .clipPick{z-index:3;top:auto;bottom:14px;left:50%;width:auto;height:auto;transform:translateX(-50%);display:flex;gap:8px}
-#screenBox .clipPick button{width:auto;height:auto;padding:6px 12px;border-radius:16px;border:1px solid #ffffff66;background:#ffffff2e;color:#fff;font:600 12px DM,Arial}
-#screenBox .clipPick button.on{background:#ffffffd0;color:#12121a}
+.infoBar small{background:#09091bcc;border:1px solid #ffffff40;border-radius:20px;padding:7px 13px;color:white;font-size:11px;letter-spacing:1px;text-transform:uppercase}
 .infoBar small:before{content:'●';color:var(--aqua);margin-right:8px}
-#replay{pointer-events:auto}
 .spec{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:clamp(20px,2.3vw,42px);min-width:0}
 .shotNav small{margin-right:auto;letter-spacing:1.5px;color:var(--aqua)}
-.shotNav button{width:42px;height:42px;padding:0;border-radius:50%;font:22px Arial;background:#0002}
+.shotNav button{width:44px;height:44px;flex:none;padding:0;border-radius:50%;font:22px Arial;background:#0002}
 .shotNav button:hover{background:var(--aqua);color:var(--night)}
-#shot{font-size:clamp(38px,3.75vw,68px);line-height:.98;text-wrap:balance}
-#feel{font-size:clamp(15px,1.08vw,19px);line-height:1.48;margin:14px 0 0;color:#fffe;text-wrap:pretty;max-width:none}
+/* Size one shared row to the tallest preset at the current width. */
+.copyShot{display:grid;min-width:0}
+.copyShot>div{grid-area:1/1}
+.copyShot>div[aria-hidden="true"]{visibility:hidden}
+.copyShot h3{font-size:clamp(38px,3.75vw,68px);line-height:.98;text-wrap:balance}
+.copyShot p{font-size:clamp(15px,1.08vw,19px);line-height:1.48;margin:14px 0 0;color:#fffe;text-wrap:pretty;max-width:none}
 #numbers{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:18px 0;gap:6px}
 #numbers small,.values small,#matchCount{display:block;font:600 10px/1.4 monospace;letter-spacing:1px;color:#fffb;text-transform:uppercase}
 #numbers strong{display:block;font:700 clamp(16px,1.22vw,23px) DM,Arial;white-space:nowrap;margin-top:4px}
@@ -48,16 +39,29 @@ kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;paddi
 #results .values{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #results .values span{display:block;margin-top:5px;font-size:14px}
 #matchCount{margin-bottom:12px}
-@media(max-width:1150px){.projection{grid-template-columns:1fr}.spec{display:grid;grid-template-columns:1.25fr 1fr;gap:15px 32px}.shotNav{grid-column:1}.copyShot{grid-column:1}.how{grid-column:2;grid-row:1}#numbers{align-self:center}#shots #reel button{min-width:136px}}
+.mobileFilter{display:none}
+@media(min-width:1151px) and (max-width:1320px){
+ .spec{gap:12px;padding:20px}
+ .copyShot h3{margin:0}
+ #numbers{padding-block:14px}
+}
+@media(max-width:1150px){.projection{grid-template-columns:minmax(0,1fr)}.monitor{margin:16px 16px 0}.spec{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:15px 24px}.shotNav{grid-column:1}.copyShot{grid-column:1}.copyShot h3{margin:0}.how{grid-column:2;grid-row:1}#numbers{align-self:center}#shots #reel button{min-width:136px}}
 @media(max-width:760px){
-.spec{display:flex;gap:14px;padding:18px}.guideHead{margin-bottom:20px;flex-wrap:wrap}.projection{border-radius:18px}.infoBar{left:9px;top:9px}.infoBar small,#replay{font-size:9px;padding:5px 9px}
-#feel{margin-top:9px}#numbers{width:100%;padding:12px 0}#numbers small{font-size:9px;letter-spacing:0}#shots #reel{margin-top:12px;gap:9px}#shots #reel button{min-width:114px}
-#screenBox .playClip{width:56px;height:56px}
-#screenBox .playClip:before{border-width:8px 0 8px 13px;margin-left:3px}
-#screenBox .playClip.loading:after{width:16px;height:16px}
-#shots #reel .reelPlay{width:22px;height:22px}
-#shots #reel .reelPlay:before{border-width:4px 0 4px 7px;margin-left:1px}
-#screenBox .clipPick{bottom:8px}
+ #shots{padding-block:30px;scroll-margin-top:-24px}
+.monitor{margin:10px 10px 0}#shots #screenBox{border-radius:12px}
+.spec{display:flex;gap:10px;padding:10px 16px 6px}#pick{margin:8px 0 16px}.projection{border-radius:18px}.infoBar{left:9px;top:9px}.infoBar small{font-size:10px;padding:5px 9px}
+.shotNav small{font-size:11px;letter-spacing:1px}
+.copyShot h3{font-size:clamp(30px,9.2vw,42px)}
+.copyShot p{margin-top:8px;line-height:1.42}
+#numbers{width:100%;padding:12px 0}#numbers small{font-size:10px;letter-spacing:0}
+.how{min-height:44px}
+#shots #reel{margin-top:10px}#shots #reel button{min-width:clamp(100px,29vw,136px)}
+#shots #reel span{font-size:13px}
+#cats,#groups{display:none}
+.mobileFilter{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 18px}
+.mobileFilter span{font-size:14px;font-weight:bold}
+.mobileFilter select{min-width:0;flex:1;min-height:46px;font-size:16px;border-radius:12px}
+#options #search{width:100%;min-height:46px}
 #options #results{max-height:none;height:auto;overflow:visible}
 #results article,#controls tbody tr{display:flex;flex-direction:column;gap:12px;margin:0 0 12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,var(--panel),var(--night));overflow-wrap:anywhere}
 #results article strong,#controls td:first-child{font-size:18px;font-weight:700;line-height:1.3;color:white}
@@ -75,7 +79,6 @@ kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;paddi
 #shots #reel button.active img{opacity:1}
 .shotNav{gap:0}.shotNav button+button{margin-left:8px}
 @media(max-width:760px){
-#groups{gap:0;margin:14px -3px}#groups button{margin:3px}
 #results article,#controls tbody tr{gap:0}
 #results article>*+*,#controls tbody td+td{margin-top:12px}
 #shots #reel button{min-height:0}

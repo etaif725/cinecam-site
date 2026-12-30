@@ -3,84 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CineCam · Report a bug</title>
-<meta name="description" content="How to send a CineCam bug report from the Debug menu. Stay in the game and press Send report.">
-<link rel="stylesheet" href="style.css?v=14">
-<link rel="stylesheet" href="report.css?v=8">
+<title>CineCam V3 · Report a bug</title>
+<meta name="description" content="How to record a CineCam V3 problem and send a report from Settings → Help → Bug report.">
+<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="hud.css?v=3">
+<link rel="stylesheet" href="report.css?v=31">
 </head>
 <body class="report" id="top">
 <header>
-  <a href="index.html#top"><img src="media/xlogo.png" class="wordmark" alt="CineCam"></a>
-  <nav id="links">
-    <a href="features.html">Features</a>
+  <a href="index.html#top"><img src="media/xlogo.png" class="wordmark" alt="CineCam home"></a>
+  <nav id="links" aria-label="Main">
     <a href="index.html#shots">Cameras</a>
     <a href="index.html#gallery">Gallery</a>
     <a href="index.html#options">Settings</a>
-    <a href="index.html#controls">FAQ</a>
+    <a href="guide.html">Guide</a>
+    <a href="changelog.html">Changelog</a>
     <a href="report.html" aria-current="page">Report a bug</a>
   </nav>
   <button id="season" type="button">❄ Christmas</button>
-  <a class="pill" href="https://github.com/etaif725/CineCam/releases/latest" target="_blank" rel="noopener noreferrer">Download Mod ↗</a>
+  <a class="pill" href="https://github.com/etaif725/CineCam/releases" target="_blank" rel="noopener noreferrer">Download V3 ↗</a>
   <button id="burger" type="button" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">☰</button>
 </header>
 <main class="reportPage">
   <section class="reportHero">
-    <small>CineCam 2.1.2</small>
+    <small>CINECAM V3 &nbsp; / &nbsp; SUPPORT</small>
     <h1>Report a <em>bug.</em></h1>
-    <p class="lead">If a ride goes wrong, record that session, stop the recording, then send it from the menu. You can stay in the game the whole time.</p>
+    <p class="lead">Press <kbd>F2</kbd> and open <strong>Settings → Help → Bug report</strong>. Start a recording just before the problem happens. You can send it without leaving story mode.</p>
   </section>
 
   <div class="reportNote">
-    <p>CineCam records diagnostics only after you press Record session. The report stays on your PC until you press Send report. Setup separately shares anonymous installer choices for usage analytics.</p>
+    <strong>Before you record</strong>
+    <p>Open Settings → Help → Debug to see why a feature is off. For example, Framing only pauses Picture. <a href="guide.html#help">Check common fixes ↗</a></p>
   </div>
-
-  <section class="reportBlock">
+  <section class="reportBlock" id="record">
     <h2>Send a <em>report.</em></h2>
     <ol class="reportSteps">
       <li>
         <b>1</b>
         <div>
-          <strong>Install CineCam and start driving</strong>
-          <p>Use CineCam 2.1.1 or newer. Get in a car in story mode so CineCam is running.</p>
+          <strong>Start story mode</strong>
+          <p>Run the CineCam installer first so the report helper is available. You can record Picture or Studio problems on foot.</p>
         </div>
       </li>
       <li>
         <b>2</b>
         <div>
-          <strong>Open Debug when the problem happens</strong>
-          <p>Press <code>F2</code>, open <code>More</code>, then <code>Debug</code>.</p>
+          <strong>Open Bug report</strong>
+          <p>Open <code>Settings → Help → Bug report</code> in Studio. If a feature won’t start, check <code>Help → Debug</code> first. The reason appears beside the feature.</p>
         </div>
       </li>
       <li>
         <b>3</b>
         <div>
           <strong>Record session</strong>
-          <p>Press <code>Record session</code>. CineCam starts watching that ride so the report has something to send. Nothing goes out yet.</p>
+          <p>Press <code>Record session</code>, close the menu and repeat what you were doing when the problem happened.</p>
         </div>
       </li>
       <li>
         <b>4</b>
         <div>
           <strong>Stop recording</strong>
-          <p>When you have the moment, press <code>Stop recording</code>. The recording is ready. It has not been sent yet.</p>
+          <p>Wait a second after the issue, then return to Bug report and press <code>Stop recording</code>. That saves the session on your PC. Older details drop out first, so stop soon after the problem.</p>
         </div>
       </li>
       <li>
         <b>5</b>
         <div>
           <strong>Send the report</strong>
-          <p>Press <code>Send report</code>. CineCam sends it while you stay in the game.</p>
+          <p>Press <code>Send report</code>. “Report queued” means the helper can send this recording. You can keep playing while it tries.</p>
         </div>
       </li>
     </ol>
   </section>
 
+  <div class="reportNote" id="privacy">
+    <strong>Installer answers and bug reports are separate</strong>
+    <p>Setup automatically shares the version, language and install mode after a successful install. It marks which settings you chose, kept or left at their defaults. Only explicit choices include values. Custom presets appear as <code>custom</code>. Setup leaves out folder paths and gameplay.</p>
+    <p>A bug report stays on your PC until you choose Send report. The Windows Startup helper retries queued reports if delivery fails.</p>
+  </div>
   <div class="reportCards">
     <article>
       <h2>What gets sent</h2>
       <ul>
         <li>CineCam version, input mode, camera preset and how long you recorded.</li>
-        <li>The Debug rows from that recording, plus settings, events, samples and script errors.</li>
+        <li>Stop recording saves your current settings. It includes recent feature changes and session counts. For example, it can show why a blinker switched off or why Auto Drive handed control back.</li>
+        <li>Debug readings cover navigation, parking, HUD sensors, camera effects and Picture. Script failures include the error category and source location when available.</li>
+        <li>V3 includes frame times and a timeline of camera changes, vehicle speed and visibility. It can show if the car faded when a phone notification appeared.</li>
         <li>The report is stored in English, whichever language the mod menu is using.</li>
       </ul>
     </article>
@@ -88,51 +96,25 @@
       <h2>What stays private</h2>
       <ul>
         <li>If you never press Record session, CineCam keeps nothing from that ride.</li>
-        <li>Stop recording does not send anything.</li>
-        <li>The website menu preview cannot send a real report. Use the game.</li>
+        <li>The report includes phone activity flags only. V3 leaves out messages, contact details, custom preset names, raw inputs, video and map coordinates.</li>
+        <li>Send reports from the game. The website demo stays local to your browser.</li>
       </ul>
     </article>
   </div>
 
   <section class="reportHelp">
     <h2>If the report does not go through</h2>
-    <p>Open Debug again, press Record session, Stop recording, then Send report. Keep the game open for a moment so the send can finish. After a VISE update, run <code>Install CineCam.cmd</code> again so the scripts stay current.</p>
-    <a class="pill" href="https://github.com/etaif725/CineCam/releases/latest" target="_blank" rel="noopener noreferrer">Download the latest CineCam zip ↗</a>
+    <p>Leave the recording in place. The Windows helper retries queued reports automatically. A new recording replaces the previous one. If you copied the scripts by hand, run <code>Install CineCam.cmd</code> for the same VISE folder to install the helper.</p>
+    <a class="pill" href="https://github.com/etaif725/CineCam/releases" target="_blank" rel="noopener noreferrer">Download CineCam V3 ↗</a>
   </section>
 </main>
 <footer>
-  <div>
-    <a href="index.html#top"><img class="wordmark" src="media/xlogo.png" alt="CineCam"></a>
-    <p>Driving cameras for GTA VI story mode.</p>
-  </div>
-  <div><small>Explore</small><a href="features.html">Features</a><a href="index.html#shots">Cameras</a><a href="index.html#gallery">Gallery</a><a href="changelog.html">Changelog</a></div>
-  <div><small>Get started</small><a href="index.html#install">Install</a><a href="index.html#controls">Controls &amp; FAQ</a><a href="report.html">Report a bug</a></div>
+  <div><a href="index.html#top"><img class="wordmark" src="media/xlogo.png" alt="CineCam"></a><p>CineCam V3 for GTA VI story mode.</p></div>
+  <div><small>Explore</small><a href="features.html">Features</a><a href="index.html#shots">Cameras</a><a href="index.html#gallery">Gallery</a><a href="changelog.html#v3">What’s new in V3</a></div>
+  <div><small>Get started</small><a href="index.html#install">Download &amp; install</a><a href="guide.html">Player guide</a><a href="index.html#controls">Controls &amp; FAQ</a><a href="report.html">Report a bug</a></div>
   <a class="pill" href="#top">Back to top ↑</a>
   <div class="credits">Also on <a href="https://gta6-mods.fr/en/vicecam-driving-camera-3d-turn-arrows/" target="_blank" rel="noopener noreferrer">GTA6 Mods</a> and <a href="https://portwatch-vi.xyz/mods/#cinecam" target="_blank" rel="noopener noreferrer">PortWatch</a>. VISE by letilav0 and contributors. Independent fan project for single-player use.</div>
 </footer>
-<script src="holiday.js"></script>
-<script>
-function setReport(n){
- document.body.classList.toggle('classic',n!=='Christmas');
- document.body.classList.toggle('newyear',n==='New Year');
- document.querySelectorAll('.wordmark').forEach(img=>img.src=themeLogo(n));
- const season=document.getElementById('season');
- season.textContent=({'New Year':'✦ 2027','CineCam':'✦ CineCam','Christmas':'❄ Christmas'})[n];
- season.title='Switch to '+seasons[(seasons.indexOf(n)+1)%3];
- document.documentElement.style.background=getComputedStyle(document.body).backgroundColor;
- document.documentElement.style.setProperty('--pageBG', getComputedStyle(document.body).backgroundColor);
- saveTheme(n)
-}
-setReport(activeSeason(true));followTheme(setReport);
-document.getElementById('season').onclick=()=>setReport(seasons[(seasons.indexOf(activeSeason())+1)%3]);
-const links=document.getElementById('links'),burger=document.getElementById('burger'),header=document.querySelector('header');
-function expand(on){links.classList.toggle('open',on);burger.setAttribute('aria-expanded',on);burger.textContent=on?'×':'☰'}
-burger.onclick=()=>expand(!links.classList.contains('open'));
-document.addEventListener('click',e=>{if(e.target!==burger)expand(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){expand(false);burger.focus()}});
-addEventListener('scroll',()=>header.classList.toggle('compact',scrollY>64),{passive:true});
-let reportPeriod=seasonDefault();
-setInterval(()=>{if(reportPeriod!==seasonDefault()){reportPeriod=seasonDefault();setReport(reportPeriod)}},1000)
-</script>
+<script src="holiday.js?v=3"></script><script src="pages.js?v=2"></script>
 </body>
 </html>

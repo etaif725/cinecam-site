@@ -6,7 +6,10 @@ html:has(body.report.newyear){background:#040d20}
 .reportPage{width:min(88%,1180px);margin:0 auto;padding:10px 0 48px}
 .reportPage > section,
 .reportPage > p{width:auto;max-width:none;margin-left:0;margin-right:0;border-bottom:0}
-.reportHero{padding:0 0 8px}
+.reportHero{border-radius:22px;padding:clamp(24px,4vw,56px);background:linear-gradient(90deg,#080c19fa,#080c19b8 50%,#080c1910),url(media/v3/arrival-hazards.webp) center 56%/cover}
+.reportHero .lead{width:60%}
+.reportNote strong{display:block;font-size:19px;margin-bottom:6px}
+.reportNote p+p{margin-top:10px}
 .reportHero h1{font-size:clamp(52px,7.2vw,96px);margin:8px 0 14px;line-height:1.02;overflow:visible}
 .reportHero .lead{max-width:42rem;margin:0;font-size:clamp(17px,1.35vw,21px);line-height:1.55;color:#e7efe9}
 .reportNote{margin:22px 0 0;padding:16px 20px;border:1px solid var(--line);border-radius:20px;background:var(--panel);max-width:none}
@@ -46,8 +49,10 @@ body.report header #season:hover{color:var(--aqua)}
 body.report footer .pill,
 body.report footer .pill:visited{color:#140919}
 @media(max-width:900px){
- body.report{padding-top:86px}
- body.report:before{height:76px}
+ .reportHero{background-image:linear-gradient(90deg,#080c19ee,#080c19a6),url(media/v3/arrival-hazards-sm.webp)}
+ .reportHero .lead{width:100%}
+ body.report{padding-top:calc(82px + env(safe-area-inset-top))}
+ body.report:before{height:calc(74px + env(safe-area-inset-top))}
  body.report #links{background:var(--night)}
  .reportPage{width:92%;padding-top:8px}
  .reportHero h1{font-size:clamp(42px,12vw,64px)}
@@ -55,4 +60,12 @@ body.report footer .pill:visited{color:#140919}
  .reportSteps li{grid-template-columns:42px minmax(0,1fr);padding:14px}
  .reportSteps b{width:42px;height:42px;font-size:18px}
  .reportPage .reportHelp{padding:18px 16px}
+}
+@media(max-width:520px){
+ .reportPage{overflow-wrap:anywhere;padding-bottom:20px}
+ .reportHero,.reportNote,.reportCards article{padding:18px 16px;border-radius:16px}
+ .reportHero .lead{font-size:16px}
+ .reportSteps li{grid-template-columns:32px minmax(0,1fr);gap:10px;border-radius:16px}
+ .reportSteps b{width:32px;height:32px;font-size:16px}
+ .reportHelp .pill{display:flex;justify-content:center;text-align:center;padding-inline:12px}
 }
