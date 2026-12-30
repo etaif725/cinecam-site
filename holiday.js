@@ -18,10 +18,12 @@ function watchSeason(change){
  function update(){
   const now=Date.now(),theme=seasonDefault(now);
   if(prior!==theme){prior=theme;change(theme)}
-  const remaining=releaseCountdown(now,releaseAt);
-  for(const timer of timers){
-   if(timer.textContent!==remaining)timer.textContent=remaining;
-   timer.parentElement.hidden=!remaining
+  if(timers.length&&Number.isFinite(releaseAt)){
+   const remaining=releaseCountdown(now,releaseAt);
+   for(const timer of timers){
+    if(timer.textContent!==remaining)timer.textContent=remaining;
+    timer.parentElement.hidden=!remaining
+   }
   }
   const message=now>=holidayDates[2]&&now<holidayDates[3]?'Happy New Year · 2027':'';
   if(greeting&&greeting.textContent!==message)greeting.textContent=message

@@ -4,9 +4,11 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import math
 import os
 import secrets
 import time
+from decimal import Decimal
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
@@ -20,14 +22,10 @@ TOKEN_TTL = 120
 MAX_BODY = 65536
 STORE = os.environ.get("CINECAM_SHARE_STORE", os.path.join(os.path.dirname(__file__), "share_data.json"))
 
-LANGS = {"en", "es", "ru", "uk", "fr", "de", "pt"}
-INPUTS = {"", "controller", "mkb"}
-CARS = {"", "auto", "hotkey"}
-PRESETS = {
-    "",
+LANGS = {"en", "es", "ru", "uk", "fr", "de", "pt", "he", "ar", "fa", "ur", "ja", "ko", "zh"}
+CAMERAS = {
     "b:cinematic",
     "b:street_chase",
-    "b:low_tight",
     "b:coil_v15",
     "b:rider_close",
     "b:rider_far",
@@ -35,7 +33,30 @@ PRESETS = {
     "b:fly_drone",
     "b:fly_drone_dyn",
     "b:chopper_chase",
+    "b:vanilla_close",
+    "b:vanilla_normal",
+    "b:vanilla_far",
 }
+ANSWER_KEYS = {"version", "lang", "input", "cars", "preset", "kept_settings", "answered_setup"}
+MODES = ("fresh", "upgrade", "keep", "quiet_fresh", "quiet_keep")
+ENUMS = {
+    "ui_lang": LANGS,
+    "cam_input": {"controller", "mkb"},
+    "cam_mode": {"auto", "hotkey"},
+    "camera_preset": CAMERAS | {"custom"},
+    "override_preset": CAMERAS | {"off", "custom"},
+    "picture_preset": {
+        "b:original", "b:vanilla_enhanced", "b:night_drive", "b:the_one", "b:saturday_hue",
+        "b:quarter_mile", "b:cape_hour", "b:neon_after_dark", "custom",
+    },
+}
+SWITCHES = {
+    "cam_enabled", "passenger_cam", "garage_off", "drive_hud_enabled", "hud_rpm", "hud_fuel",
+    "hud_nos", "arrows_enabled", "road_enabled", "signals_enabled", "hazards_enabled",
+    "crash_slowmo", "drunk_enabled", "nos_enabled", "drift_enabled", "speed_rumble",
+    "brake_fov", "drone_autozoom",
+}
+CONTROLS = SWITCHES | ENUMS.keys()
 
 
 def sha256_hex(text: str) -> str:
@@ -43,16 +64,7 @@ def sha256_hex(text: str) -> str:
 
 
 def canonical(answers: dict) -> str:
-    payload = {
-        "answered_setup": bool(answers.get("answered_setup")),
-        "cars": str(answers.get("cars") or ""),
-        "input": str(answers.get("input") or ""),
-        "kept_settings": bool(answers.get("kept_settings")),
-        "lang": str(answers.get("lang") or ""),
-        "preset": str(answers.get("preset") or ""),
-        "version": str(answers.get("version") or ""),
-    }
-    return json.dumps(payload, separators=(",", ":"), sort_keys=True)
+    return canonical_json(answers)
 
 
 def canonical_json(value) -> str:
@@ -63,9 +75,14 @@ def canonical_json(value) -> str:
     if isinstance(value, int) and not isinstance(value, bool):
         return str(value)
     if isinstance(value, float):
-        if value.is_integer():
-            return str(int(value))
-        return json.dumps(value, separators=(",", ":"))
+        # Match the report helper's JS number formatting, including small sensor values.
+        if not math.isfinite(value):
+            return "null"
+        if value == 0:
+            return "0"
+        if 1e-6 <= abs(value) < 1e21:
+            return format(Decimal(repr(value)), "f").removesuffix(".0")
+        return repr(value).replace("e-0", "e-")
     if isinstance(value, str):
         return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
     if isinstance(value, list):
@@ -95,29 +112,93 @@ def save_store(data: dict) -> None:
 
 
 def valid_answers(answers: dict) -> bool:
-    version = str(answers.get("version") or "")
+    if not isinstance(answers, dict) or answers.keys() - {"setup"} != ANSWER_KEYS:
+        return False
+    if not all(isinstance(answers[key], str) for key in ("version", "lang", "input", "cars", "preset")):
+        return False
+    if not (1 <= len(answers["version"]) <= 32 and answers["lang"] in LANGS
+            and isinstance(answers["kept_settings"], bool) and isinstance(answers["answered_setup"], bool)):
+        return False
+    if "setup" not in answers:
+        return (
+            answers["input"] in ENUMS["cam_input"] | {""}
+            and answers["cars"] in ENUMS["cam_mode"] | {""}
+            and answers["preset"] in CAMERAS | {"", "b:low_tight"}
+        )
+
+    setup = answers["setup"]
+    if not isinstance(setup, dict) or setup.keys() != {"schema", "mode", "sources", "choices"}:
+        return False
+    sources, choices = setup["sources"], setup["choices"]
+    if not (setup["schema"] == 3 and setup["mode"] in MODES and isinstance(choices, dict)
+            and isinstance(sources, dict) and sources.keys() == CONTROLS):
+        return False
+    if any(source not in ("explicit", "default", "inherited") for source in sources.values()):
+        return False
+    mode = setup["mode"]
+    if answers["kept_settings"] != (mode in ("keep", "quiet_keep")):
+        return False
+    if choices and mode not in ("fresh", "upgrade"):
+        return False
+    if mode in ("fresh", "quiet_fresh") and "inherited" in sources.values():
+        return False
+    if choices.keys() != {key for key, source in sources.items() if source == "explicit"}:
+        return False
+    for key, value in choices.items():
+        if key in SWITCHES:
+            if not isinstance(value, bool):
+                return False
+        elif not isinstance(value, str) or value not in ENUMS[key]:
+            return False
     return (
-        1 <= len(version) <= 32
-        and str(answers.get("lang") or "") in LANGS
-        and str(answers.get("input") or "") in INPUTS
-        and str(answers.get("cars") or "") in CARS
-        and str(answers.get("preset") or "") in PRESETS
+        answers["answered_setup"] == bool(choices)
+        and answers["input"] == choices.get("cam_input", "")
+        and answers["cars"] == choices.get("cam_mode", "")
+        and answers["preset"] == choices.get("camera_preset", "")
+        and answers["lang"] == choices.get("ui_lang", answers["lang"])
+    )
+
+
+def as_list(value):
+    if isinstance(value, list):
+        return value
+    if isinstance(value, dict) and not value:
+        return []
+    return value
+
+
+def scalar_fields(row) -> bool:
+    return isinstance(row, dict) and all(
+        value is None or isinstance(value, (str, bool, int)) or (isinstance(value, float) and math.isfinite(value))
+        for value in row.values()
+    )
+
+
+def valid_change(row) -> bool:
+    return (
+        scalar_fields(row) and type(row.get("ms")) in (int, float) and row["ms"] >= 0
+        and all(isinstance(row.get(key), str) for key in ("feature", "state", "reason"))
+        and bool(row["feature"])
     )
 
 
 def valid_report(report: dict) -> bool:
-    version = str(report.get("version") or "")
-    lang = str(report.get("lang") or "")
-    raw = canonical_json(report)
+    version, lang = report.get("version"), report.get("lang", "")
+    if not (isinstance(version, str) and 1 <= len(version) <= 32
+            and isinstance(lang, str) and (not lang or lang in LANGS)
+            and isinstance(report.get("settings"), dict) and isinstance(report.get("debug"), dict)
+            and all(isinstance(report.get(key), list) for key in ("samples", "events", "errors"))):
+        return False
+    if "timeline" in report and not isinstance(report["timeline"], list):
+        return False
+    if report.get("report_schema", 2) == 2:
+        return "features" not in report and "changes" not in report
+    features = report.get("features")
     return (
-        1 <= len(version) <= 32
-        and (lang == "" or lang in LANGS)
-        and isinstance(report.get("settings"), dict)
-        and isinstance(report.get("debug"), dict)
-        and isinstance(report.get("samples"), list)
-        and isinstance(report.get("events"), list)
-        and isinstance(report.get("errors"), list)
-        and 1 <= len(raw) <= 48000
+        report.get("report_schema") == 3 and isinstance(features, dict)
+        and all(key and scalar_fields(fields) for key, fields in features.items())
+        and isinstance(report.get("changes"), list) and all(map(valid_change, report["changes"]))
+        and isinstance(report.get("timeline"), list)
     )
 
 
@@ -197,11 +278,14 @@ class Handler(BaseHTTPRequestHandler):
             exp = int(body.get("exp") or 0)
             digest = str(body.get("hash") or "")
             answers = body.get("answers") or {}
-            expect = sha256_hex(f"{token}\n{exp}\n{canonical(answers)}")
-            if not valid_answers(answers) or not take_token(data, token, exp, digest, expect, now):
+            if not valid_answers(answers):
                 self._json(403, {"error": "share rejected"})
                 return
-            row = json.loads(canonical(answers))
+            expect = sha256_hex(f"{token}\n{exp}\n{canonical(answers)}")
+            if not take_token(data, token, exp, digest, expect, now):
+                self._json(403, {"error": "share rejected"})
+                return
+            row = dict(answers)
             row["id"] = max([int(item.get("id") or 0) for item in data["answers"]] or [0]) + 1
             row["created_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now))
             data["answers"].insert(0, row)
@@ -214,11 +298,20 @@ class Handler(BaseHTTPRequestHandler):
             exp = int(body.get("exp") or 0)
             digest = str(body.get("hash") or "")
             report = body.get("report") or {}
-            if not isinstance(report, dict) or not valid_report(report):
+            if not isinstance(report, dict):
                 self._json(403, {"error": "bug report rejected"})
                 return
-            expect = sha256_hex(f"{token}\n{exp}\n{canonical_json(report)}")
-            if not take_token(data, token, exp, digest, expect, now):
+            raw = canonical_json(report)
+            expect = sha256_hex(f"{token}\n{exp}\n{raw}")
+            # Count UTF-16 units, like JavaScript's canonicalJson(report).length.
+            if len(raw.encode("utf-16-le")) > 48000 * 2 or not hmac.compare_digest(digest, expect) or exp < now:
+                self._json(403, {"error": "bug report rejected"})
+                return
+            # VISE writes an empty Lua list as {}, so a clean session arrives with errors: {}.
+            for key in ("samples", "events", "errors", "timeline", "changes"):
+                if key in report:
+                    report[key] = as_list(report[key])
+            if not valid_report(report) or not take_token(data, token, exp, digest, expect, now):
                 self._json(403, {"error": "bug report rejected"})
                 return
             row = {
@@ -252,6 +345,8 @@ class Handler(BaseHTTPRequestHandler):
         for index, item in enumerate(data[key], 1):
             row = dict(item)
             row["id"] = int(row.get("id") or index)
+            if key == "answers":
+                row.setdefault("setup", None)
             rows.append(row)
         self._json(200, rows)
 

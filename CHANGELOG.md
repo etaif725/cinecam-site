@@ -2,6 +2,8 @@
 
 ## CineCam V3
 
+**OUT NOW!**
+
 **Start with a night drive.** Take a sports car out at dusk with a Street tuner dash and a low chase camera. Set a route and the car signals before each turn. Switch to a drone halfway across town and your dashboard stays put. When the streetlights come on, try Neon After Dark. You can do all of it from F2.
 
 [Install or update](guide.html#install) · [Take your first drive](guide.html#first-drive) · [All releases](https://github.com/etaif725/CineCam/releases)

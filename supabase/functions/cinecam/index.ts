@@ -3,14 +3,10 @@
 // The installer is public. Admin reads verify a Supabase Auth user token here.
 // Secrets stay in the function environment. The installer and admin page never see the service role.
 
-const LANGS = new Set(["en", "es", "ru", "uk", "fr", "de", "pt"]);
-const INPUTS = new Set(["", "controller", "mkb"]);
-const CARS = new Set(["", "auto", "hotkey"]);
-const PRESETS = new Set([
-  "",
+const LANGS = new Set(["en", "es", "ru", "uk", "fr", "de", "pt", "he", "ar", "fa", "ur", "ja", "ko", "zh"]);
+const CAMERAS = new Set([
   "b:cinematic",
   "b:street_chase",
-  "b:low_tight",
   "b:coil_v15",
   "b:rider_close",
   "b:rider_far",
@@ -18,7 +14,30 @@ const PRESETS = new Set([
   "b:fly_drone",
   "b:fly_drone_dyn",
   "b:chopper_chase",
+  "b:vanilla_close",
+  "b:vanilla_normal",
+  "b:vanilla_far",
 ]);
+const ANSWER_KEYS = ["version", "lang", "input", "cars", "preset", "kept_settings", "answered_setup"];
+const MODES = new Set(["fresh", "upgrade", "keep", "quiet_fresh", "quiet_keep"]);
+const ENUMS: Record<string, Set<string>> = {
+  ui_lang: LANGS,
+  cam_input: new Set(["controller", "mkb"]),
+  cam_mode: new Set(["auto", "hotkey"]),
+  camera_preset: new Set([...CAMERAS, "custom"]),
+  override_preset: new Set([...CAMERAS, "off", "custom"]),
+  picture_preset: new Set([
+    "b:original", "b:vanilla_enhanced", "b:night_drive", "b:the_one", "b:saturday_hue",
+    "b:quarter_mile", "b:cape_hour", "b:neon_after_dark", "custom",
+  ]),
+};
+const SWITCHES = new Set([
+  "cam_enabled", "passenger_cam", "garage_off", "drive_hud_enabled", "hud_rpm", "hud_fuel",
+  "hud_nos", "arrows_enabled", "road_enabled", "signals_enabled", "hazards_enabled",
+  "crash_slowmo", "drunk_enabled", "nos_enabled", "drift_enabled", "speed_rumble",
+  "brake_fov", "drone_autozoom",
+]);
+const CONTROLS = [...SWITCHES, ...Object.keys(ENUMS)];
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -38,25 +57,50 @@ async function sha256Hex(text: string) {
   return Array.from(new Uint8Array(bytes)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-function canonical(answers: Record<string, unknown>) {
-  return JSON.stringify({
-    answered_setup: Boolean(answers.answered_setup),
-    cars: String(answers.cars || ""),
-    input: String(answers.input || ""),
-    kept_settings: Boolean(answers.kept_settings),
-    lang: String(answers.lang || ""),
-    preset: String(answers.preset || ""),
-    version: String(answers.version || ""),
-  });
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-function validAnswers(answers: Record<string, unknown>) {
-  const version = String(answers.version || "");
-  return version.length >= 1 && version.length <= 32
-    && LANGS.has(String(answers.lang || ""))
-    && INPUTS.has(String(answers.input || ""))
-    && CARS.has(String(answers.cars || ""))
-    && PRESETS.has(String(answers.preset || ""));
+function exactKeys(value: Record<string, unknown>, keys: string[]) {
+  return Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key));
+}
+
+function validAnswers(answers: unknown) {
+  if (!isRecord(answers)) return false;
+  const v3 = Object.hasOwn(answers, "setup");
+  if (!exactKeys(answers, v3 ? [...ANSWER_KEYS, "setup"] : ANSWER_KEYS)) return false;
+  const { version, lang, input, cars, preset, setup } = answers;
+  if (typeof version !== "string" || version.length < 1 || version.length > 32
+    || typeof lang !== "string" || !LANGS.has(lang) || typeof input !== "string"
+    || typeof cars !== "string" || typeof preset !== "string"
+    || typeof answers.answered_setup !== "boolean" || typeof answers.kept_settings !== "boolean") return false;
+  if (!v3) {
+    return (input === "" || ENUMS.cam_input.has(input))
+      && (cars === "" || ENUMS.cam_mode.has(cars))
+      && (preset === "" || preset === "b:low_tight" || CAMERAS.has(preset));
+  }
+
+  if (!isRecord(setup) || !exactKeys(setup, ["schema", "mode", "sources", "choices"])) return false;
+  const { schema, mode, sources, choices } = setup;
+  if (schema !== 3 || typeof mode !== "string" || !MODES.has(mode)
+    || !isRecord(choices) || !isRecord(sources) || !exactKeys(sources, CONTROLS)) return false;
+  if (answers.kept_settings !== (mode === "keep" || mode === "quiet_keep")) return false;
+  if (Object.keys(choices).length && mode !== "fresh" && mode !== "upgrade") return false;
+  let explicit = 0;
+  for (const key of CONTROLS) {
+    const source = sources[key];
+    if (source === "inherited" && (mode === "fresh" || mode === "quiet_fresh")) return false;
+    if (source === "default" || source === "inherited") continue;
+    if (source !== "explicit" || !Object.hasOwn(choices, key)) return false;
+    explicit++;
+    const value = choices[key];
+    if (SWITCHES.has(key) ? typeof value !== "boolean" : typeof value !== "string" || !ENUMS[key].has(value)) {
+      return false;
+    }
+  }
+  return Object.keys(choices).length === explicit && answers.answered_setup === (explicit > 0)
+    && input === (choices.cam_input ?? "") && cars === (choices.cam_mode ?? "")
+    && preset === (choices.camera_preset ?? "") && lang === (choices.ui_lang ?? lang);
 }
 
 function env(name: string) {
@@ -114,18 +158,32 @@ function canonicalJson(value: unknown): string {
   return JSON.stringify(String(value));
 }
 
+function asList(value: unknown) {
+  return isRecord(value) && Object.keys(value).length === 0 ? [] : value;
+}
+
+function scalarFields(row: unknown): row is Record<string, unknown> {
+  return isRecord(row) && Object.values(row).every((value) => value === null
+    || typeof value === "string" || typeof value === "boolean" || Number.isFinite(value));
+}
+
+function validChange(row: unknown) {
+  return scalarFields(row) && typeof row.ms === "number" && row.ms >= 0
+    && typeof row.feature === "string" && row.feature.length > 0
+    && typeof row.state === "string" && typeof row.reason === "string";
+}
+
 function validReport(report: Record<string, unknown>) {
-  const version = String(report.version || "");
-  const lang = String(report.lang || "");
-  const raw = canonicalJson(report);
-  return version.length >= 1 && version.length <= 32
-    && (lang === "" || LANGS.has(lang))
-    && report.settings !== null && typeof report.settings === "object" && !Array.isArray(report.settings)
-    && report.debug !== null && typeof report.debug === "object" && !Array.isArray(report.debug)
-    && Array.isArray(report.samples)
-    && Array.isArray(report.events)
-    && Array.isArray(report.errors)
-    && raw.length >= 1 && raw.length <= 48000;
+  const { version, lang = "", report_schema = 2, features, changes, timeline } = report;
+  if (typeof version !== "string" || version.length < 1 || version.length > 32
+    || typeof lang !== "string" || (lang !== "" && !LANGS.has(lang))
+    || !isRecord(report.settings) || !isRecord(report.debug)
+    || !Array.isArray(report.samples) || !Array.isArray(report.events) || !Array.isArray(report.errors)
+    || (timeline !== undefined && !Array.isArray(timeline))) return false;
+  if (report_schema === 2) return features === undefined && changes === undefined;
+  return report_schema === 3 && isRecord(features)
+    && Object.entries(features).every(([key, fields]) => key.length > 0 && scalarFields(fields))
+    && Array.isArray(changes) && changes.every(validChange) && Array.isArray(timeline);
 }
 
 function routeOf(pathname: string) {
@@ -161,9 +219,11 @@ Deno.serve(async (req: Request) => {
       const token = String(body.token || "");
       const exp = Number(body.exp || 0);
       const hash = String(body.hash || "");
-      const answers = (body.answers || {}) as Record<string, unknown>;
-      const expect = await sha256Hex(token + "\n" + exp + "\n" + canonical(answers));
-      if (!sameText(hash, expect) || exp < now || !validAnswers(answers)) return json(403, { error: "share rejected" });
+      const answers = body.answers;
+      if (!validAnswers(answers) || exp < now) return json(403, { error: "share rejected" });
+      const canonical = canonicalJson(answers);
+      const expect = await sha256Hex(token + "\n" + exp + "\n" + canonical);
+      if (!sameText(hash, expect)) return json(403, { error: "share rejected" });
       const tokenHash = await sha256Hex(token);
       const found = await rest("share_tokens?token_hash=eq." + tokenHash + "&select=expires_at,used_at");
       const rows = await found.json();
@@ -181,7 +241,7 @@ Deno.serve(async (req: Request) => {
       const stored = await rest("install_answers", {
         method: "POST",
         headers: { Prefer: "return=minimal" },
-        body: JSON.stringify(JSON.parse(canonical(answers))),
+        body: canonical,
       });
       if (!stored.ok) return json(500, { error: "share failed" });
       return json(200, { ok: true });
@@ -192,9 +252,17 @@ Deno.serve(async (req: Request) => {
       const token = String(body.token || "");
       const exp = Number(body.exp || 0);
       const hash = String(body.hash || "");
-      const report = (body.report || {}) as Record<string, unknown>;
-      const expect = await sha256Hex(token + "\n" + exp + "\n" + canonicalJson(report));
-      if (!sameText(hash, expect) || exp < now || !validReport(report)) return json(403, { error: "bug report rejected" });
+      const report = body.report;
+      if (!isRecord(report)) return json(403, { error: "bug report rejected" });
+      const raw = canonicalJson(report);
+      if (raw.length > 48000) return json(403, { error: "bug report rejected" });
+      const expect = await sha256Hex(token + "\n" + exp + "\n" + raw);
+      if (!sameText(hash, expect) || exp < now) return json(403, { error: "bug report rejected" });
+      // VISE writes an empty Lua list as {}, so a clean session arrives with errors: {}.
+      for (const key of ["samples", "events", "errors", "timeline", "changes"]) {
+        if (Object.hasOwn(report, key)) report[key] = asList(report[key]);
+      }
+      if (!validReport(report)) return json(403, { error: "bug report rejected" });
       const tokenHash = await sha256Hex(token);
       const found = await rest("share_tokens?token_hash=eq." + tokenHash + "&select=expires_at,used_at");
       const rows = await found.json();
@@ -228,7 +296,7 @@ Deno.serve(async (req: Request) => {
 
     if (req.method === "GET" && route === "admin/answers") {
       if (!await adminUser(req)) return json(403, { error: "sign in required" });
-      const answers = await rest("install_answers?select=id,created_at,version,lang,input,cars,preset,kept_settings,answered_setup&order=created_at.desc");
+      const answers = await rest("install_answers?select=id,created_at,version,lang,input,cars,preset,kept_settings,answered_setup,setup&order=created_at.desc");
       if (!answers.ok) return json(500, { error: "read failed" });
       return json(200, await answers.json());
     }

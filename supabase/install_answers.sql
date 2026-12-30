@@ -1,4 +1,5 @@
 -- CineCam install answers and optional bug reports. Run this in a dedicated CineCam Supabase project.
+-- Fresh databases only. For an existing database use upgrade_v3.sql instead.
 -- The public website, the installer, and the mod never talk to this database.
 -- Bug reports are stored only after a player submits one. Admin reads go through the share API after a Supabase Auth session is verified.
 
@@ -12,8 +13,16 @@ create table if not exists public.install_answers (
   preset text not null default '',
   kept_settings boolean not null default false,
   answered_setup boolean not null default false,
+  setup jsonb,
+  constraint install_answers_setup check (setup is null or (
+    setup @> '{"schema":3,"sources":{},"choices":{}}'::jsonb
+    and setup ? 'mode' and setup->>'mode' in ('fresh', 'upgrade', 'keep', 'quiet_fresh', 'quiet_keep')
+    and answered_setup = (setup->'choices' <> '{}'::jsonb)
+  ) is true),
   constraint install_answers_version_len check (char_length(version) between 1 and 32),
-  constraint install_answers_lang check (lang in ('en', 'es', 'ru', 'uk', 'fr', 'de', 'pt')),
+  constraint install_answers_lang check (lang in (
+    'en', 'es', 'ru', 'uk', 'fr', 'de', 'pt', 'he', 'ar', 'fa', 'ur', 'ja', 'ko', 'zh'
+  )),
   constraint install_answers_input check (input in ('', 'controller', 'mkb')),
   constraint install_answers_cars check (cars in ('', 'auto', 'hotkey')),
   constraint install_answers_preset check (
@@ -28,7 +37,11 @@ create table if not exists public.install_answers (
       'b:scooter',
       'b:fly_drone',
       'b:fly_drone_dyn',
-      'b:chopper_chase'
+      'b:chopper_chase',
+      'b:vanilla_close',
+      'b:vanilla_normal',
+      'b:vanilla_far',
+      'custom'
     )
   )
 );
@@ -50,7 +63,9 @@ create table if not exists public.bug_reports (
   error_count integer not null default 0,
   payload jsonb not null,
   constraint bug_reports_version_len check (char_length(version) between 1 and 32),
-  constraint bug_reports_lang check (lang in ('', 'en', 'es', 'ru', 'uk', 'fr', 'de', 'pt')),
+  constraint bug_reports_lang check (lang in (
+    '', 'en', 'es', 'ru', 'uk', 'fr', 'de', 'pt', 'he', 'ar', 'fa', 'ur', 'ja', 'ko', 'zh'
+  )),
   constraint bug_reports_payload_size check (pg_column_size(payload) <= 65536)
 );
 
